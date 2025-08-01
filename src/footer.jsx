@@ -15,12 +15,12 @@ export default function Footer() {
   return (
     <footer className="bg-white border-t border-gray-200 text-gray-700 pt-10 pb-4 px-4 md:px-0">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-8 pb-8">
-        {/* Brand & Tagline */}
-        <div className="flex flex-col items-start space-y-3">
-          <img src="/src/assets/logo.png" alt="Logo" className="h-16 w-16 object-contain" />
-          <span className="font-bold text-lg text-green-700">Health & Wellness</span>
-          <span className="text-sm text-gray-500">Empowering healthy lifestyles every day.</span>
-        </div>
+                 {/* Brand & Tagline */}
+         <div className="flex flex-col items-start space-y-3">
+           <img src="/src/assets/logo.png" alt="Logo" className="h-20 w-20 object-contain" />
+           <span className="font-bold text-lg text-green-700">Health & Wellness</span>
+           <span className="text-sm text-gray-500">Empowering healthy lifestyles every day.</span>
+         </div>
         {/* Quick Navigation */}
         <div>
           <h3 className="font-semibold mb-3">Quick Links</h3>
@@ -32,28 +32,39 @@ export default function Footer() {
             <li><a href="#" className="hover:text-blue-600">Services</a></li>
           </ul>
         </div>
-        {/* Explore Services */}
-        <div>
-          <h3 className="font-semibold mb-3">Explore Services</h3>
-          <ul className="space-y-2">
-            <li className="flex items-center gap-2"><FaSpa className="text-green-600" /><a href="#" className="hover:text-blue-600">Yoga & Meditation</a></li>
-            <li className="flex items-center gap-2"><FaAppleAlt className="text-green-600" /><a href="#" className="hover:text-blue-600">Diet & Nutrition</a></li>
-            <li className="flex items-center gap-2"><FaBrain className="text-green-600" /><a href="#" className="hover:text-blue-600">Mental Wellness</a></li>
-            <li className="flex items-center gap-2"><FaDumbbell className="text-green-600" /><a href="#" className="hover:text-blue-600">Fitness Programs</a></li>
-            <li className="flex items-center gap-2"><FaBed className="text-green-600" /><a href="#" className="hover:text-blue-600">Sleep Therapy</a></li>
-            <li className="flex items-center gap-2"><FaUserTie className="text-green-600" /><a href="#" className="hover:text-blue-600">Lifestyle Coaching</a></li>
-          </ul>
-        </div>
-        {/* Contact Info */}
-        <div>
-          <h3 className="font-semibold mb-3">Contact Us</h3>
-          <ul className="space-y-2 text-sm">
-            <li><span className="font-medium">📍 Address:</span> 123 Wellness Ave, Healthy City</li>
-            <li><span className="font-medium">📞 Phone:</span> (123) 456-7890</li>
-            <li><span className="font-medium">📧 Email:</span> <a href="mailto:support@healthsite.com" className="hover:text-blue-600">support@healthsite.com</a></li>
-            <li><span className="font-medium">🕒 Hours:</span> Mon–Fri, 9 AM – 6 PM</li>
-          </ul>
-        </div>
+                 {/* Explore Services */}
+         <div>
+           <h3 className="font-semibold mb-3">Explore Services</h3>
+           <ul className="space-y-2">
+             <li><a href="#" className="hover:text-blue-600">Yoga & Meditation</a></li>
+             <li><a href="#" className="hover:text-blue-600">Diet & Nutrition</a></li>
+             <li><a href="#" className="hover:text-blue-600">Mental Wellness</a></li>
+             <li><a href="#" className="hover:text-blue-600">Fitness Programs</a></li>
+             <li><a href="#" className="hover:text-blue-600">Sleep Therapy</a></li>
+             <li><a href="#" className="hover:text-blue-600">Lifestyle Coaching</a></li>
+           </ul>
+         </div>
+                 {/* Contact Info */}
+         <div>
+           <h3 className="font-semibold mb-3">Contact Us</h3>
+           <ul className="space-y-2 text-sm">
+             <li><span className="font-medium">Address:</span> 123 Wellness Ave, Healthy City</li>
+             <li><span className="font-medium">Phone:</span> (123) 456-7890</li>
+             <li><span className="font-medium">Email:</span> <a href="mailto:support@healthsite.com" className="hover:text-blue-600">support@healthsite.com</a></li>
+             <li><span className="font-medium">Hours:</span> Mon–Fri, 9 AM – 6 PM</li>
+           </ul>
+           {/* Social Media Icons */}
+           <div className="mt-4">
+             <h4 className="font-medium mb-2 text-sm">Follow Us</h4>
+             <div className="flex space-x-3">
+               <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-gray-700 hover:text-pink-500 transition-colors"><FaInstagram size={18} /></a>
+               <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-700 hover:text-blue-700 transition-colors"><FaFacebookF size={18} /></a>
+               <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-gray-700 hover:text-blue-600 transition-colors"><FaLinkedinIn size={18} /></a>
+               <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="text-gray-700 hover:text-red-600 transition-colors"><FaYoutube size={18} /></a>
+               <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="text-gray-700 hover:text-green-600 transition-colors"><FaWhatsapp size={18} /></a>
+             </div>
+           </div>
+         </div>
         {/* Newsletter Signup */}
         <div>
           <h3 className="font-semibold mb-3">Newsletter</h3>
@@ -79,23 +90,14 @@ export default function Footer() {
           )}
         </div>
       </div>
-      {/* Social & Legal */}
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between border-t border-gray-100 pt-4 gap-4">
-        {/* Social Icons */}
-        <div className="flex space-x-4">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-pink-500"><FaInstagram size={20} /></a>
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:text-blue-700"><FaFacebookF size={20} /></a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600"><FaLinkedinIn size={20} /></a>
-          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="hover:text-red-600"><FaYoutube size={20} /></a>
-          <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="hover:text-green-600"><FaWhatsapp size={20} /></a>
-        </div>
-        {/* Legal Links */}
-        <div className="flex flex-wrap gap-4 text-sm">
-          <a href="#" className="hover:text-blue-600">Privacy Policy</a>
-          <a href="#" className="hover:text-blue-600">Terms & Conditions</a>
-          <a href="#" className="hover:text-blue-600">Disclaimer</a>
-        </div>
-      </div>
+             {/* Legal Links */}
+       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-center border-t border-gray-100 pt-4 gap-4">
+         <div className="flex flex-wrap gap-4 text-sm">
+           <a href="#" className="hover:text-blue-600">Privacy Policy</a>
+           <a href="#" className="hover:text-blue-600">Terms & Conditions</a>
+           <a href="#" className="hover:text-blue-600">Disclaimer</a>
+         </div>
+       </div>
       {/* Copyright */}
       <div className="max-w-7xl mx-auto text-center text-xs text-gray-400 pt-4">
         © 2025 Health & Wellness. All rights reserved.

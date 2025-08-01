@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 // Hardcoded admin credentials
 const ADMIN = {
-  email: "admin@example.com",
+  email: "admin@enkonix.in",
   password: "admin123",
   firstName: "Admin",
   lastName: "User"
@@ -26,6 +26,8 @@ export default function Welcome() {
   const [showThanks, setShowThanks] = useState(false);
   const [loginError, setLoginError] = useState("");
   const navigate = useNavigate();
+  const [theme, setTheme] = useState("light");
+  const toggleTheme = () => setTheme(theme === "light" ? "dark" : "light");
 
   // Store signup details in localStorage
   function handleSignup(e) {
@@ -51,7 +53,7 @@ export default function Welcome() {
     const user = users.find(u => u.email === email && u.password === password);
     if (user) {
       localStorage.setItem("currentUser", JSON.stringify(user));
-      navigate("/home");
+      navigate("/home1");
       return;
     }
     setLoginError("Invalid credentials");
@@ -62,18 +64,36 @@ export default function Welcome() {
       className="min-h-screen flex items-center justify-center bg-cover bg-center"
       style={{ backgroundImage: `url(${background})` }}
     >
-      <div className="w-full max-w-md mx-auto rounded-xl bg-white/10 backdrop-blur p-10 shadow-2xl">
+      <div className={`w-full max-w-md mx-auto rounded-xl p-10 shadow-2xl relative ${theme === "dark" ? "bg-black" : "bg-white/10 backdrop-blur"}`}>
+        {/* Toggle Button */}
+        <button
+          onClick={toggleTheme}
+          className={`absolute top-4 right-4 w-12 h-12 rounded-full border-2 transition-all duration-300 flex items-center justify-center
+            ${theme === "dark" 
+              ? "border-cyan-400 bg-gray-800 text-cyan-400 shadow-lg shadow-cyan-400/30 hover:shadow-cyan-400/50" 
+              : "border-gray-300 bg-white text-gray-600 hover:border-gray-400"}`}
+        >
+          {theme === "light" ? (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          ) : (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          )}
+        </button>
         {showSignup ? (
           <>
-            <h2 className="text-3xl font-bold mb-2 text-white text-center">Sign Up</h2>
-            <p className="text-gray-200 mb-8 text-center">Create your account.</p>
+            <h2 className={`text-3xl font-bold mb-2 text-center ${theme === "dark" ? "text-white" : "text-white"}`}>Sign Up</h2>
+            <p className={`mb-8 text-center ${theme === "dark" ? "text-gray-300" : "text-gray-200"}`}>Create your account.</p>
             <form className="space-y-5" onSubmit={handleSignup}>
               {/* First Name */}
               <div>
-                <label className="block mb-1 font-medium text-white">First Name</label>
+                <label className={`block mb-1 font-medium ${theme === "dark" ? "text-white" : "text-white"}`}>First Name</label>
                 <input
                   type="text"
-                  className="w-full bg-white/20 text-white border border-white/30 rounded-lg px-4 py-3 placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-400"
+                  className={`w-full border rounded-lg px-4 py-3 placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-400 ${theme === "dark" ? "bg-gray-800 text-white border-gray-600" : "bg-white/20 text-white border-white/30"}`}
                   placeholder="Enter your first name"
                   value={firstName}
                   onChange={e => setFirstName(e.target.value)}
@@ -82,10 +102,10 @@ export default function Welcome() {
               </div>
               {/* Last Name */}
               <div>
-                <label className="block mb-1 font-medium text-white">Last Name</label>
+                <label className={`block mb-1 font-medium ${theme === "dark" ? "text-white" : "text-white"}`}>Last Name</label>
                 <input
                   type="text"
-                  className="w-full bg-white/20 text-white border border-white/30 rounded-lg px-4 py-3 placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-400"
+                  className={`w-full border rounded-lg px-4 py-3 placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-400 ${theme === "dark" ? "bg-gray-800 text-white border-gray-600" : "bg-white/20 text-white border-white/30"}`}
                   placeholder="Enter your last name"
                   value={lastName}
                   onChange={e => setLastName(e.target.value)}
@@ -94,10 +114,10 @@ export default function Welcome() {
               </div>
               {/* Email */}
               <div>
-                <label className="block mb-1 font-medium text-white">E-mail</label>
+                <label className={`block mb-1 font-medium ${theme === "dark" ? "text-white" : "text-white"}`}>E-mail</label>
                 <input
                   type="email"
-                  className="w-full bg-white/20 text-white border border-white/30 rounded-lg px-4 py-3 placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-400"
+                  className={`w-full border rounded-lg px-4 py-3 placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-400 ${theme === "dark" ? "bg-gray-800 text-white border-gray-600" : "bg-white/20 text-white border-white/30"}`}
                   placeholder="Enter your e-mail"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
@@ -106,10 +126,10 @@ export default function Welcome() {
               </div>
               {/* Password */}
               <div>
-                <label className="block mb-1 font-medium text-white">Password</label>
+                <label className={`block mb-1 font-medium ${theme === "dark" ? "text-white" : "text-white"}`}>Password</label>
                 <input
                   type="password"
-                  className="w-full bg-white/20 text-white border border-white/30 rounded-lg px-4 py-3 placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-400"
+                  className={`w-full border rounded-lg px-4 py-3 placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-400 ${theme === "dark" ? "bg-gray-800 text-white border-gray-600" : "bg-white/20 text-white border-white/30"}`}
                   placeholder="Enter your password"
                   value={password}
                   onChange={e => setPassword(e.target.value)}
@@ -119,12 +139,12 @@ export default function Welcome() {
               {/* Signup button */}
               <button
                 type="submit"
-                className="w-full py-3 rounded-lg font-semibold bg-black text-white text-lg hover:bg-gray-900 transition"
+                className={`w-full py-3 rounded-lg font-semibold text-lg transition ${theme === "dark" ? "bg-teal-500 text-white hover:bg-teal-600" : "bg-black text-white hover:bg-gray-900"}`}
               >
                 Sign up
               </button>
             </form>
-            <p className="text-center text-white/80 text-sm mt-8">
+            <p className={`text-center text-sm mt-8 ${theme === "dark" ? "text-gray-300" : "text-white/80"}`}>
               Already have an account?{" "}
               <a href="#" className="text-green-400 font-medium hover:underline" onClick={e => { e.preventDefault(); setShowSignup(false); }}>
                 Log in
@@ -133,15 +153,15 @@ export default function Welcome() {
           </>
         ) : (
           <>
-            <h2 className="text-3xl font-bold mb-2 text-white text-center">Welcome back</h2>
-            <p className="text-gray-200 mb-8 text-center">Please enter your details.</p>
+            <h2 className={`text-3xl font-bold mb-2 text-center ${theme === "dark" ? "text-white" : "text-white"}`}>Welcome back</h2>
+            <p className={`mb-8 text-center ${theme === "dark" ? "text-gray-300" : "text-gray-200"}`}>Please enter your details.</p>
             <form className="space-y-5" onSubmit={handleLogin}>
               {/* Email */}
               <div>
-                <label className="block mb-1 font-medium text-white">E-mail</label>
+                <label className={`block mb-1 font-medium ${theme === "dark" ? "text-white" : "text-white"}`}>E-mail</label>
                 <input
                   type="email"
-                  className="w-full bg-white/20 text-white border border-white/30 rounded-lg px-4 py-3 placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-400"
+                  className={`w-full border rounded-lg px-4 py-3 placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-400 ${theme === "dark" ? "bg-gray-800 text-white border-gray-600" : "bg-white/20 text-white border-white/30"}`}
                   placeholder="Enter your e-mail"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -150,10 +170,10 @@ export default function Welcome() {
               </div>
               {/* Password */}
               <div>
-                <label className="block mb-1 font-medium text-white">Password</label>
+                <label className={`block mb-1 font-medium ${theme === "dark" ? "text-white" : "text-white"}`}>Password</label>
                 <input
                   type="password"
-                  className="w-full bg-white/20 text-white border border-white/30 rounded-lg px-4 py-3 placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-400"
+                  className={`w-full border rounded-lg px-4 py-3 placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-400 ${theme === "dark" ? "bg-gray-800 text-white border-gray-600" : "bg-white/20 text-white border-white/30"}`}
                   placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -163,13 +183,13 @@ export default function Welcome() {
               {/* Login button */}
               <button
                 type="submit"
-                className="w-full py-3 rounded-lg font-semibold bg-black text-white text-lg hover:bg-gray-900 transition"
+                className={`w-full py-3 rounded-lg font-semibold text-lg transition ${theme === "dark" ? "bg-teal-500 text-white hover:bg-teal-600" : "bg-black text-white hover:bg-gray-900"}`}
               >
                 Log in
               </button>
             </form>
             {loginError && <p className="text-red-400 text-center mt-2">{loginError}</p>}
-            <p className="text-center text-white/80 text-sm mt-8">
+            <p className={`text-center text-sm mt-8 ${theme === "dark" ? "text-gray-300" : "text-white/80"}`}>
               Don't have an account?{" "}
               <a href="#" className="text-green-400 font-medium hover:underline" onClick={e => { e.preventDefault(); setShowSignup(true); }}>
                 Register here
