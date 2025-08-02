@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import AOS from 'aos';
-import 'aos/dist/aos.css';
+import '../aos-custom.css';
 import { Link, useNavigate } from "react-router-dom";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import { useScrollToTop } from "../hooks/useScrollToTop";

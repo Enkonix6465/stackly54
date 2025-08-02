@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Header from '../../Header.jsx';
 import AOS from 'aos';
-import 'aos/dist/aos.css';
+import '../../aos-custom.css';
 import mentalHeroVideo from '../../assets/mentalhero.mp4';
 import mentalBenefitsBg from '../../assets/mentalbenefits.jpg';
 import mentalSteps from '../../assets/mentalsteps.jpg';

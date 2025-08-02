@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Header from '../../Header.jsx';
 import AOS from 'aos';
-import 'aos/dist/aos.css';
+import '../../aos-custom.css';
 import dietHeroVideo from '../../assets/Diethero.mp4';
 import dietBenefitsBg from '../../assets/Dietbenefits.jpg';
 import dietSteps from '../../assets/Dietsteps.jpg';

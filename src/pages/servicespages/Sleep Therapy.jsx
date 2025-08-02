@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Header from '../../Header.jsx';
 import AOS from 'aos';
-import 'aos/dist/aos.css';
+import '../../aos-custom.css';
 import sleepHeroVideo from '../../assets/sleephero.mp4';
 import sleepBenefitsBg from '../../assets/sleepbenefits.jpg';
 import sleepSteps from '../../assets/sleepsteps.jpg';
