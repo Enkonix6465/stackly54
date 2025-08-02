@@ -6,7 +6,7 @@
 }
 
 [data-aos][data-aos][data-aos-delay="50"] {
-  transition-delay: 0;
+  transition-delay: 0s;
 }
 
 [data-aos][data-aos][data-aos-delay="50"].aos-animate {
@@ -18,7 +18,7 @@
 }
 
 [data-aos][data-aos][data-aos-delay="100"] {
-  transition-delay: 0;
+  transition-delay: 0s;
 }
 
 [data-aos][data-aos][data-aos-delay="100"].aos-animate {
@@ -30,7 +30,7 @@
 }
 
 [data-aos][data-aos][data-aos-delay="200"] {
-  transition-delay: 0;
+  transition-delay: 0s;
 }
 
 [data-aos][data-aos][data-aos-delay="200"].aos-animate {
@@ -42,7 +42,7 @@
 }
 
 [data-aos][data-aos][data-aos-delay="300"] {
-  transition-delay: 0;
+  transition-delay: 0s;
 }
 
 [data-aos][data-aos][data-aos-delay="300"].aos-animate {
@@ -54,7 +54,7 @@
 }
 
 [data-aos][data-aos][data-aos-delay="400"] {
-  transition-delay: 0;
+  transition-delay: 0s;
 }
 
 [data-aos][data-aos][data-aos-delay="400"].aos-animate {
@@ -66,7 +66,7 @@
 }
 
 [data-aos][data-aos][data-aos-delay="500"] {
-  transition-delay: 0;
+  transition-delay: 0s;
 }
 
 [data-aos][data-aos][data-aos-delay="500"].aos-animate {
@@ -78,7 +78,7 @@
 }
 
 [data-aos][data-aos][data-aos-delay="600"] {
-  transition-delay: 0;
+  transition-delay: 0s;
 }
 
 [data-aos][data-aos][data-aos-delay="600"].aos-animate {
@@ -90,7 +90,7 @@
 }
 
 [data-aos][data-aos][data-aos-delay="700"] {
-  transition-delay: 0;
+  transition-delay: 0s;
 }
 
 [data-aos][data-aos][data-aos-delay="700"].aos-animate {
@@ -102,7 +102,7 @@
 }
 
 [data-aos][data-aos][data-aos-delay="800"] {
-  transition-delay: 0;
+  transition-delay: 0s;
 }
 
 [data-aos][data-aos][data-aos-delay="800"].aos-animate {
@@ -114,7 +114,7 @@
 }
 
 [data-aos][data-aos][data-aos-delay="900"] {
-  transition-delay: 0;
+  transition-delay: 0s;
 }
 
 [data-aos][data-aos][data-aos-delay="900"].aos-animate {
@@ -126,7 +126,7 @@
 }
 
 [data-aos][data-aos][data-aos-delay="1000"] {
-  transition-delay: 0;
+  transition-delay: 0s;
 }
 
 [data-aos][data-aos][data-aos-delay="1000"].aos-animate {
@@ -280,4 +280,4 @@
 [data-aos="bounce"].aos-animate {
   opacity: 1;
   transform: scale(1);
-} 
+}
