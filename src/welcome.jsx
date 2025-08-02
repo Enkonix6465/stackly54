@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import background from './assets/background.jpg'; 
 import { useNavigate } from "react-router-dom";
+import { registerUser } from './utils/userRegistration.js';
 
 // Hardcoded admin credentials
 const ADMIN = {
@@ -23,20 +24,44 @@ export default function Welcome() {
   const [showSignup, setShowSignup] = useState(false);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const [phone, setPhone] = useState("");
   const [showThanks, setShowThanks] = useState(false);
   const [loginError, setLoginError] = useState("");
   const navigate = useNavigate();
   const [theme, setTheme] = useState("light");
   const toggleTheme = () => setTheme(theme === "light" ? "dark" : "light");
 
-  // Store signup details in localStorage
+  // Store signup details in localStorage and register user for admin dashboard
   function handleSignup(e) {
     e.preventDefault();
+    
+    // Store in existing users array for login functionality
     const users = JSON.parse(localStorage.getItem("users") || "[]");
     users.push({ firstName, lastName, email, password, loginDate: new Date().toISOString() });
     localStorage.setItem("users", JSON.stringify(users));
-    setShowSignup(false);
-    setShowThanks(true);
+    
+    // Register user for admin dashboard
+    const registrationResult = registerUser({
+      name: `${firstName} ${lastName}`,
+      email: email,
+      phone: phone || '', // Include phone number if provided
+      source: 'Welcome Page Registration',
+      additionalInfo: {
+        firstName: firstName,
+        lastName: lastName,
+        hasPassword: true
+      }
+    });
+    
+    if (registrationResult.success) {
+      // Dispatch event to notify admin dashboard
+      window.dispatchEvent(new CustomEvent('userRegistrationUpdated'));
+      setShowSignup(false);
+      setShowThanks(true);
+    } else {
+      // Handle registration error
+      alert(registrationResult.message || 'Registration failed. Please try again.');
+    }
   }
 
   // Handle login
@@ -122,6 +147,17 @@ export default function Welcome() {
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   required
+                />
+              </div>
+              {/* Phone Number */}
+              <div>
+                <label className={`block mb-1 font-medium ${theme === "dark" ? "text-white" : "text-white"}`}>Phone Number</label>
+                <input
+                  type="tel"
+                  className={`w-full border rounded-lg px-4 py-3 placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-400 ${theme === "dark" ? "bg-gray-800 text-white border-gray-600" : "bg-white/20 text-white border-white/30"}`}
+                  placeholder="Enter your phone number"
+                  value={phone}
+                  onChange={e => setPhone(e.target.value)}
                 />
               </div>
               {/* Password */}

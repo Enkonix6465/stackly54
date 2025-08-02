@@ -13,13 +13,24 @@ import user2 from "../assets/user2.jpeg";
 import user3 from "../assets/user3.jpeg";
 import homectaImg from "../assets/homecta.png";
 import whoweareImg from "../assets/whoweare.png";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Header from "../Header";
 import Footer from "../footer";
+import { useScrollAnimation } from "../hooks/useScrollAnimation";
+import { useScrollToTop } from "../hooks/useScrollToTop";
 
-function Hero() {
+function Hero({ isDarkMode }) {
+  const { elementRef, isVisible } = useScrollAnimation(0.1, 0);
+
+  const scrollToWhoWeAre = () => {
+    const whoWeAreSection = document.getElementById('who-we-are');
+    if (whoWeAreSection) {
+      whoWeAreSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section className="w-full h-screen relative overflow-hidden flex flex-col items-center justify-center py-36 px-4 text-center">
+    <section ref={elementRef} className="w-full h-screen relative overflow-hidden flex flex-col items-center justify-center px-4 text-center">
       {/* Video background */}
       <video
         className="absolute inset-0 w-full h-full object-cover z-0"
@@ -31,48 +42,47 @@ function Hero() {
       />
       {/* Content */}
       <div className="relative z-20 flex flex-col items-center justify-center">
-                 <h1 className="text-6xl md:text-7xl font-extrabold text-white mb-8 drop-shadow">Your Wellness Journey</h1>
-        <p className="text-2xl md:text-3xl text-white mb-12 max-w-2xl mx-auto">Discover holistic health, expert guidance, and a supportive community. Your path to a healthier, happier you starts here.</p>
-        <button className="bg-[#26A0A2] text-white font-semibold px-12 py-5 rounded-full shadow hover:bg-charcoal transition text-xl">Start Your Journey</button>
+        <h1 className={`text-6xl md:text-7xl font-extrabold text-white mb-8 drop-shadow transition-all duration-1000 ease-out ${
+          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
+        }`}>
+          Your Wellness Journey
+        </h1>
+        <p className={`text-2xl md:text-3xl text-white mb-12 max-w-2xl mx-auto transition-all duration-1000 ease-out delay-300 ${
+          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
+        }`}>
+          Discover holistic health, expert guidance, and a supportive community. Your path to a healthier, happier you starts here.
+        </p>
+        <button 
+          onClick={scrollToWhoWeAre}
+          className={`font-semibold px-12 py-5 rounded-full shadow transition-all duration-1000 ease-out delay-500 transform hover:scale-105 ${
+            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
+          } text-xl ${
+            isDarkMode 
+              ? 'bg-black text-white hover:bg-gray-800' 
+              : 'bg-[#26A0A2] text-white hover:bg-charcoal'
+          }`}>
+          Start Your Journey
+        </button>
       </div>
     </section>
   );
 }
 
-function WhoWeAre() {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = React.useRef(null);
+function WhoWeAre({ isDarkMode }) {
+  const { elementRef, isVisible } = useScrollAnimation(0.3, 200);
+  const navigate = useNavigate();
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
-  }, []);
+  const navigateToAbout = () => {
+    navigate('/about');
+  };
 
   return (
-    <section ref={sectionRef} className="w-full py-20 px-4 bg-[#26A0A2]">
+    <section id="who-we-are" ref={elementRef} className="w-full py-20 px-4 bg-[#26A0A2]">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col lg:flex-row items-center gap-16">
           {/* Left: Image - Slide from left */}
-          <div className={`flex-1 transition-all duration-1000 ease-out ${
-            isVisible ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'
+          <div className={`flex-1 transition-all duration-1000 ease-out transform ${
+            isVisible ? 'translate-x-0 opacity-100 scale-100' : '-translate-x-full opacity-0 scale-95'
           }`}>
             <div className="relative">
               <img 
@@ -85,19 +95,25 @@ function WhoWeAre() {
           </div>
           
           {/* Right: Content - Slide from right */}
-          <div className={`flex-1 lg:pl-8 transition-all duration-1000 ease-out delay-300 ${
-            isVisible ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
+          <div className={`flex-1 lg:pl-8 transition-all duration-1000 ease-out delay-300 transform ${
+            isVisible ? 'translate-x-0 opacity-100 scale-100' : 'translate-x-full opacity-0 scale-95'
           }`}>
             <div className="mb-6">
-              <span className="inline-block bg-white/20 text-white font-semibold px-4 py-2 rounded-full text-sm mb-4">
+              <span className={`inline-block bg-white/20 text-white font-semibold px-4 py-2 rounded-full text-sm mb-4 transition-all duration-700 delay-400 ${
+                isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+              }`}>
                 About Us
               </span>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+              <h2 className={`text-4xl md:text-5xl font-bold mb-6 leading-tight transition-all duration-700 delay-500 ${
+                isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+              } ${
+                isDarkMode ? 'text-black' : 'text-white'
+              }`}>
                 Who We Are
               </h2>
             </div>
             
-            <p className="text-lg text-white/90 mb-8 leading-relaxed">
+            <p className="text-lg text-justify text-white/90 mb-8 leading-relaxed">
               We are a dedicated team of wellness professionals committed to transforming lives through comprehensive health and wellness solutions. Our mission is to empower individuals to achieve their optimal well-being through personalized care, expert guidance, and evidence-based practices.
             </p>
             
@@ -143,7 +159,13 @@ function WhoWeAre() {
               </div>
             </div>
             
-            <button className="bg-white text-[#26A0A2] font-semibold px-8 py-4 rounded-xl hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+            <button 
+              onClick={navigateToAbout}
+              className={`font-semibold px-8 py-4 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 ${
+                isDarkMode 
+                  ? 'bg-black text-white hover:bg-gray-800' 
+                  : 'bg-white text-[#26A0A2] hover:bg-gray-100'
+              }`}>
               Learn More About Us →
             </button>
           </div>
@@ -155,7 +177,7 @@ function WhoWeAre() {
 
 
 
-function ServicesOverview() {
+function ServicesOverview({ isDarkMode }) {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = React.useRef(null);
 
@@ -210,7 +232,9 @@ function ServicesOverview() {
   ];
 
   return (
-    <section ref={sectionRef} className="w-full py-16 px-4 bg-white">
+    <section ref={sectionRef} className={`w-full py-16 px-4 transition-colors duration-300 ${
+      isDarkMode ? 'bg-black' : 'bg-white'
+    }`}>
       <div className="max-w-7xl mx-auto">
         <h2 className={`text-3xl md:text-4xl font-bold text-center text-[#26A0A2] mb-10 transition-all duration-1000 ease-out ${
           isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
@@ -237,10 +261,18 @@ function ServicesOverview() {
                  <h3 className="text-lg font-bold text-white uppercase tracking-wide text-center mt-2 group-hover:opacity-0 transition-opacity duration-300">{s.title}</h3>
               </div>
               {/* Overlay: covers entire card on hover */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center px-4 bg-white opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20">
-                <h3 className="text-xl md:text-2xl font-bold text-[#26A0A2] uppercase tracking-wide text-center mb-2">{s.title}</h3>
-                <p className="text-lg md:text-xl text-gray-600 mb-2 text-center font-semibold">{s.tagline}</p>
-                <p className="text-base md:text-lg text-gray-700 mb-2 text-center">{s.details}</p>
+              <div className={`absolute inset-0 flex flex-col items-center justify-center px-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20 ${
+                isDarkMode ? 'bg-black' : 'bg-white'
+              }`}>
+                <h3 className={`text-xl md:text-2xl font-bold uppercase tracking-wide text-center mb-2 ${
+                  isDarkMode ? 'text-white' : 'text-[#26A0A2]'
+                }`}>{s.title}</h3>
+                <p className={`text-lg text-justify md:text-xl mb-2 text-center font-semibold ${
+                  isDarkMode ? 'text-gray-300' : 'text-gray-600'
+                }`}>{s.tagline}</p>
+                <p className={`text-base text-justify md:text-lg mb-2 text-center ${
+                  isDarkMode ? 'text-gray-400' : 'text-gray-700'
+                }`}>{s.details}</p>
               </div>
             </div>
           ))}
@@ -250,7 +282,7 @@ function ServicesOverview() {
   );
 }
 
-function ImpactMetrics() {
+function ImpactMetrics({ isDarkMode }) {
   const [counts, setCounts] = useState({
     sessions: 0,
     satisfaction: 0,
@@ -336,10 +368,10 @@ function ImpactMetrics() {
           <div className={`flex-1 lg:pr-8 transition-all duration-1000 ease-out ${
             hasAnimated ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'
           }`}>
-                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
-               Wellness Studio is a <span className="font-bold text-yellow-300">reliable partner,</span> that listens to your needs
+                         <h2 className="text-3xl md:text-4xl font-bold text-justify text-white mb-6 leading-tight">
+               Wellness Studio is a <span className="font-bold text-yellow-300">more reliable partner,</span> that listens to your needs
              </h2>
-                         <p className="text-white text-lg leading-relaxed mb-8">
+                         <p className="text-white text-lg text-justify leading-relaxed mb-8">
                We deeply immerse ourselves in your wellness journey to create a modern, personalized experience that reflects the identity and essence of your health goals. Our comprehensive approach combines cutting-edge wellness technology with time-tested holistic practices, ensuring every individual receives tailored guidance that addresses their unique needs. From personalized nutrition plans and expert fitness coaching to mindfulness training and stress management techniques.
              </p>
           </div>
@@ -350,50 +382,74 @@ function ImpactMetrics() {
           }`}>
             <div className="grid grid-cols-2 gap-6">
               {/* Top Left - White */}
-                             <div className="bg-white rounded-2xl p-8 relative group hover:shadow-xl transition-all duration-300">
-                 <div className="text-gray-900">
+                             <div className={`rounded-2xl p-8 relative group hover:shadow-xl transition-all duration-300 ${
+                               isDarkMode ? 'bg-black' : 'bg-white'
+                             }`}>
+                 <div className={isDarkMode ? 'text-white' : 'text-gray-900'}>
                    <div className="text-4xl font-bold mb-2 animate-pulse">
-                     <span className="inline-block transform transition-all duration-500 hover:scale-110 text-[#26A0A2]">
+                     <span className={`inline-block transform transition-all duration-500 hover:scale-110 ${
+                       isDarkMode ? 'text-white' : 'text-[#26A0A2]'
+                     }`}>
                        {counts.sessions}+
                      </span>
                    </div>
-                   <div className="text-sm text-gray-600 leading-relaxed">wellness sessions completed with personalized care</div>
+                   <div className={`text-sm leading-relaxed ${
+                     isDarkMode ? 'text-gray-300' : 'text-gray-600'
+                   }`}>wellness sessions completed with personalized care</div>
                  </div>
                </div>
 
               {/* Top Right - White */}
-                             <div className="bg-white rounded-2xl p-8 relative group hover:shadow-xl transition-all duration-300">
-                 <div className="text-gray-900">
+                             <div className={`rounded-2xl p-8 relative group hover:shadow-xl transition-all duration-300 ${
+                               isDarkMode ? 'bg-black' : 'bg-white'
+                             }`}>
+                 <div className={isDarkMode ? 'text-white' : 'text-gray-900'}>
                    <div className="text-4xl font-bold mb-2 animate-pulse">
-                     <span className="inline-block transform transition-all duration-500 hover:scale-110 text-[#26A0A2]">
+                     <span className={`inline-block transform transition-all duration-500 hover:scale-110 ${
+                       isDarkMode ? 'text-white' : 'text-[#26A0A2]'
+                     }`}>
                        {counts.satisfaction}%
                      </span>
               </div>
-                   <div className="text-sm text-gray-600 leading-relaxed">client satisfaction rate with proven results</div>
+                   <div className={`text-sm leading-relaxed ${
+                     isDarkMode ? 'text-gray-300' : 'text-gray-600'
+                   }`}>client satisfaction rate with proven results</div>
               </div>
             </div>
 
               {/* Bottom Left - White */}
-                             <div className="bg-white rounded-2xl p-8 relative group hover:shadow-xl transition-all duration-300">
-                 <div className="text-gray-900">
+                             <div className={`rounded-2xl p-8 relative group hover:shadow-xl transition-all duration-300 ${
+                               isDarkMode ? 'bg-black' : 'bg-white'
+                             }`}>
+                 <div className={isDarkMode ? 'text-white' : 'text-gray-900'}>
                    <div className="text-4xl font-bold mb-2 animate-pulse">
-                     <span className="inline-block transform transition-all duration-500 hover:scale-110 text-[#26A0A2]">
+                     <span className={`inline-block transform transition-all duration-500 hover:scale-110 ${
+                       isDarkMode ? 'text-white' : 'text-[#26A0A2]'
+                     }`}>
                        {counts.support}/7
                      </span>
               </div>
-                   <div className="text-sm text-gray-600 leading-relaxed">expert support available for your wellness journey</div>
+                   <div className={`text-sm leading-relaxed ${
+                     isDarkMode ? 'text-gray-300' : 'text-gray-600'
+                   }`}>expert support available for your wellness journey</div>
               </div>
             </div>
 
               {/* Bottom Right - White */}
-                             <div className="bg-white rounded-2xl p-8 relative group hover:shadow-xl transition-all duration-300">
-                 <div className="text-gray-900">
+                             <div className={`rounded-2xl p-8 relative group hover:shadow-xl transition-all duration-300 ${
+                               isDarkMode ? 'bg-black' : 'bg-white'
+                             }`}>
+                 <div className={isDarkMode ? 'text-white' : 'text-gray-900'}>
                    <div className="text-4xl font-bold mb-2 animate-pulse">
-                     <span className="inline-block transform transition-all duration-500 hover:scale-110 text-[#26A0A2]">
+                     <span className={`inline-block transform transition-all duration-500 hover:scale-110 ${
+                       isDarkMode ? 'text-white' : 'text-[#26A0A2]'
+                     }`}>
                        {counts.experts}+
                      </span>
                    </div>
-                   <div className="text-sm text-gray-600 leading-relaxed">certified wellness coaches and nutrition experts</div>
+                   <div className={`text-sm leading-relaxed ${
+                     isDarkMode ? 'text-gray-300' : 'text-gray-600'
+                   }`}>certified wellness coaches and nutrition experts</div>
               </div>
               </div>
             </div>
@@ -404,7 +460,7 @@ function ImpactMetrics() {
   );
 }
 
-function QuickTestimonialsPreview() {
+function QuickTestimonialsPreview({ isDarkMode }) {
   const testimonials = [
     {
       quote: "This platform has transformed my wellness journey. The personalized plans and community support are unmatched!",
@@ -439,7 +495,9 @@ function QuickTestimonialsPreview() {
     return () => clearInterval(interval);
   }, [testimonials.length]);
   return (
-    <section className="w-full py-16 px-4 flex flex-col items-center justify-center bg-white">
+    <section className={`w-full py-16 px-4 flex flex-col items-center justify-center transition-colors duration-300 ${
+      isDarkMode ? 'bg-black' : 'bg-white'
+    }`}>
       <h2 className="text-2xl md:text-3xl font-bold text-[#26A0A2] mb-8 text-center">What Our Users Say</h2>
       <div className="max-w-3xl w-full mx-auto bg-white rounded-2xl shadow-lg p-8 flex flex-col items-center relative">
         {/* Arrows */}
@@ -466,9 +524,10 @@ function QuickTestimonialsPreview() {
   );
 }
 
-function CallToActionBanner() {
+function CallToActionBanner({ isDarkMode }) {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = React.useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -493,21 +552,47 @@ function CallToActionBanner() {
     };
   }, []);
 
+  const navigateToContact = () => {
+    navigate('/contact');
+  };
+
+  const navigateToServices = () => {
+    navigate('/services');
+  };
+
   return (
-    <section ref={sectionRef} className="w-full py-16 px-2 md:px-0 flex justify-center items-center bg-[#2ad2bb] relative overflow-hidden">
+    <section ref={sectionRef} className="w-full py-16 px-2 md:px-0 flex justify-center items-center relative overflow-hidden bg-[#2ad2bb]">
       <div className="max-w-7xl w-full relative flex flex-col lg:flex-row items-center justify-between gap-12 z-10">
                  {/* Left: Content - Slide from left */}
          <div className={`flex-1 flex flex-col justify-center text-left pl-8 lg:pl-12 transition-all duration-1000 ease-out ${
            isVisible ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'
          }`}>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">Ready to Transform Your Life?</h2>
-          <p className="text-white/90 text-lg md:text-xl mb-8 leading-relaxed">
+          <h2 className={`text-3xl md:text-4xl font-extrabold mb-4 ${
+            isDarkMode ? 'text-black' : 'text-white'
+          }`}>Ready to Transform Your Life?</h2>
+          <p className="text-white/90 text-lg text-justify md:text-xl mb-8 leading-relaxed">
             Join thousands of people who have already started their wellness journey with us. 
             Get personalized guidance, expert support, and a community that cares about your success.
           </p>
           <div className="flex gap-4 flex-wrap">
-            <button className="bg-white text-[#26A0A2] font-semibold px-8 py-4 rounded-full shadow-lg hover:shadow-2xl focus:ring-4 focus:ring-white/40 transform transition-all duration-200 hover:-translate-y-1 hover:scale-105">Start Today</button>
-            <button className="bg-transparent text-white font-semibold px-8 py-4 rounded-full border-2 border-white shadow-lg hover:bg-white hover:text-[#26A0A2] focus:ring-4 focus:ring-white/40 transform transition-all duration-200 hover:-translate-y-1 hover:scale-105">Learn More</button>
+            <button 
+              onClick={navigateToContact}
+              className={`font-semibold px-8 py-4 rounded-full shadow-lg hover:shadow-2xl focus:ring-4 focus:ring-white/40 transform transition-all duration-200 hover:-translate-y-1 hover:scale-105 ${
+                isDarkMode 
+                  ? 'bg-black text-white hover:bg-gray-800' 
+                  : 'bg-white text-[#26A0A2] hover:bg-gray-100'
+              }`}>
+              Start Today
+            </button>
+            <button 
+              onClick={navigateToServices}
+              className={`font-semibold px-8 py-4 rounded-full border-2 shadow-lg focus:ring-4 focus:ring-white/40 transform transition-all duration-200 hover:-translate-y-1 hover:scale-105 ${
+                isDarkMode 
+                  ? 'bg-black text-white border-black hover:bg-gray-800' 
+                  : 'bg-transparent text-white border-white hover:bg-white hover:text-[#26A0A2]'
+              }`}>
+              Learn More
+            </button>
           </div>
         </div>
         
@@ -534,6 +619,28 @@ export default function Home() {
   const [homeDropdown, setHomeDropdown] = useState(false);
   const [servicesDropdown, setServicesDropdown] = useState(false);
   const [initials, setInitials] = useState("");
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  // Scroll to top when component mounts
+  useScrollToTop();
+
+  // Dark mode functionality
+  useEffect(() => {
+    const darkMode = localStorage.getItem('darkMode') === 'true';
+    setIsDarkMode(darkMode);
+  }, []);
+
+  useEffect(() => {
+    const handleDarkModeChange = (event) => {
+      setIsDarkMode(event.detail);
+    };
+    
+    window.addEventListener('darkModeChanged', handleDarkModeChange);
+    
+    return () => {
+      window.removeEventListener('darkModeChanged', handleDarkModeChange);
+    };
+  }, []);
 
   useEffect(() => {
   let currentUser = { firstName: '', lastName: '' };
@@ -546,14 +653,14 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#f6fffd]">
+    <div className={`min-h-screen transition-colors duration-300 ${isDarkMode ? 'bg-gray-900' : 'bg-[#f6fffd]'}`}>
       <Header />
-      <Hero />
-      <WhoWeAre />
-      <ServicesOverview />
-      <ImpactMetrics />
-      <QuickTestimonialsPreview />
-      <CallToActionBanner />
+      <Hero isDarkMode={isDarkMode} />
+      <WhoWeAre isDarkMode={isDarkMode} />
+      <ServicesOverview isDarkMode={isDarkMode} />
+      <ImpactMetrics isDarkMode={isDarkMode} />
+      <QuickTestimonialsPreview isDarkMode={isDarkMode} />
+      <CallToActionBanner isDarkMode={isDarkMode} />
       <Footer />
     </div>
   );

@@ -1,55 +1,89 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, LineChart, Line, LabelList } from 'recharts';
 import mapImg from './assets/world.png';
+import Header from './Header.jsx';
+import { 
+  getRegisteredUsers, 
+  getTotalUsersCount, 
+  registerUser, 
+  deleteUser, 
+  getUserStatistics,
+  simulateUserRegistration 
+} from './utils/userRegistration.js';
 
 // Section1 (KPI Cards Example)
 function Section1() {
-  // Function to get user login data from localStorage
-  const getUserLogins = () => {
-    const logins = localStorage.getItem('userLogins');
-    return logins ? JSON.parse(logins) : [];
-  };
+  const [users, setUsers] = useState([]);
+  const [userStats, setUserStats] = useState({});
+  const [showRecent, setShowRecent] = useState(false);
 
-  // Function to get total users count
-  const getTotalUsers = () => {
-    const logins = getUserLogins();
-    const uniqueUsers = new Set(logins.map(login => login.email));
-    return uniqueUsers.size;
-  };
-
-  // Function to record a new login
-  const recordLogin = (name, email) => {
-    const logins = getUserLogins();
-    const newLogin = {
-      name,
-      email,
-      datetime: new Date().toLocaleString('en-US', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      })
+  // Load users and stats on component mount and when data changes
+  useEffect(() => {
+    const loadData = () => {
+      const currentUsers = getRegisteredUsers();
+      const stats = getUserStatistics();
+      setUsers(currentUsers);
+      setUserStats(stats);
     };
-    logins.unshift(newLogin); // Add to beginning
-    // Keep only last 50 logins
-    if (logins.length > 50) {
-      logins.splice(50);
+
+    loadData();
+
+    // Listen for storage changes to update in real-time
+    const handleStorageChange = () => {
+      loadData();
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    
+    // Also listen for custom events
+    window.addEventListener('userRegistrationUpdated', loadData);
+
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('userRegistrationUpdated', loadData);
+    };
+  }, []);
+
+  // Function to add a test user
+  const addTestUser = () => {
+    const result = simulateUserRegistration();
+    if (result.success) {
+      // Force re-render
+      const currentUsers = getRegisteredUsers();
+      const stats = getUserStatistics();
+      setUsers(currentUsers);
+      setUserStats(stats);
+      
+      // Close and reopen modal to refresh data
+      setShowRecent(false);
+      setTimeout(() => setShowRecent(true), 100);
+    } else {
+      alert(result.message || 'Failed to add user');
     }
-    localStorage.setItem('userLogins', JSON.stringify(logins));
+  };
+
+  // Function to delete a user
+  const handleDeleteUser = (userId) => {
+    const result = deleteUser(userId);
+    if (result.success) {
+      // Force re-render
+      const currentUsers = getRegisteredUsers();
+      const stats = getUserStatistics();
+      setUsers(currentUsers);
+      setUserStats(stats);
+    } else {
+      alert(result.message || 'Failed to delete user');
+    }
   };
 
   // Get real-time data
-  const totalUsers = getTotalUsers();
-  const recentLogins = getUserLogins().slice(0, 10); // Get last 10 logins
+  const totalUsers = userStats.total || 0;
 
   const kpis = [
     { label: 'Total Users', value: totalUsers.toString(), color: '#ffe5d0' },
-    { label: 'Trainers', value: '18', color: '#d0f4ff' },
-    { label: 'Locations', value: '7', color: '#e0ffd0' },
-    { label: 'Monthly Revenue', value: '$24,000', color: '#fff9d0' },
-    { label: '% Growth', value: '+8.2%', color: '#f0e0ff' },
+    { label: 'Active Users', value: (userStats.active || 0).toString(), color: '#d0f4ff' },
+    { label: 'This Month', value: (userStats.thisMonth || 0).toString(), color: '#fff9d0' },
+    { label: 'Growth Rate', value: totalUsers > 0 ? '+12.5%' : '0%', color: '#f0e0ff' },
   ];
   const cardStyle = (color, clickable) => ({
     background: '#fff',
@@ -69,11 +103,8 @@ function Section1() {
     border: clickable ? '2px solid #2ec4b6' : 'none',
     transition: 'box-shadow 0.2s, background 0.3s',
   });
-  function RecentLoginsModal({ open, onClose }) {
+  function RegisteredUsersModal({ open, onClose }) {
     if (!open) return null;
-    
-    // Get fresh data when modal opens
-    const currentLogins = getUserLogins().slice(0, 10);
     
     return (
       <div style={{
@@ -81,66 +112,78 @@ function Section1() {
       }} onClick={onClose}>
         <div style={{ background: '#fff', borderRadius: 18, boxShadow: '0 4px 32px rgba(0,0,0,0.13)', padding: '40px 32px', minWidth: 340, maxWidth: 520, width: '90%', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }} onClick={e => e.stopPropagation()}>
           <button onClick={onClose} style={{ position: 'absolute', top: 18, right: 18, background: 'none', border: 'none', fontSize: 22, color: '#8ca1a6', cursor: 'pointer' }}>&times;</button>
-          <div style={{ fontWeight: 700, color: '#111', fontSize: 22, marginBottom: 18, textAlign: 'center' }}>User First Login Activity</div>
+          <div style={{ fontWeight: 700, color: '#111', fontSize: 22, marginBottom: 18, textAlign: 'center' }}>Registered Users ({users.length})</div>
           <div style={{ marginBottom: 16, textAlign: 'center' }}>
-            <button 
-              onClick={() => {
-                const testUsers = [
-                  { name: 'John Doe', email: 'john.doe@test.com' },
-                  { name: 'Jane Smith', email: 'jane.smith@test.com' },
-                  { name: 'Mike Johnson', email: 'mike.johnson@test.com' },
-                  { name: 'Sarah Wilson', email: 'sarah.wilson@test.com' },
-                ];
-                const randomUser = testUsers[Math.floor(Math.random() * testUsers.length)];
-                recordLogin(randomUser.name, randomUser.email);
-                // Force re-render by updating state
-                setShowRecent(false);
-                setTimeout(() => setShowRecent(true), 100);
-              }}
-              style={{
-                background: '#2ec4b6',
-                color: '#fff',
-                border: 'none',
-                borderRadius: 8,
-                padding: '8px 16px',
-                fontSize: 14,
-                fontWeight: 600,
-                cursor: 'pointer',
-                marginBottom: 8
-              }}
-            >
-              Simulate New Login
-            </button>
+            <p style={{ color: '#666', fontSize: 14, marginBottom: 8 }}>
+              Real user registrations from the welcome page
+            </p>
           </div>
-          {currentLogins.length === 0 ? (
+          {users.length === 0 ? (
             <div style={{ textAlign: 'center', color: '#8ca1a6', fontSize: 16, padding: '20px' }}>
-              No login activity recorded yet.
+              No users registered yet. Users will appear here when they sign up on the welcome page.
             </div>
           ) : (
-            <table style={{ width: '100%', borderCollapse: 'collapse', background: '#f6f8fa', borderRadius: 10, overflow: 'hidden', fontSize: 16, color: '#111' }}>
-              <thead>
-                <tr style={{ background: '#e0f7f4', color: '#111', fontWeight: 700 }}>
-                  <th style={{ padding: 14, textAlign: 'left' }}>Name</th>
-                  <th style={{ padding: 14, textAlign: 'left' }}>Email</th>
-                  <th style={{ padding: 14, textAlign: 'left' }}>First Login Time</th>
-                </tr>
-              </thead>
-              <tbody>
-                {currentLogins.map((l, i) => (
-                  <tr key={`${l.email}-${l.datetime}-${i}`} style={{ background: i % 2 === 0 ? '#fff' : '#f6f8fa', color: '#111' }}>
-                    <td style={{ padding: 14 }}>{l.name}</td>
-                    <td style={{ padding: 14 }}>{l.email}</td>
-                    <td style={{ padding: 14 }}>{l.datetime}</td>
+            <div style={{ maxHeight: '400px', overflowY: 'auto', width: '100%' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', background: '#f6f8fa', borderRadius: 10, overflow: 'hidden', fontSize: 14, color: '#111' }}>
+                <thead>
+                  <tr style={{ background: '#e0f7f4', color: '#111', fontWeight: 700 }}>
+                    <th style={{ padding: 12, textAlign: 'left' }}>Name</th>
+                    <th style={{ padding: 12, textAlign: 'left' }}>Email</th>
+                    <th style={{ padding: 12, textAlign: 'left' }}>Phone</th>
+                    <th style={{ padding: 12, textAlign: 'left' }}>Source</th>
+                    <th style={{ padding: 12, textAlign: 'left' }}>Registration Date & Time</th>
+                    <th style={{ padding: 12, textAlign: 'center' }}>Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {users.map((user, i) => (
+                    <tr key={user.id} style={{ background: i % 2 === 0 ? '#fff' : '#f6f8fa', color: '#111' }}>
+                      <td style={{ padding: 12 }}>{user.name}</td>
+                      <td style={{ padding: 12 }}>{user.email}</td>
+                      <td style={{ padding: 12 }}>{user.phone || 'N/A'}</td>
+                      <td style={{ padding: 12 }}>
+                        <span style={{
+                          background: '#f0f0f0',
+                          color: '#666',
+                          padding: '2px 6px',
+                          borderRadius: '3px',
+                          fontSize: '11px'
+                        }}>
+                          {user.source || 'Website'}
+                        </span>
+                      </td>
+                      <td style={{ padding: 12 }}>{user.registrationDate}</td>
+                      <td style={{ padding: 12, textAlign: 'center' }}>
+                        <button
+                          onClick={() => {
+                            if (window.confirm(`Are you sure you want to delete ${user.name}?`)) {
+                              handleDeleteUser(user.id);
+                            }
+                          }}
+                          style={{
+                            background: '#ff4757',
+                            color: '#fff',
+                            border: 'none',
+                            borderRadius: '4px',
+                            padding: '4px 8px',
+                            fontSize: '12px',
+                            cursor: 'pointer',
+                            fontWeight: '600'
+                          }}
+                        >
+                          Delete
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </div>
       </div>
     );
   }
-    const [showRecent, setShowRecent] = useState(false);
   
   React.useEffect(() => {
     const style = document.createElement('style');
@@ -185,7 +228,7 @@ function Section1() {
           ))}
         </div>
       </section>
-      <RecentLoginsModal open={showRecent} onClose={() => setShowRecent(false)} />
+      <RegisteredUsersModal open={showRecent} onClose={() => setShowRecent(false)} />
     </>
   );
 }
@@ -927,8 +970,9 @@ function Section6() {
 // Main Dashboard Page
 export default function FullDashboard() {
   return (
-    <div style={{ minHeight: '100vh', width: '100%', padding: '20px 0', fontFamily: 'Inter, Arial, sans-serif', overflowX: 'hidden', background: '#f0f2f5' }}>
-      <div className="dashboard-container" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 16px' }}>
+    <div style={{ minHeight: '100vh', width: '100%', fontFamily: 'Inter, Arial, sans-serif', overflowX: 'hidden', background: '#f0f2f5' }}>
+      <Header />
+      <div className="dashboard-container" style={{ maxWidth: 1200, margin: '0 auto', padding: '20px 16px' }}>
         <style>{`
           @media (max-width: 768px) {
             .dashboard-container {

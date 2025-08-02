@@ -1,7 +1,9 @@
 import React, { useEffect, useState, useRef } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useScrollAnimation } from "../hooks/useScrollAnimation";
+import { useScrollToTop } from "../hooks/useScrollToTop";
 
 // Assets from detailed folder
 import coachImg from '../assets/detailed/Karan Mehta.png';
@@ -30,6 +32,21 @@ import Footer from "../footer";
 
 const Home2 = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const navigate = useNavigate();
+
+  // Scroll to top when component mounts
+  useScrollToTop();
+
+  const scrollToExperts = () => {
+    const expertsSection = document.getElementById('experts-section');
+    if (expertsSection) {
+      expertsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const navigateToBlog = () => {
+    navigate('/blog');
+  };
 
   // Listen for dark mode changes from localStorage or other components
   useEffect(() => {
@@ -266,39 +283,42 @@ const Home2 = () => {
     <div className={`min-h-screen transition-colors duration-300 ${isDarkMode ? 'bg-gray-900' : 'bg-[#f6fffd]'}`}>
       <Header />
       {/* Hero Section - Redesigned */}
-         <section className="w-full min-h-screen flex items-center justify-center px-4 sm:px-6 md:px-8 lg:px-16 relative overflow-hidden">
-          {/* Video Background */}
-          <video 
-            autoPlay 
-            muted 
-            loop 
-            className="absolute inset-0 w-full h-full object-cover"
-          >
-            <source src={heroVideo} type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-          
-          {/* Overlay for better text readability */}
-          <div className="absolute inset-0 bg-black bg-opacity-60"></div>
-          
-          {/* Centered Content */}
-          <div className="relative z-10 text-center max-w-4xl px-4">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 leading-tight">
-              Discover Your Potential and <br className="hidden sm:block" /> Achieve <span className="text-teal-500">Wellness</span>
+      <section className="w-full min-h-screen flex items-center justify-center px-4 sm:px-6 md:px-8 lg:px-16 relative overflow-hidden">
+        {/* Video Background */}
+        <video 
+          autoPlay 
+          muted 
+          loop 
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src={heroVideo} type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        
+        {/* Overlay for better text readability */}
+        <div className="absolute inset-0 bg-black bg-opacity-60"></div>
+        
+        {/* Centered Content */}
+        <div className="relative z-10 text-center max-w-4xl px-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 leading-tight animate-fade-in-up">
+            <span className="inline-block animate-fade-in-up-delay-1">Discover Your Potential and</span> <br className="hidden sm:block" /> 
+            <span className="inline-block animate-fade-in-up-delay-2">Achieve <span className="text-teal-500">Wellness</span></span>
           </h1>
-            <p className="text-base sm:text-lg md:text-xl text-white mb-6 sm:mb-8 max-w-2xl mx-auto leading-relaxed">
-              Experience the perfect blend of fitness, nutrition, and mindfulness. Our expert-led programs are designed to help you reach your health and wellness goals with personalized guidance and support.
+          <p className="text-base sm:text-lg md:text-xl text-white mb-6 sm:mb-8 max-w-2xl mx-auto leading-relaxed animate-fade-in-up-delay-3">
+            Experience the perfect blend of fitness, nutrition, and mindfulness. Our expert-led programs are designed to help you reach your health and wellness goals with personalized guidance and support.
           </p>
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-              <button className="bg-white text-[#26A0A2] font-semibold px-6 sm:px-8 py-3 rounded-full shadow-lg hover:bg-gray-100 transition text-base sm:text-lg transform hover:scale-105">
-                Start Your Journey
-          </button>
-        </div>
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center animate-fade-in-up-delay-4">
+            <button 
+              onClick={scrollToExperts}
+              className="bg-white text-[#26A0A2] font-semibold px-6 sm:px-8 py-3 rounded-full shadow-lg hover:bg-gray-100 transition text-base sm:text-lg transform hover:scale-105">
+              Start Your Journey
+            </button>
+          </div>
         </div>
       </section>
 
                                                        {/* Our Experts Section */}
-         <section className={`w-full py-12 sm:py-16 px-4 sm:px-6 lg:px-8 transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-gray-50'}`}>
+         <section id="experts-section" className={`w-full py-12 sm:py-16 px-4 sm:px-6 lg:px-8 transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-gray-50'}`}>
            <div className="max-w-7xl mx-auto">
                           {/* Header */}
                               <div className="text-center mb-8 sm:mb-12" data-aos="fade-up" data-aos-duration="800">
@@ -401,7 +421,7 @@ const Home2 = () => {
                   </div>
                   
                   {/* Content overlay */}
-                  <div className="relative z-10 flex items-center min-h-screen px-4 sm:px-6 md:px-8 lg:px-16 py-12">
+                  <div className="relative z-10 text-justify flex items-center min-h-screen px-4 sm:px-6 md:px-8 lg:px-16 py-12">
                     <div className="text-white max-w-md sm:max-w-lg md:max-w-xl lg:max-w-md bg-black/20 sm:bg-transparent backdrop-blur-sm sm:backdrop-blur-none rounded-lg sm:rounded-none p-6 sm:p-0">
                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 animate-fade-in-up" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">Meet Our CEO</h2>
                        <p className="text-base sm:text-lg md:text-xl mb-4 sm:mb-6 leading-relaxed animate-fade-in-up" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
@@ -447,7 +467,7 @@ const Home2 = () => {
                 </section>
 
              {/* Why Choose Us Section */}
-       <section className={`w-full py-12 sm:py-16 px-4 sm:px-6 lg:px-8 transition-colors duration-300 ${isDarkMode ? 'bg-gray-900' : 'bg-white'}`}>
+       <section className={`w-full py-12 sm:py-16 px-4 sm:px-6 lg:px-8 transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
          <div className="max-w-7xl mx-auto flex flex-col gap-8 sm:gap-10">
            {/* Headline */}
            <div className="text-center mb-6 sm:mb-8" data-aos="fade-up" data-aos-duration="800">
@@ -469,7 +489,7 @@ const Home2 = () => {
              {/* Right: Progress Bars with heading and intro text */}
              <div className="flex flex-col gap-4 sm:gap-6 justify-center h-full min-h-[250px] sm:min-h-[300px]" data-aos="fade-left" data-aos-duration="800" data-aos-delay="400">
               <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#26A0A2] m-0 p-0">Our Unique Approach</h3>
-              <p className={`text-sm sm:text-base md:text-lg m-0 p-0 ${isDarkMode ? 'text-white' : 'text-gray-700'}`}>
+              <p className={`text-sm sm:text-base md:text-lg m-0 p-0 text-justify ${isDarkMode ? 'text-white' : 'text-gray-700'}`}>
                 We believe in a holistic approach to wellness, combining expert guidance, innovative programs, and a caring community. Our personalized plans and proven support systems ensure you get the results you deserve.
               </p>
                                                            <div data-aos="fade-up" data-aos-delay="600" data-aos-duration="600">
@@ -723,7 +743,7 @@ const Home2 = () => {
       )}
 
       {/* Insights Section */}
-      <section className={`w-full py-12 sm:py-16 px-4 sm:px-6 lg:px-8 transition-colors duration-300 ${isDarkMode ? 'bg-gray-900' : 'bg-white'}`}>
+      <section className={`w-full py-12 sm:py-16 text-justify px-4 sm:px-6 lg:px-8 transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
             {/* Left Content */}
@@ -778,7 +798,9 @@ const Home2 = () => {
 
               {/* CTA Button */}
               <div data-aos="fade-up" data-aos-delay="800" data-aos-duration="600">
-                <button className="bg-[#26A0A2] text-white font-semibold px-8 py-3 rounded-lg hover:bg-[#17806d] transition duration-300 transform hover:scale-105">
+                <button 
+                  onClick={navigateToBlog}
+                  className="bg-[#26A0A2] text-white font-semibold px-8 py-3 rounded-lg hover:bg-[#17806d] transition duration-300 transform hover:scale-105">
                   Explore Insights
                 </button>
               </div>

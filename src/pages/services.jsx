@@ -1,6 +1,9 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import Header from "../Header";
 import Footer from "../footer";
+import { useScrollToTop } from "../hooks/useScrollToTop";
+import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import servicesVideo from "../assets/services.mp4";
 import mentalWellnessImg from "../assets/mental.jpg";
 import sleepImg from "../assets/sleep.jpeg";
@@ -12,8 +15,22 @@ import yogaImg from "../assets/yoga.jpeg";
 import wellnessTipsImg from "../assets/tips.jpg";
 
 function ServicesHero() {
+  const { elementRef, isVisible } = useScrollAnimation(0.1, 0);
+  const navigate = useNavigate();
+
+  const scrollToServices = () => {
+    const servicesSection = document.getElementById('our-services');
+    if (servicesSection) {
+      servicesSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const navigateToContact = () => {
+    navigate('/contact');
+  };
+
   return (
-    <section className="w-full h-screen flex items-center justify-center px-4 relative overflow-hidden">
+    <section ref={elementRef} className="w-full h-screen flex items-center justify-center px-4 relative overflow-hidden">
       {/* Background Video */}
       <video 
         autoPlay 
@@ -29,19 +46,29 @@ function ServicesHero() {
       <div className="absolute inset-0 bg-black/40"></div>
       
       <div className="max-w-7xl mx-auto text-center relative z-10">
-        <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight text-white">
+        <h1 className={`text-5xl md:text-7xl font-bold mb-6 leading-tight text-white transition-all duration-1000 ease-out ${
+          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
+        }`}>
           Explore Our Services
         </h1>
-        <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed mb-8">
+        <p className={`text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed mb-8 transition-all duration-1000 ease-out delay-300 ${
+          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
+        }`}>
           Comprehensive wellness solutions designed to transform your life. 
           From personalized fitness programs to holistic health guidance, 
           we provide everything you need for your wellness journey.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <button className="bg-white text-[#26A0A2] font-semibold px-8 py-4 rounded-xl hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+        <div className={`flex flex-col sm:flex-row gap-4 justify-center transition-all duration-1000 ease-out delay-500 ${
+          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
+        }`}>
+          <button 
+            onClick={scrollToServices}
+            className="bg-white text-[#26A0A2] font-semibold px-8 py-4 rounded-xl hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
             Explore Services
           </button>
-          <button className="bg-transparent text-white font-semibold px-8 py-4 rounded-xl border-2 border-white hover:bg-white hover:text-[#26A0A2] transition-all duration-300">
+          <button 
+            onClick={navigateToContact}
+            className="bg-transparent text-white font-semibold px-8 py-4 rounded-xl border-2 border-white hover:bg-white hover:text-[#26A0A2] transition-all duration-300">
             Get Started
           </button>
         </div>
@@ -50,8 +77,9 @@ function ServicesHero() {
   );
 }
 
-function OurServices() {
+function OurServices({ isDarkMode }) {
   const [currentSection, setCurrentSection] = React.useState(0);
+  const { elementRef, isVisible } = useScrollAnimation(0.3, 200);
 
   React.useEffect(() => {
     const interval = setInterval(() => {
@@ -148,13 +176,23 @@ function OurServices() {
   const currentServices = currentSection === 0 ? section1 : section2;
 
   return (
-    <section className="w-full py-20 px-4 bg-white">
+    <section id="our-services" ref={elementRef} className={`w-full py-20 px-4 transition-colors duration-300 ${
+      isDarkMode ? 'bg-black' : 'bg-white'
+    }`}>
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+          <h2 className={`text-4xl md:text-5xl font-bold mb-6 transition-all duration-1000 ease-out delay-300 ${
+            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
+          } ${
+            isDarkMode ? 'text-white' : 'text-gray-900'
+          }`}>
             Our Services
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className={`text-xl max-w-3xl mx-auto transition-all duration-1000 ease-out delay-500 ${
+            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
+          } ${
+            isDarkMode ? 'text-gray-300' : 'text-gray-600'
+          }`}>
             Discover our comprehensive range of wellness services designed to support your health and fitness journey.
           </p>
         </div>
@@ -181,7 +219,7 @@ function OurServices() {
             </svg>
           </button>
 
-          <div className={`grid grid-cols-3 gap-0 transition-opacity duration-1000 ${currentSection === 0 ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}>
+          <div className={`grid grid-cols-3 text-justify gap-0 transition-opacity duration-1000 ${currentSection === 0 ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}>
             {section1.map((service, index) => (
               <div key={index} className="relative">
                 {service.type === "image" ? (
@@ -206,7 +244,7 @@ function OurServices() {
             ))}
           </div>
           
-          <div className={`grid grid-cols-3 gap-0 transition-opacity duration-1000 ${currentSection === 1 ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}>
+          <div className={`grid grid-cols-3 gap-0 text-justify transition-opacity duration-1000 ${currentSection === 1 ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}>
             {section2.map((service, index) => (
               <div key={index} className="relative">
                 {service.type === "image" ? (
@@ -242,9 +280,11 @@ function OurServices() {
   );
 }
 
-function SymptomGoalChecker() {
+function SymptomGoalChecker({ isDarkMode }) {
+  const navigate = useNavigate();
   const [selectedSymptoms, setSelectedSymptoms] = React.useState([]);
   const [showResults, setShowResults] = React.useState(false);
+  const { elementRef, isVisible } = useScrollAnimation(0.3, 200);
 
   const clientSymptoms = [
     {
@@ -414,38 +454,90 @@ function SymptomGoalChecker() {
 
   const handleFindServices = () => {
     if (selectedSymptoms.length > 0) {
+      // Scroll to top when showing results
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'smooth'
+      });
       setShowResults(true);
     }
   };
 
   const getRecommendedServices = () => {
     const allServices = [];
+    const seenServices = new Set();
+    
     selectedSymptoms.forEach(symptomId => {
       if (serviceRecommendations[symptomId]) {
-        allServices.push(...serviceRecommendations[symptomId]);
+        serviceRecommendations[symptomId].forEach(service => {
+          // Use service title as unique identifier to avoid duplicates
+          if (!seenServices.has(service.title)) {
+            seenServices.add(service.title);
+            allServices.push(service);
+          }
+        });
       }
     });
     return allServices;
   };
 
   const handleServiceClick = (servicePage) => {
-    // Navigate to the specific service page
-    console.log(`Navigating to ${servicePage} service page`);
-    // You can implement actual navigation here
-    // window.location.href = `/services/${servicePage}`;
+    try {
+      // Scroll to top before navigation
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'smooth'
+      });
+      
+      // Navigate to the specific service page based on servicePage value
+      switch (servicePage) {
+        case 'yoga-meditation':
+          navigate('/yoga-meditation');
+          break;
+        case 'sleep-therapy':
+          navigate('/sleep-therapy');
+          break;
+        case 'mental-wellness':
+          navigate('/mental-wellness');
+          break;
+        case 'fitness-programs':
+          navigate('/fitness-programs');
+          break;
+        case 'nutrition-guidance':
+          navigate('/diet-nutrition');
+          break;
+        case 'personal-training':
+          navigate('/fitness-programs');
+          break;
+        case 'lifestyle-coaching':
+          navigate('/lifestyle-coaching');
+          break;
+        default:
+          console.warn(`Unknown service page: ${servicePage}`);
+          break;
+      }
+    } catch (error) {
+      console.error('Error navigating to service page:', error);
+    }
   };
 
   return (
-    <section className="w-full py-20 px-4 bg-[#26A0A2]">
+    <section ref={elementRef} className="w-full py-20 px-4 bg-[#26A0A2]">
       <div className="max-w-7xl mx-auto">
-                 <div className="text-center mb-16">
-           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-             What are your current symptoms?
-           </h2>
-           <p className="text-xl text-white/90 max-w-3xl mx-auto">
-             Tell us about your symptoms and we'll guide you to the most suitable wellness services.
-           </p>
-         </div>
+        <div className="text-center mb-16">
+          <h2 className={`text-4xl md:text-5xl font-bold text-white mb-6 transition-all duration-1000 ease-out delay-300 ${
+            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
+          }`}>
+            What are your current symptoms?
+          </h2>
+          <p className={`text-xl text-white/90 max-w-3xl mx-auto transition-all duration-1000 ease-out delay-500 ${
+            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
+          }`}>
+            Tell us about your symptoms and we'll guide you to the most suitable wellness services.
+          </p>
+        </div>
 
         {!showResults ? (
           <>
@@ -458,8 +550,8 @@ function SymptomGoalChecker() {
                        key={symptom.id}
                        className={`flex items-center p-4 rounded-lg border-2 transition-all duration-300 cursor-pointer ${
                          selectedSymptoms.includes(symptom.id)
-                           ? 'border-[#26A0A2] bg-white shadow-lg'
-                           : 'border-gray-200 bg-white hover:border-[#26A0A2] hover:shadow-md'
+                           ? `border-[#26A0A2] shadow-lg ${isDarkMode ? 'bg-black' : 'bg-white'}`
+                           : `${isDarkMode ? 'border-gray-600 bg-black hover:border-[#26A0A2]' : 'border-gray-200 bg-white hover:border-[#26A0A2]'} hover:shadow-md`
                        }`}
                      >
                        <input
@@ -470,12 +562,12 @@ function SymptomGoalChecker() {
                        />
                        <div className="flex-1">
                          <div className={`font-semibold text-lg ${
-                           selectedSymptoms.includes(symptom.id) ? 'text-[#26A0A2]' : 'text-gray-900'
+                           selectedSymptoms.includes(symptom.id) ? 'text-[#26A0A2]' : (isDarkMode ? 'text-white' : 'text-gray-900')
                          }`}>
                            {symptom.title}
                          </div>
                          <div className={`text-sm mt-1 ${
-                           selectedSymptoms.includes(symptom.id) ? 'text-[#26A0A2]/80' : 'text-gray-600'
+                           selectedSymptoms.includes(symptom.id) ? 'text-[#26A0A2]/80' : (isDarkMode ? 'text-gray-300' : 'text-gray-600')
                          }`}>
                            {symptom.description}
                          </div>
@@ -491,8 +583,8 @@ function SymptomGoalChecker() {
                        key={symptom.id}
                        className={`flex items-center p-4 rounded-lg border-2 transition-all duration-300 cursor-pointer ${
                          selectedSymptoms.includes(symptom.id)
-                           ? 'border-[#26A0A2] bg-white shadow-lg'
-                           : 'border-gray-200 bg-white hover:border-[#26A0A2] hover:shadow-md'
+                           ? `border-[#26A0A2] shadow-lg ${isDarkMode ? 'bg-black' : 'bg-white'}`
+                           : `${isDarkMode ? 'border-gray-600 bg-black hover:border-[#26A0A2]' : 'border-gray-200 bg-white hover:border-[#26A0A2]'} hover:shadow-md`
                        }`}
                      >
                        <input
@@ -503,12 +595,12 @@ function SymptomGoalChecker() {
                        />
                        <div className="flex-1">
                          <div className={`font-semibold text-lg ${
-                           selectedSymptoms.includes(symptom.id) ? 'text-[#26A0A2]' : 'text-gray-900'
+                           selectedSymptoms.includes(symptom.id) ? 'text-[#26A0A2]' : (isDarkMode ? 'text-white' : 'text-gray-900')
                          }`}>
                            {symptom.title}
                          </div>
                          <div className={`text-sm mt-1 ${
-                           selectedSymptoms.includes(symptom.id) ? 'text-[#26A0A2]/80' : 'text-gray-600'
+                           selectedSymptoms.includes(symptom.id) ? 'text-[#26A0A2]/80' : (isDarkMode ? 'text-gray-300' : 'text-gray-600')
                          }`}>
                            {symptom.description}
                          </div>
@@ -535,49 +627,69 @@ function SymptomGoalChecker() {
           </>
         ) : (
           <div className="space-y-8">
-                         <div className="text-center mb-8">
-               <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                 Services to Address Your Symptoms
-               </h3>
-               <p className="text-gray-600 mb-6">
-                 Based on your symptoms, these services are specifically designed to help you find relief and improve your health.
-               </p>
-               <button
-                 onClick={() => {
-                   setShowResults(false);
-                   setSelectedSymptoms([]);
-                 }}
-                 className="text-[#26A0A2] hover:text-[#1f8a8c] font-semibold underline"
-               >
-                 ← Select different symptoms
-               </button>
-             </div>
+            <div className="text-center mb-8">
+              <h3 className={`text-2xl font-bold mb-4 ${
+                isDarkMode ? 'text-white' : 'text-gray-900'
+              }`}>
+                Recommended Services for Your Symptoms
+              </h3>
+              <p className={`mb-6 ${
+                isDarkMode ? 'text-gray-300' : 'text-gray-600'
+              }`}>
+                Based on your symptoms, these services are specifically designed to help you find relief and improve your health.
+              </p>
+              <button
+                onClick={() => {
+                  // Scroll to top
+                  window.scrollTo({
+                    top: 0,
+                    left: 0,
+                    behavior: 'smooth'
+                  });
+                  setShowResults(false);
+                  setSelectedSymptoms([]);
+                }}
+                className="bg-white text-[#26A0A2] px-6 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+              >
+                ← Back to Symptoms
+              </button>
+            </div>
 
-                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-               {getRecommendedServices().map((service, index) => (
-                 <div key={index} className="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100">
-                   <div className="w-16 h-16 rounded-lg overflow-hidden mb-4">
-                     <img 
-                       src={service.image} 
-                       alt={service.title}
-                       className="w-full h-full object-cover"
-                     />
-                   </div>
-                   <h4 className="text-lg font-bold text-gray-900 mb-3">
-                     {service.title}
-                   </h4>
-                   <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                     {service.description}
-                   </p>
-                   <button 
-                     onClick={() => handleServiceClick(service.servicePage)}
-                     className="bg-[#26A0A2] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#1f8a8c] transition-colors duration-300"
-                   >
-                     View Service Details
-                   </button>
-                 </div>
-               ))}
-             </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {getRecommendedServices().map((service, index) => (
+                <div key={`${service.title}-${index}`} className={`p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border ${
+                  isDarkMode ? 'bg-black border-gray-700' : 'bg-white border-gray-100'
+                }`}>
+                  <div className="w-16 h-16 rounded-lg overflow-hidden mb-4">
+                    <img 
+                      src={service.image} 
+                      alt={service.title || 'Service'}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        console.warn(`Failed to load image for service: ${service.title}`);
+                      }}
+                    />
+                  </div>
+                  <h4 className={`text-lg font-bold mb-3 ${
+                    isDarkMode ? 'text-white' : 'text-gray-900'
+                  }`}>
+                    {service.title || 'Service'}
+                  </h4>
+                  <p className={`text-sm leading-relaxed mb-4 ${
+                    isDarkMode ? 'text-gray-300' : 'text-gray-600'
+                  }`}>
+                    {service.description || 'No description available'}
+                  </p>
+                  <button 
+                    onClick={() => handleServiceClick(service.servicePage)}
+                    className="bg-[#26A0A2] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#1f8a8c] transition-colors duration-300"
+                  >
+                    View Service Details
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </div>
@@ -585,7 +697,7 @@ function SymptomGoalChecker() {
   );
 }
 
-function WhatYouCanAchieve() {
+function WhatYouCanAchieve({ isDarkMode }) {
   const goals = [
     {
       title: "Improved Flexibility",
@@ -614,23 +726,31 @@ function WhatYouCanAchieve() {
   ];
 
   return (
-    <section className="w-full py-20 px-4 bg-white">
+    <section className={`w-full py-20 px-4 transition-colors duration-300 ${
+      isDarkMode ? 'bg-black' : 'bg-white'
+    }`}>
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+          <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${
+            isDarkMode ? 'text-white' : 'text-gray-900'
+          }`}>
             What You Can Achieve
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className={`text-xl max-w-3xl mx-auto ${
+            isDarkMode ? 'text-gray-300' : 'text-gray-600'
+          }`}>
             Discover realistic, inspiring outcomes from using our wellness services. 
             Transform your life with proven results and sustainable improvements.
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 text-justify md:grid-cols-2 lg:grid-cols-4 gap-6">
           {goals.map((goal, index) => (
             <div 
               key={index} 
-              className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 relative overflow-hidden"
+              className={`rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 relative overflow-hidden ${
+                isDarkMode ? 'bg-black' : 'bg-white'
+              }`}
             >
               {/* Colored Tab */}
               <div className={`${goal.color} text-white p-4 rounded-tl-xl`}>
@@ -644,7 +764,9 @@ function WhatYouCanAchieve() {
                   <h3 className={`text-lg font-bold mb-3 ${goal.color.replace('bg-', 'text-')}`}>
                     {goal.title}
                   </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">
+                  <p className={`text-sm leading-relaxed ${
+                    isDarkMode ? 'text-gray-300' : 'text-gray-600'
+                  }`}>
                     {goal.description}
                   </p>
                 </div>
@@ -659,7 +781,7 @@ function WhatYouCanAchieve() {
   );
 }
 
-function HealthWellnessTips() {
+function HealthWellnessTips({ isDarkMode }) {
   const tips = [
     {
       title: "Stay Hydrated",
@@ -698,7 +820,9 @@ function HealthWellnessTips() {
           
           {/* Right Side - Tips */}
           <div className="order-1 lg:order-2 flex flex-col justify-center">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+            <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${
+              isDarkMode ? 'text-black' : 'text-white'
+            }`}>
               Health & Wellness Tips
             </h2>
             <p className="text-xl text-white/90 mb-8">
@@ -708,7 +832,9 @@ function HealthWellnessTips() {
             <div className="space-y-6">
               {tips.map((tip, index) => (
                 <div key={index} className="border-l-4 border-white pl-6 py-2">
-                  <h3 className="text-lg font-semibold text-white mb-2">
+                  <h3 className={`text-lg font-semibold mb-2 ${
+                    isDarkMode ? 'text-black' : 'text-white'
+                  }`}>
                     {tip.title}
                   </h3>
                   <p className="text-white/80 leading-relaxed">
@@ -724,22 +850,45 @@ function HealthWellnessTips() {
   );
 }
 
-function CTASection() {
+function CTASection({ isDarkMode }) {
+  const navigate = useNavigate();
+
+  const navigateToContact = () => {
+    navigate('/contact');
+  };
+
+  const scrollToServices = () => {
+    const servicesSection = document.getElementById('our-services');
+    if (servicesSection) {
+      servicesSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section className="w-full py-20 px-4 bg-white">
+    <section className={`w-full py-20 px-4 transition-colors duration-300 ${
+      isDarkMode ? 'bg-black' : 'bg-white'
+    }`}>
       <div className="max-w-7xl mx-auto text-center">
-        <h2 className="text-4xl md:text-5xl font-bold text-[#26A0A2] mb-6">
+        <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${
+          isDarkMode ? 'text-white' : 'text-[#26A0A2]'
+        }`}>
           Ready to Transform Your Life?
         </h2>
-        <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+        <p className={`text-xl max-w-3xl mx-auto mb-8 ${
+          isDarkMode ? 'text-gray-300' : 'text-gray-600'
+        }`}>
           Join thousands of people who have already improved their health and wellness with our expert guidance and proven programs.
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <button className="bg-[#26A0A2] text-white font-semibold px-8 py-4 rounded-xl hover:bg-[#1f8a8c] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+          <button 
+            onClick={navigateToContact}
+            className="bg-[#26A0A2] text-white font-semibold px-8 py-4 rounded-xl hover:bg-[#1f8a8c] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
             Get Started Today
           </button>
-          <button className="bg-transparent text-[#26A0A2] font-semibold px-8 py-4 rounded-xl border-2 border-[#26A0A2] hover:bg-[#26A0A2] hover:text-white transition-all duration-300">
+          <button 
+            onClick={scrollToServices}
+            className="bg-transparent text-[#26A0A2] font-semibold px-8 py-4 rounded-xl border-2 border-[#26A0A2] hover:bg-[#26A0A2] hover:text-white transition-all duration-300">
             Learn More
           </button>
         </div>
@@ -749,15 +898,38 @@ function CTASection() {
 }
 
 export default function Services() {
+  const [isDarkMode, setIsDarkMode] = React.useState(false);
+
+  // Scroll to top when component mounts
+  useScrollToTop();
+
+  // Dark mode functionality
+  React.useEffect(() => {
+    const darkMode = localStorage.getItem('darkMode') === 'true';
+    setIsDarkMode(darkMode);
+  }, []);
+
+  React.useEffect(() => {
+    const handleDarkModeChange = (event) => {
+      setIsDarkMode(event.detail);
+    };
+    
+    window.addEventListener('darkModeChanged', handleDarkModeChange);
+    
+    return () => {
+      window.removeEventListener('darkModeChanged', handleDarkModeChange);
+    };
+  }, []);
+
   return (
-    <div className="min-h-screen bg-white">
+    <div className={`min-h-screen transition-colors duration-300 ${isDarkMode ? 'bg-gray-900' : 'bg-white'}`}>
       <Header />
       <ServicesHero />
-      <OurServices />
-      <SymptomGoalChecker />
-      <WhatYouCanAchieve />
-      <HealthWellnessTips />
-      <CTASection />
+      <OurServices isDarkMode={isDarkMode} />
+      <SymptomGoalChecker isDarkMode={isDarkMode} />
+      <WhatYouCanAchieve isDarkMode={isDarkMode} />
+      <HealthWellnessTips isDarkMode={isDarkMode} />
+      <CTASection isDarkMode={isDarkMode} />
       <Footer />
     </div>
   );
