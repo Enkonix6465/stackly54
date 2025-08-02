@@ -263,7 +263,9 @@
 /* Custom progress bar animation */
 [data-aos="progress-bar"] {
   opacity: 0;
-  transition: opacity 0.6s ease;
+  transition-property: opacity;
+  transition-duration: 0.6s;
+  transition-timing-function: ease;
 }
 
 [data-aos="progress-bar"].aos-animate {
@@ -274,7 +276,9 @@
 [data-aos="bounce"] {
   opacity: 0;
   transform: scale(0.3);
-  transition: all 0.6s ease;
+  transition-property: opacity, transform;
+  transition-duration: 0.6s;
+  transition-timing-function: ease;
 }
 
 [data-aos="bounce"].aos-animate {
