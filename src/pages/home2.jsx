@@ -1,273 +1,140 @@
+// import ctaBgImg from '../assets/homecta.png';
+import ctaLeftImg from '../assets/fitserve.jpg';
+import ctaRightImg from '../assets/lifecoach.jpg';
+import comboBgImg from '../assets/Fitness Programs.jpg';
+import nike1Img from '../assets/nikeshoes.jpg';
+import nike2Img from '../assets/nikeshorts.webp';
+import adidas1Img from '../assets/adidas1.jpg';
+import adidas2Img from '../assets/adidas2.jpg';
+import puma1Img from '../assets/puma1.jpg';
+import puma2Img from '../assets/puma2.jpg';
+import apple1Img from '../assets/apple1.jpg';
+import apple2Img from '../assets/apple2.jpg';
+import samsung1Img from '../assets/samsung1.jpg';
+import samsung2Img from '../assets/samsung2.jpg';
+import sony1Img from '../assets/sony1.jpg';
+import sony2Img from '../assets/sony2.jpg';
+import dell1Img from '../assets/dell1.jpg';
+import dell2Img from '../assets/dell3.jpg';
+import levis1Img from '../assets/levis1.jpg';
+import levis2Img from '../assets/levis2.jpg';
+import chair from '../assets/armchair.jpg';
+import beauty from '../assets/beauty.jpg';
+
 import React, { useEffect, useState, useRef } from 'react';
+import droneImg from '../assets/why1.jpg'; // Technology
+import headphonesImg from '../assets/tips.jpg'; // Audio
+import phoneImg from '../assets/fitness.jpeg'; // Gear
+import laptopImg from '../assets/whoweare.jpg'; // Computers
 import AOS from 'aos';
 import '../aos-custom.css';
 import { Link, useNavigate } from "react-router-dom";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
-import { useScrollToTop } from "../hooks/useScrollToTop";
-
-// Assets from detailed folder
-import coachImg from '../assets/detailed/Karan Mehta.png';
-import service1Img from '../assets/detailed/Fitness Programs.jpg';
-import service2Img from '../assets/detailed/Diet & Nutrition.jpg';
-import service3Img from '../assets/detailed/Yoga & Meditation.webp';
-import expert1 from '../assets/detailed/Priya Sharma.jpeg.jpg';
-import expert2 from '../assets/detailed/Dr. Arjun Rao.jpeg.jpg';
-import expert3 from '../assets/detailed/Lina Gomez.avif';
-import eventImg from '../assets/detailed/Sleep Therapy.jpg';
-import event1Img from '../assets/yoga.jpg';
-import event2Img from '../assets/detailed/Diet & Nutrition.jpg';
-import event3Img from '../assets/detailed/Mental Wellness.jpeg.jpg';
-import why1 from '../assets/why1.jpg';
-import ceoImg from '../assets/ceo.jpg';
-// Trainer images
-import trainer1 from '../assets/trainer 1.jpg';
-import trainer2 from '../assets/trainer 2.jpeg.jpg';
-import trainer3 from '../assets/trainer 3.jpg';
-import trainer4 from '../assets/trainer 4.jpg';
-// Hero video
-import heroVideo from '../assets/herobg.mp4';
-import insightsImg from '../assets/insights.png';
 import Header from "../Header";
+import AutoScrollCarousel from "./AutoScrollCarousel";
 import Footer from "../footer";
+import dis1Img from '../assets/dis1.jpg';
+import dis2Img from '../assets/dis2.jpg';
+import dis3Img from '../assets/dis3.jpg';
+import dis4Img from '../assets/dis4.webp';
 
 const Home2 = () => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
-  const navigate = useNavigate();
+  // Language and RTL state
+  const [currentLangCode, setCurrentLangCode] = useState('en');
+  const [isRTL, setIsRTL] = useState(false);
 
-  // Scroll to top when component mounts
-  useScrollToTop();
+  // Sample products for each brand
+  const getBrandProducts = () => ({
+    Nike: [
+      { img: nike1Img, title: t('nikeAirMaxTitle'), desc: t('nikeAirMaxDesc'), price: 129.99, originalPrice: 159.99 },
+      { img: nike2Img, title: t('nikeDriFitTitle'), desc: t('nikeDriFitDesc'), price: 34.99, originalPrice: 44.99 }
+    ],
+    Adidas: [
+      { img: adidas1Img, title: t('adidasUltraboostTitle'), desc: t('adidasUltraboostDesc'), price: 179.99, originalPrice: 199.99 },
+      { img: adidas2Img, title: t('adidasEssentialsTitle'), desc: t('adidasEssentialsDesc'), price: 24.99, originalPrice: 29.99 }
+    ],
+    Puma: [
+      { img: puma1Img, title: t('pumaHoodieTitle'), desc: t('pumaHoodieDesc'), price: 54.99, originalPrice: 69.99 },
+      { img: puma2Img, title: t('pumaCapTitle'), desc: t('pumaCapDesc'), price: 19.99, originalPrice: 24.99 }
+    ],
+    Apple: [
+      { img: apple1Img, title: 'iPhone 15 Pro', desc: 'Latest Apple smartphone with titanium design.', price: 999.99, originalPrice: 1099.99 },
+      { img: apple2Img, title: 'MacBook Pro M3', desc: 'Powerful laptop for creators and professionals.', price: 1599.99, originalPrice: 1799.99 }
+    ],
+    Samsung: [
+      { img: samsung1Img, title: 'Galaxy S24 Ultra', desc: 'Flagship Android phone with S Pen and AI features.', price: 1199.99, originalPrice: 1299.99 },
+      { img: samsung2Img, title: 'Galaxy Buds Pro 2', desc: 'Premium wireless earbuds with ANC.', price: 199.99, originalPrice: 229.99 }
+    ],
+    Sony: [
+      { img: sony1Img, title: 'Sony WH-1000XM5', desc: 'Industry-leading noise cancelling headphones.', price: 349.99, originalPrice: 399.99 },
+      { img: sony2Img, title: 'Sony Bravia X90L', desc: '65" 4K Ultra HD Smart TV with Google TV.', price: 1399.99, originalPrice: 1599.99 }
+    ],
+    Dell: [
+      { img: dell1Img, title: 'Dell XPS 13 Plus', desc: 'Ultra-compact laptop with InfinityEdge display.', price: 1099.99, originalPrice: 1299.99 },
+      { img: dell2Img, title: 'Dell UltraSharp U2723QE', desc: '27-inch 4K USB-C hub monitor for professionals.', price: 549.99, originalPrice: 649.99 }
+    ],
+    "Levi's": [
+      { img: levis1Img, title: "Levi's 501 Original Jeans", desc: 'Iconic straight fit jeans with authentic details.', price: 79.99, originalPrice: 99.99 },
+      { img: levis2Img, title: "Levi's Trucker Jacket", desc: 'Classic denim jacket with timeless style.', price: 89.99, originalPrice: 109.99 }
+    ]
+  });
 
-  const scrollToExperts = () => {
-    const expertsSection = document.getElementById('experts-section');
-    if (expertsSection) {
-      expertsSection.scrollIntoView({ behavior: 'smooth' });
+  // Combo deals data
+  const getCombos = () => [
+    {
+      id: 'tech-essentials',
+      title: t('techEssentialsTitle'),
+      desc: t('techEssentialsDesc'),
+      price: 899.99,
+      originalPrice: 1199.99,
+      savings: 300,
+      img: apple1Img
+    },
+    {
+      id: 'fashion-starter',
+      title: t('fashionStarterTitle'),
+      desc: t('fashionStarterDesc'),
+      price: 149.99,
+      originalPrice: 214.99,
+      savings: 65,
+      img: levis1Img
+    },
+    {
+      id: 'home-kitchen-bundle',
+      title: t('homeComfortTitle'),
+      desc: t('homeComfortDesc'),
+      price: 199.99,
+      originalPrice: 307.99,
+      savings: 108,
+      img: chair
+    },
+    {
+      id: 'beauty-care-essentials',
+      title: 'Beauty Care Essentials',
+      desc: 'Skincare Set + Makeup Kit + Beauty Tools',
+      price: 89.99,
+      originalPrice: 149.99,
+      savings: 60,
+      img: beauty
     }
-  };
-
-  const navigateToBlog = () => {
-    navigate('/blog');
-  };
-
-  // Listen for dark mode changes from localStorage or other components
-  useEffect(() => {
-    const checkDarkMode = () => {
-      const darkMode = localStorage.getItem('darkMode') === 'true';
-      setIsDarkMode(darkMode);
-    };
-    
-    const handleDarkModeChange = (event) => {
-      setIsDarkMode(event.detail);
-    };
-    
-    checkDarkMode();
-    window.addEventListener('storage', checkDarkMode);
-    window.addEventListener('darkModeChanged', handleDarkModeChange);
-    
-    return () => {
-      window.removeEventListener('storage', checkDarkMode);
-      window.removeEventListener('darkModeChanged', handleDarkModeChange);
-    };
-  }, []);
-
-  useEffect(() => {
-    AOS.init({ duration: 1000 });
-    
-    // Custom progress bar animation
-    const animateProgressBars = () => {
-      const progressBars = document.querySelectorAll('[data-aos="progress-bar"]');
-      
-      if (progressBars.length === 0) return;
-      
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const bar = entry.target;
-            const targetWidth = bar.getAttribute('data-target-width') || '95%';
-            const delay = parseInt(bar.getAttribute('data-aos-delay') || 0);
-            
-            // Ensure bar starts at 0%
-            bar.style.width = '0%';
-            
-            setTimeout(() => {
-              bar.style.width = targetWidth;
-            }, delay);
-            
-            observer.unobserve(bar);
-          }
-        });
-      }, {
-        threshold: 0.1, // Trigger when 10% of the element is visible
-        rootMargin: '0px 0px -50px 0px' // Trigger slightly before element comes into view
-      });
-      
-      progressBars.forEach((bar) => {
-        // Ensure initial state is 0%
-        bar.style.width = '0%';
-        observer.observe(bar);
-      });
-    };
-    
-    // Run after a small delay to ensure DOM is ready
-    setTimeout(animateProgressBars, 100);
-  }, []);
-
-  const services = [
-    { title: "Personal Training", desc: "Customized sessions to achieve your fitness goals.", img: service1Img },
-    { title: "Nutrition Guidance", desc: "Expert advice for a healthier you.", img: service2Img },
-    { title: "Group Workouts", desc: "Fun, high-energy group classes for all levels.", img: service3Img },
   ];
 
-  const experts = [
-    { name: "Priya Sharma", title: "Certified Trainer", img: expert1 },
-    { name: "Dr. Arjun Rao", title: "Nutritionist", img: expert2 },
-    { name: "Lina Gomez", title: "Yoga Coach", img: expert3 },
-  ];
-
-  const faqs = [
-    { q: "How do I enroll in a program?", a: "Click 'Get Started' and choose your preferred program." },
-    { q: "Are your coaches certified?", a: "Yes, all our experts are certified." },
-    { q: "Can I cancel anytime?", a: "Absolutely! You control your membership." },
-    { q: "Do you offer trial classes?", a: "Yes, we offer free trial classes." },
-    { q: "Can I switch programs?", a: "Yes, contact support or use your dashboard." },
-  ];
-
-  const [openIndex, setOpenIndex] = useState(null);
-  const instructorAvatars = {
-    'Priya Sharma': expert1,
-    'Dr. Arjun Rao': expert2,
-    'Lina Gomez': expert3,
-    'Karan Mehta': coachImg,
-    'Sarah Chen': trainer1,
-    'Marcus Rodriguez': trainer2,
-    'Dr. Aisha Johnson': trainer3,
-    'David Thompson': trainer4,
-  };
-  const [scrollPosition, setScrollPosition] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-  const [showRegistrationForm, setShowRegistrationForm] = useState(false);
-  const [selectedEvent, setSelectedEvent] = useState(null);
-  const [showSuccessMessage, setShowSuccessMessage] = useState(false);
-  const [cardWidth, setCardWidth] = useState(344); // Default width
-  const carouselRef = useRef(null);
-
-  // Calculate card dimensions based on screen size
-  const getCardDimensions = () => {
-    const isMobile = window.innerWidth < 640; // sm breakpoint
-    const cardWidth = isMobile ? 288 : 320; // w-72 = 288px, w-80 = 320px
-    const gap = 24; // gap-6 = 24px
-    return {
-      cardWidth,
-      gap,
-      totalWidth: cardWidth + gap
-    };
-  };
-  const events = [
-    // First set of cards (from second image)
-    {
-      img: event1Img,
-      title: 'Sunrise Yoga & Meditation',
-      time: 'Saturday, 7:00 AM',
-      instructor: 'David Thompson',
-    },
-    {
-      img: event2Img,
-      title: 'Healthy Diet & Nutrition Q&A',
-      time: 'Sunday, 11:00 AM',
-      instructor: 'Marcus Rodriguez',
-    },
-    {
-      img: event3Img,
-      title: ' Mental Wellness',
-      time: 'Monday, 6:00 PM',
-      instructor: 'Dr. Aisha Johnson',
-    },
-    // Second set of cards (from first image)
-    {
-      img: service1Img, // Fitness image
-      title: 'Total Body Fitness Program',
-      time: 'Tuesday, 5:30 PM',
-      instructor: 'Sarah Chen',
-    },
-    {
-      img: eventImg, // Sleep Therapy image
-      title: 'Sleep Therapy Workshop',
-      time: 'Wednesday, 8:00 PM',
-      instructor: 'Dr. Aisha Johnson',
-    },
-    {
-      img: coachImg, // Lifestyle Coaching image
-      title: 'Lifestyle Coaching Session',
-      time: 'Friday, 4:00 PM',
-      instructor: 'Sarah Chen',
-    },
-    // Additional events to make 10 cards
-    {
-      img: trainer1,
-      title: 'Advanced Strength Training',
-      time: 'Thursday, 6:30 AM',
-      instructor: 'Sarah Chen',
-    },
-    {
-      img: trainer2,
-      title: 'Nutrition Planning Workshop',
-      time: 'Saturday, 10:00 AM',
-      instructor: 'Marcus Rodriguez',
-    },
-    {
-      img: trainer3,
-      title: 'Mind-Body Balance Session',
-      time: 'Sunday, 5:00 PM',
-      instructor: 'Dr. Aisha Johnson',
-    },
-    {
-      img: trainer4,
-      title: 'Advanced Yoga Flow',
-      time: 'Monday, 7:30 AM',
-      instructor: 'David Thompson',
-    },
-  ];
-  
-  // Calculate card width on mount and resize
-  useEffect(() => {
-    const updateCardWidth = () => {
-      const dimensions = getCardDimensions();
-      setCardWidth(dimensions.totalWidth);
-    };
-
-    updateCardWidth();
-    window.addEventListener('resize', updateCardWidth);
-    
-    return () => window.removeEventListener('resize', updateCardWidth);
-  }, []);
-
-  // Train-like continuous scroll effect
-  useEffect(() => {
-    if (isHovered) return; // Don't auto-scroll when hovered
-    
-    const interval = setInterval(() => {
-      setScrollPosition((prevPosition) => {
-        const newPosition = prevPosition + 2; // Increased speed
-        const dimensions = getCardDimensions();
-        
-        // Reset to 0 when we've scrolled through one complete set of events
-        // This creates a seamless loop without gaps
-        if (newPosition >= events.length * dimensions.totalWidth) {
-          return 0;
-        }
-        
-        return newPosition;
-      });
-    }, 50); // Faster movement (reduced from 100ms to 50ms)
-    
-    return () => clearInterval(interval);
-  }, [isHovered, events.length]);
-  
-  // Create duplicated events for seamless train-like scrolling
-  const duplicatedEvents = [...events, ...events, ...events]; // Triple the events for seamless loop
-
-  const [homeDropdown, setHomeDropdown] = useState(false);
-  const [servicesDropdown, setServicesDropdown] = useState(false);
+  const [selectedBrand, setSelectedBrand] = useState('Nike');
   const [initials, setInitials] = useState("");
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [showRegistrationForm, setShowRegistrationForm] = useState(false);
+  const [showSuccessMessage, setShowSuccessMessage] = useState(false);
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [scrollPosition, setScrollPosition] = useState(0);
+  
+  // Cart functionality
+  const [cart, setCart] = useState([]);
+  const [showCartPopup, setShowCartPopup] = useState(false);
+  const [addedProduct, setAddedProduct] = useState(null);
+  
+  const carouselRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     let currentUser = { firstName: '', lastName: '' };
@@ -279,550 +146,746 @@ const Home2 = () => {
     );
   }, []);
 
+  useEffect(() => {
+    AOS.init({
+      duration: 1000,
+      easing: 'ease-in-out',
+      once: false,
+      mirror: true
+    });
+  }, []);
+
+  // Add to cart function
+  const addToCart = (product, brand) => {
+    const productWithBrand = {
+      ...product,
+      brand: brand,
+      id: `${brand}-${product.title}`,
+      quantity: 1
+    };
+    
+    // Check if product already exists in cart
+    const existingProductIndex = cart.findIndex(item => item.id === productWithBrand.id);
+    
+    if (existingProductIndex > -1) {
+      // Update quantity if product exists
+      const updatedCart = [...cart];
+      updatedCart[existingProductIndex].quantity += 1;
+      setCart(updatedCart);
+    } else {
+      // Add new product to cart
+      setCart(prevCart => [...prevCart, productWithBrand]);
+    }
+    
+    // Show popup notification
+    setAddedProduct(productWithBrand);
+    setShowCartPopup(true);
+    
+    // Hide popup after 3 seconds
+    setTimeout(() => {
+      setShowCartPopup(false);
+      setAddedProduct(null);
+    }, 3000);
+  };
+
+  // Add combo to cart function
+  const addComboToCart = (combo) => {
+    const comboProduct = {
+      ...combo,
+      brand: 'Combo Deal',
+      quantity: 1
+    };
+    
+    // Check if combo already exists in cart
+    const existingComboIndex = cart.findIndex(item => item.id === combo.id);
+    
+    if (existingComboIndex > -1) {
+      // Update quantity if combo exists
+      const updatedCart = [...cart];
+      updatedCart[existingComboIndex].quantity += 1;
+      setCart(updatedCart);
+    } else {
+      // Add new combo to cart
+      setCart(prevCart => [...prevCart, comboProduct]);
+    }
+    
+    // Show popup notification
+    setAddedProduct(comboProduct);
+    setShowCartPopup(true);
+    
+    // Hide popup after 3 seconds
+    setTimeout(() => {
+      setShowCartPopup(false);
+      setAddedProduct(null);
+    }, 3000);
+  };
+
+  // Translation objects
+  const translations = {
+    en: {
+      // Hero section
+      heroTitle: "Shop the Best",
+      heroTitleHighlight: "E-Commerce",
+      heroTitleEnd: "Experience",
+      heroSubtitle: "Discover top brands, unbeatable deals, and seamless shopping across all categories",
+      shopNow: "Shop Now",
+      viewCollections: "View Collections",
+      
+      // Product Collections section
+      productCollectionsTitle: "Our Product Collections",
+      productCollectionsSubtitle: "Explore our curated selection of premium products",
+      
+      // Special Offers section
+      specialOffersTitle: "Special Offers",
+      specialOffersSubtitle: "Grab these exclusive deals before they're gone! Enjoy special discounts on our top products for a limited time only. Shop now and save big on your favorites.",
+      
+      // Brands section
+      brandsTitle: "Featured Brands",
+      brandsSubtitle: "Shop from the world's most trusted brands",
+      
+      // CTA section
+      ctaTitle: "Ready to Start Your Shopping Journey?",
+      ctaSubtitle: "Discover amazing products from top brands with exclusive deals and combo offers",
+      
+      // Product labels
+      originalPrice: "Original Price",
+      save: "Save",
+      addToCart: "Add to Cart",
+      
+      // Cart popup
+      addedToCart: "Added to Cart!",
+      continueShopping: "Continue Shopping",
+      viewCart: "View Cart",
+      
+      // CTA Features
+      freeShipping: "Free Shipping",
+      bestPrices: "Best Prices", 
+      premiumBrands: "Premium Brands",
+      
+      // Combo section
+      techEssentialsTitle: "Tech Essentials Combo",
+      techEssentialsDesc: "Smartphone + Wireless Earbuds + Phone Case",
+      fashionStarterTitle: "Fashion Starter Combo",
+      fashionStarterDesc: "Jeans + T-shirt + Accessories",
+      homeComfortTitle: "Home Comfort Combo",
+      homeComfortDesc: "Chair + Desk Lamp + Storage",
+      
+      // Product titles - Nike
+      nikeAirMaxTitle: "Nike Air Max 270",
+      nikeAirMaxDesc: "Comfortable running shoes with Max Air cushioning.",
+      nikeDriFitTitle: "Nike Dri-FIT Shorts", 
+      nikeDriFitDesc: "Breathable sports shorts with moisture-wicking technology.",
+      
+      // Product titles - Adidas
+      adidasUltraboostTitle: "Adidas Ultraboost 22",
+      adidasUltraboostDesc: "High-performance running shoes with responsive cushioning.",
+      adidasEssentialsTitle: "Adidas Essentials Tee",
+      adidasEssentialsDesc: "Classic cotton t-shirt with comfortable fit.",
+      
+      // Product titles - Puma
+      pumaHoodieTitle: "Puma Essential Hoodie",
+      pumaHoodieDesc: "Warm and stylish hoodie for everyday comfort.",
+      pumaCapTitle: "Puma Baseball Cap",
+      pumaCapDesc: "Sporty cap with adjustable fit for all weather."
+    },
+    
+    ar: {
+      // Hero section
+      heroTitle: "تسوق أفضل",
+      heroTitleHighlight: "تجارة إلكترونية",
+      heroTitleEnd: "تجربة",
+      heroSubtitle: "اكتشف أفضل العلامات التجارية والعروض التي لا تقاوم والتسوق السلس عبر جميع الفئات",
+      shopNow: "تسوق الآن",
+      viewCollections: "عرض المجموعات",
+      
+      // Product Collections section
+      productCollectionsTitle: "مجموعات منتجاتنا",
+      productCollectionsSubtitle: "استكشف مجموعتنا المختارة من المنتجات المميزة",
+      
+      // Special Offers section
+      specialOffersTitle: "عروض خاصة",
+      specialOffersSubtitle: "احصل على هذه العروض الحصرية قبل انتهائها! استمتع بخصومات خاصة على أفضل منتجاتنا لفترة محدودة فقط. تسوق الآن ووفر كبير على المفضلات لديك.",
+      
+      // Brands section
+      brandsTitle: "العلامات التجارية المميزة",
+      brandsSubtitle: "تسوق من العلامات التجارية الأكثر ثقة في العالم",
+      
+      // CTA section
+      ctaTitle: "مستعد لبدء رحلة التسوق؟",
+      ctaSubtitle: "اكتشف منتجات مذهلة من أفضل العلامات التجارية مع عروض حصرية وعروض مجمعة",
+      
+      // Product labels
+      originalPrice: "السعر الأصلي",
+      save: "وفر",
+      addToCart: "أضف إلى السلة",
+      
+      // Cart popup
+      addedToCart: "تم الإضافة إلى السلة!",
+      continueShopping: "متابعة التسوق",
+      viewCart: "عرض السلة",
+      
+      // CTA Features
+      freeShipping: "شحن مجاني",
+      bestPrices: "أفضل الأسعار",
+      premiumBrands: "علامات تجارية مميزة",
+      
+      // Combo section
+      techEssentialsTitle: "مجموعة التقنية الأساسية",
+      techEssentialsDesc: "هاتف ذكي + سماعات لاسلكية + حافظة هاتف",
+      fashionStarterTitle: "مجموعة الأزياء للمبتدئين", 
+      fashionStarterDesc: "جينز + تيشيرت + إكسسوارات",
+      homeComfortTitle: "مجموعة راحة المنزل",
+      homeComfortDesc: "كرسي + مصباح مكتب + تخزين",
+      
+      // Product titles - Nike
+      nikeAirMaxTitle: "نايك إير ماكس 270",
+      nikeAirMaxDesc: "حذاء جري مريح بتقنية الوسادة الهوائية القصوى.",
+      nikeDriFitTitle: "شورت نايك دراي فيت",
+      nikeDriFitDesc: "شورت رياضي قابل للتنفس بتقنية امتصاص الرطوبة.",
+      
+      // Product titles - Adidas
+      adidasUltraboostTitle: "أديداس ألترابوست 22",
+      adidasUltraboostDesc: "حذاء جري عالي الأداء بوسادة متجاوبة.",
+      adidasEssentialsTitle: "تيشيرت أديداس الأساسي",
+      adidasEssentialsDesc: "تيشيرت قطني كلاسيكي بقصة مريحة.",
+      
+      // Product titles - Puma
+      pumaHoodieTitle: "هودي بوما الأساسي", 
+      pumaHoodieDesc: "هودي دافئ وأنيق للراحة اليومية.",
+      pumaCapTitle: "قبعة بوما البيسبول",
+      pumaCapDesc: "قبعة رياضية بمقاس قابل للتعديل لجميع الأجواء."
+    },
+    
+    he: {
+      // Hero section
+      heroTitle: "קנו את הטוב ביותר",
+      heroTitleHighlight: "מסחר אלקטרוני",
+      heroTitleEnd: "חוויה",
+      heroSubtitle: "גלו מותגים מובילים, מבצעים בלתי מנוצחים וקנייה חלקה בכל הקטגוריות",
+      shopNow: "קנו עכשיו",
+      viewCollections: "צפו באוספים",
+      
+      // Product Collections section
+      productCollectionsTitle: "אוספי המוצרים שלנו",
+      productCollectionsSubtitle: "חקרו את המבחר הנבחר של מוצרים איכותיים",
+      
+      // Special Offers section
+      specialOffersTitle: "הצעות מיוחדות",
+      specialOffersSubtitle: "תפסו את המבצעים הבלעדיים האלה לפני שהם נגמרים! תהנו מהנחות מיוחדות על המוצרים המובילים שלנו לזמן محدود בלבד. קנו עכשיו וחסכו הרבה על המועדפים עליכם.",
+      
+      // Brands section
+      brandsTitle: "מותגים מובילים",
+      brandsSubtitle: "קנו מהמותגים הכי מהימנים בעולם",
+      
+      // CTA section
+      ctaTitle: "מוכנים להתחיל את מסע הקנייה?",
+      ctaSubtitle: "גלו מוצרים מדהימים ממותגים מובילים עם מבצעים בלעדיים והצעות מחבילות",
+      
+      // Product labels
+      originalPrice: "מחיר מקורי",
+      save: "חסכו",
+      addToCart: "הוסף לעגלה",
+      
+      // Cart popup
+      addedToCart: "נוסף לעגלה!",
+      continueShopping: "המשך קנייה", 
+      viewCart: "צפה בעגלה",
+      
+      // CTA Features
+      freeShipping: "משלוח חינם",
+      bestPrices: "המחירים הטובים ביותר",
+      premiumBrands: "מותגים מובילים",
+      
+      // Combo section
+      techEssentialsTitle: "חבילת טכנולוגיה בסיסית",
+      techEssentialsDesc: "סמארטפון + אוזניות אלחוטיות + כיסוי טלפון",
+      fashionStarterTitle: "חבילת אופנה למתחילים",
+      fashionStarterDesc: "ג'ינס + חולצה + אביזרים",
+      homeComfortTitle: "חבילת נוחות הבית",
+      homeComfortDesc: "כיסא + מנורת שולחן + אחסון",
+      
+      // Product titles - Nike
+      nikeAirMaxTitle: "נייקי אייר מקס 270",
+      nikeAirMaxDesc: "נעלי ריצה נוחות עם ריפוד אוויר מקסימלי.",
+      nikeDriFitTitle: "מכנסיים קצרים נייקי דריי פיט",
+      nikeDriFitDesc: "מכנסיים קצרים נושמים עם טכנולוגיית סילוק לחות.",
+      
+      // Product titles - Adidas
+      adidasUltraboostTitle: "אדידס אולטרהבוסט 22", 
+      adidasUltraboostDesc: "נעלי ריצה בביצועים גבוהים עם ריפוד מגיב.",
+      adidasEssentialsTitle: "חולזה בסיסית אדידס",
+      adidasEssentialsDesc: "חולצת כותנה קלאסית עם גזרה נוחה.",
+      
+      // Product titles - Puma
+      pumaHoodieTitle: "הודי בסיסי פומה",
+      pumaHoodieDesc: "הודי חם ומסוגנן לנוחות יומיומית.",
+      pumaCapTitle: "כובע בייסבול פומה",
+      pumaCapDesc: "כובע ספורטיבי עם התאמה מתכווננת לכל מזג אוויר."
+    }
+  };
+
+  // Translation function with dot notation support
+  const t = (key) => {
+    if (!translations || !currentLangCode) return key;
+    
+    // Handle nested object keys like 'testimonial1.name'
+    const keys = key.split('.');
+    let value = translations[currentLangCode];
+    
+    for (const k of keys) {
+      value = value?.[k];
+      if (value === undefined) break;
+    }
+    
+    // Fallback to English if not found
+    if (value === undefined) {
+      value = translations.en;
+      for (const k of keys) {
+        value = value?.[k];
+        if (value === undefined) break;
+      }
+    }
+    
+    return value || key;
+  };
+
+  // Language functionality
+  useEffect(() => {
+    // Load saved language preference
+    const savedLangCode = localStorage.getItem('selectedLanguage') || 'en';
+    setCurrentLangCode(savedLangCode);
+    setIsRTL(savedLangCode === 'ar' || savedLangCode === 'he');
+  }, []);
+
+  useEffect(() => {
+    // Listen for language change events from Header
+    const handleLanguageChange = (event) => {
+      const newLangCode = event.detail.langCode;
+      setCurrentLangCode(newLangCode);
+      setIsRTL(newLangCode === 'ar' || newLangCode === 'he');
+      localStorage.setItem('selectedLanguage', newLangCode);
+    };
+
+    window.addEventListener('languageChanged', handleLanguageChange);
+    return () => window.removeEventListener('languageChanged', handleLanguageChange);
+  }, []);
+
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${isDarkMode ? 'bg-gray-900' : 'bg-[#f6fffd]'}`}>
+    <div className={`min-h-screen w-full overflow-x-hidden transition-colors duration-300 ${isDarkMode ? 'bg-gray-900' : 'bg-white'} ${isRTL ? 'rtl' : 'ltr'}`} dir={isRTL ? 'rtl' : 'ltr'}>
       <Header />
-      {/* Hero Section - Redesigned */}
-      <section className="w-full min-h-screen flex items-center justify-center px-4 sm:px-6 md:px-8 lg:px-16 relative overflow-hidden">
-        {/* Video Background */}
-        <video 
-          autoPlay 
-          muted 
-          loop 
-          className="absolute inset-0 w-full h-full object-cover"
+
+      {/* Hero Section */}
+      <section className="w-full h-screen flex items-center justify-center px-4 sm:px-6 md:px-8 lg:px-16 relative overflow-hidden">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute top-0 left-0 w-full h-full object-cover z-0"
         >
-          <source src={heroVideo} type="video/mp4" />
+          <source src="/src/assets/home2hero.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         
-        {/* Overlay for better text readability */}
-        <div className="absolute inset-0 bg-black bg-opacity-60"></div>
+        <div className="absolute inset-0 bg-black bg-opacity-40 z-10"></div>
         
-        {/* Centered Content */}
-        <div className="relative z-10 text-center max-w-4xl px-4">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6 leading-tight animate-fade-in-up">
-            <span className="inline-block animate-fade-in-up-delay-1">Discover Your Potential and</span> <br className="hidden sm:block" /> 
-            <span className="inline-block animate-fade-in-up-delay-2">Achieve <span className="text-teal-500">Wellness</span></span>
+        <div className="relative z-20 text-center text-white max-w-5xl mx-auto">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6" data-aos="fade-up" data-aos-duration="1000">
+            {t('heroTitle')}{' '}
+            <span className="text-[#B16B6B] bg-gradient-to-r from-[#B16B6B] to-[#E57373] bg-clip-text text-transparent">
+              {t('heroTitleHighlight')}
+            </span>{' '}
+            {t('heroTitleEnd')}
           </h1>
-          <p className="text-base sm:text-lg md:text-xl text-white mb-6 sm:mb-8 max-w-2xl mx-auto leading-relaxed animate-fade-in-up-delay-3">
-            Experience the perfect blend of fitness, nutrition, and mindfulness. Our expert-led programs are designed to help you reach your health and wellness goals with personalized guidance and support.
+          <p className="text-xl md:text-2xl lg:text-3xl mb-8 max-w-4xl mx-auto leading-relaxed" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
+            {t('heroSubtitle')}
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center animate-fade-in-up-delay-4">
-            <button 
-              onClick={scrollToExperts}
-              className="bg-white text-[#26A0A2] font-semibold px-6 sm:px-8 py-3 rounded-full shadow-lg hover:bg-gray-100 transition text-base sm:text-lg transform hover:scale-105">
-              Start Your Journey
+          <div className="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="400" data-aos-duration="1000">
+            <button className="bg-[#B16B6B] text-white font-semibold px-8 py-4 rounded-full hover:bg-[#914848] transition duration-300 transform hover:scale-105 text-lg shadow-xl">
+              {t('shopNow')}
+            </button>
+            <button className="bg-transparent border-2 border-white text-white font-semibold px-8 py-4 rounded-full hover:bg-white hover:text-[#B16B6B] transition duration-300 text-lg">
+              {t('viewCollections')}
             </button>
           </div>
         </div>
       </section>
 
-                                                       {/* Our Experts Section */}
-         <section id="experts-section" className={`w-full py-12 sm:py-16 px-4 sm:px-6 lg:px-8 transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-gray-50'}`}>
-           <div className="max-w-7xl mx-auto">
-                          {/* Header */}
-                              <div className="text-center mb-8 sm:mb-12" data-aos="fade-up" data-aos-duration="800">
-                  <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Professional Team</h2>
-                  <p className={`text-base sm:text-lg ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>Our dedicated wellness experts are committed to helping you achieve your health and fitness goals.</p>
-                </div>
-              
-              {/* Team Members Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-               {[
-                 {
-                   img: trainer1,
-                   name: "Sarah Chen",
-                   role: "Personal Fitness Trainer",
-                   description: "Certified trainer with 8+ years experience in strength training and cardio fitness."
-                 },
-                 {
-                   img: trainer2,
-                   name: "Marcus Rodriguez",
-                   role: "Nutrition Specialist",
-                   description: "Registered dietitian specializing in sports nutrition and weight management."
-                 },
-                 {
-                   img: trainer3,
-                   name: "Dr. Aisha Johnson",
-                   role: "Wellness Coach",
-                   description: "Holistic wellness expert focusing on mind-body balance and stress management."
-                 },
-                 {
-                   img: trainer4,
-                   name: "David Thompson",
-                   role: "Yoga Instructor",
-                   description: "Certified yoga teacher with expertise in meditation and mindfulness practices."
-                 }
-                               ].map((member, idx) => (
-                 <div key={idx} className="text-center" data-aos="fade-up" data-aos-delay={idx * 200} data-aos-duration="800">
-                  {/* Circular Headshot */}
-                  <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full overflow-hidden bg-white shadow-lg mx-auto mb-4 sm:mb-6">
-                    <img 
-                      src={member.img} 
-                      alt={member.name} 
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  
-                  {/* Name */}
-                  <h3 className={`font-bold text-lg sm:text-xl mb-2 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                    {member.name}
-                  </h3>
-                  
-                  {/* Role */}
-                  <p className={`text-xs sm:text-sm mb-3 sm:mb-4 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                    {member.role}
-                  </p>
-                  
-                  {/* Description */}
-                  <p className={`text-xs sm:text-sm mb-4 sm:mb-6 leading-relaxed ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-                    {member.description}
-                  </p>
-                  
-                                     {/* Social Media Icons */}
-                   <div className="flex justify-center gap-2 sm:gap-3">
-                     <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-colors duration-200 ${isDarkMode ? 'bg-gray-600 hover:bg-gray-500' : 'bg-gray-300 hover:bg-white'}`}>
-                       <svg className={`w-3 h-3 sm:w-4 sm:h-4 transition-colors duration-200 ${isDarkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-gray-800'}`} fill="currentColor" viewBox="0 0 24 24">
-                         <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-                       </svg>
-                     </a>
-                     <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-colors duration-200 ${isDarkMode ? 'bg-gray-600 hover:bg-gray-500' : 'bg-gray-300 hover:bg-white'}`}>
-                       <svg className={`w-3 h-3 sm:w-4 sm:h-4 transition-colors duration-200 ${isDarkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-gray-800'}`} fill="currentColor" viewBox="0 0 24 24">
-                         <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                       </svg>
-                     </a>
-                     <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-colors duration-200 ${isDarkMode ? 'bg-gray-600 hover:bg-gray-500' : 'bg-gray-300 hover:bg-white'}`}>
-                       <svg className={`w-3 h-3 sm:w-4 sm:h-4 transition-colors duration-200 ${isDarkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-gray-800'}`} fill="currentColor" viewBox="0 0 24 24">
-                         <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017.001z"/>
-                       </svg>
-                     </a>
-                     <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-colors duration-200 ${isDarkMode ? 'bg-gray-600 hover:bg-gray-500' : 'bg-gray-300 hover:bg-white'}`}>
-                       <svg className={`w-3 h-3 sm:w-4 sm:h-4 transition-colors duration-200 ${isDarkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-gray-800'}`} fill="currentColor" viewBox="0 0 24 24">
-                         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                       </svg>
-                     </a>
-              </div>
-            </div>
-          ))}
-            </div>
+      {/* Product Collections Section */}
+      <section className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#B16B6B] mb-4">{t('productCollectionsTitle')}</h2>
+          <p className="text-lg text-gray-700 mb-12">{t('productCollectionsSubtitle')}</p>
+          <AutoScrollCarousel />
         </div>
       </section>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          {/* Meet Our CEO Section */}
-                <section className="w-full relative min-h-screen">
-                  {/* CEO Image as Background */}
-                  <div className="absolute inset-0">
-                    <img 
-                      src={ceoImg} 
-                      alt="CEO Background" 
-                      className="w-full h-full object-cover sm:object-contain lg:object-cover object-center"
+
+      {/* Shop by Brand Section */}
+      <section className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-6xl mx-auto text-center overflow-x-hidden">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#B16B6B] mb-2">Shop by Brand</h2>
+          <p className="text-lg text-gray-700 mb-8">Find your favorite brands in one place</p>
+          
+          {/* Brand Filter Buttons */}
+          <div className="flex flex-wrap justify-center gap-3 mb-8">
+            {Object.keys(getBrandProducts()).map((brand) => (
+              <button
+                key={brand}
+                onClick={() => setSelectedBrand(brand)}
+                className={`px-6 py-3 rounded-full font-semibold shadow transition cursor-pointer ${
+                  selectedBrand === brand
+                    ? 'bg-[#B16B6B] text-white'
+                    : 'bg-[#f6eaea] text-[#B16B6B] hover:bg-[#ecd6d6]'
+                }`}
+              >
+                {brand}
+              </button>
+            ))}
+          </div>
+
+          {/* Product Cards Grid - Rectangle Layout */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+            {getBrandProducts()[selectedBrand]?.map((product, index) => (
+              <div
+                key={index}
+                className="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 group"
+              >
+                <div className="flex h-64">
+                  {/* Product Image - Left Side */}
+                  <div className="relative w-1/2 overflow-hidden">
+                    <img
+                      src={product.img}
+                      alt={product.title}
+                      className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
                     />
-                    {/* Teal gradient overlay from left to center - responsive */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#26A0A2] via-[#26A0A2]/70 sm:via-[#26A0A2]/50 to-transparent"></div>
+                    <div className="absolute top-3 left-3">
+                      <span className="bg-[#B16B6B] text-white text-xs font-bold px-2 py-1 rounded-md">
+                        {selectedBrand}
+                      </span>
+                    </div>
+                    <div className="absolute top-3 right-3">
+                      <button className="bg-white/90 hover:bg-white text-gray-600 hover:text-red-500 p-1.5 rounded-full shadow-sm transition-all">
+                        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
+                        </svg>
+                      </button>
+                    </div>
                   </div>
-                  
-                  {/* Content overlay */}
-                  <div className="relative z-10 text-justify flex items-center min-h-screen px-4 sm:px-6 md:px-8 lg:px-16 py-12">
-                    <div className="text-white max-w-md sm:max-w-lg md:max-w-xl lg:max-w-md bg-black/20 sm:bg-transparent backdrop-blur-sm sm:backdrop-blur-none rounded-lg sm:rounded-none p-6 sm:p-0">
-                       <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 animate-fade-in-up" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">Meet Our CEO</h2>
-                       <p className="text-base sm:text-lg md:text-xl mb-4 sm:mb-6 leading-relaxed animate-fade-in-up" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
-                         Leading our mission to transform lives through wellness and fitness excellence.
-                       </p>
-                       <p className="text-sm sm:text-base md:text-lg mb-4 sm:mb-6 leading-relaxed opacity-90 animate-fade-in-up" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
-                         With over 15 years of experience in the health and wellness industry, our CEO has dedicated their career to helping people achieve their fitness goals and live healthier, more fulfilling lives.
-                       </p>
-                       <p className="text-sm sm:text-base md:text-lg mb-4 sm:mb-6 leading-relaxed opacity-90 animate-fade-in-up" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="800">
-                         "We believe that true wellness comes from a balanced approach to physical fitness, mental health, and nutrition. Our team of certified experts is here to guide you every step of the way."
-                       </p>
-                       
-                       {/* CEO Name */}
-                       <p className="text-base sm:text-lg md:text-xl font-semibold mb-6 sm:mb-8 opacity-95 animate-fade-in-up" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="1000">
-                         - John Smith, CEO
-                       </p>
+
+                  {/* Product Info - Right Side */}
+                  <div className="w-1/2 p-4 flex flex-col justify-between">
+                    <div>
+                      {/* Brand Name */}
+                      <p className="text-sm text-gray-500 font-medium mb-1">{selectedBrand}</p>
                       
-                                             {/* Social Media Links */}
-                       <div className="flex gap-3 sm:gap-4 animate-fade-in-up" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="1200">
-                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-all duration-300 hover:scale-110">
-                          <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-                          </svg>
-                        </a>
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-all duration-300 hover:scale-110">
-                          <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                          </svg>
-                        </a>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-all duration-300 hover:scale-110">
-                          <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017.001z"/>
-                          </svg>
-                        </a>
-                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-all duration-300 hover:scale-110">
-                          <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                          </svg>
-                        </a>
+                      {/* Product Title */}
+                      <h3 className="font-semibold text-gray-800 text-base mb-2 line-clamp-2 leading-tight">
+                        {product.title}
+                      </h3>
+                      
+                      {/* Product Description */}
+                      <p className="text-gray-600 text-sm mb-3 line-clamp-2">
+                        {product.desc}
+                      </p>
+
+                      {/* Rating */}
+                      <div className="flex items-center gap-1 mb-3">
+                        <div className="flex items-center">
+                          {[...Array(5)].map((_, i) => (
+                            <svg
+                              key={i}
+                              className={`w-3.5 h-3.5 ${i < 4 ? 'text-yellow-400' : 'text-gray-300'}`}
+                              fill="currentColor"
+                              viewBox="0 0 20 20"
+                            >
+                              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                          ))}
+                        </div>
+                        <span className="text-xs text-gray-500 ml-1">(4.0)</span>
                       </div>
                     </div>
-                  </div>
-                </section>
 
-             {/* Why Choose Us Section */}
-       <section className={`w-full py-12 sm:py-16 px-4 sm:px-6 lg:px-8 transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
-         <div className="max-w-7xl mx-auto flex flex-col gap-8 sm:gap-10">
-           {/* Headline */}
-           <div className="text-center mb-6 sm:mb-8" data-aos="fade-up" data-aos-duration="800">
-             <span
-               className="inline-block px-3 sm:px-4 py-1 rounded-full font-extrabold text-xl sm:text-2xl md:text-3xl mb-3 sm:mb-4 bg-clip-text text-transparent"
-               style={{ background: 'linear-gradient(135deg, #20c997, #0f766e)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
-             >
-               WHY CHOOSE US
-             </span>
-             <h2 className={`text-2xl sm:text-3xl md:text-4xl font-bold mb-2 ${isDarkMode ? 'text-white' : 'text-black'}`}>Empowering Your Success with Wellness Expertise</h2>
-             <p className={`max-w-2xl mx-auto text-sm sm:text-base ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>Our certified experts, personalized plans, and supportive community help you achieve your health and wellness goals with confidence and care.</p>
-           </div>
-                     {/* Main content grid: only one image and progress bars */}
-           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch min-h-[250px] sm:min-h-[300px]">
-             {/* Left: Single Image */}
-             <div className="flex flex-col justify-center h-full" data-aos="fade-right" data-aos-duration="800" data-aos-delay="200">
-               <img src={why1} alt="Wellness" className="rounded-xl w-full h-full min-h-[300px] object-cover" />
-             </div>
-             {/* Right: Progress Bars with heading and intro text */}
-             <div className="flex flex-col gap-4 sm:gap-6 justify-center h-full min-h-[250px] sm:min-h-[300px]" data-aos="fade-left" data-aos-duration="800" data-aos-delay="400">
-              <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#26A0A2] m-0 p-0">Our Unique Approach</h3>
-              <p className={`text-sm sm:text-base md:text-lg m-0 p-0 text-justify ${isDarkMode ? 'text-white' : 'text-gray-700'}`}>
-                We believe in a holistic approach to wellness, combining expert guidance, innovative programs, and a caring community. Our personalized plans and proven support systems ensure you get the results you deserve.
-              </p>
-                                                           <div data-aos="fade-up" data-aos-delay="600" data-aos-duration="600">
-                  <div className="flex justify-between mb-1">
-                    <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-black'}`}>Personalized Plans</span>
-                    <span className="text-[#26A0A2] font-bold">95%</span>
+                    <div>
+                      {/* Price */}
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="text-[#B16B6B] font-bold text-xl">
+                          ${product.price}
+                        </span>
+                        <span className="text-gray-400 line-through text-sm">
+                          ${product.originalPrice}
+                        </span>
+                      </div>
+
+                      {/* Add to Cart Button */}
+                      <button 
+                        onClick={() => addToCart(product, selectedBrand)}
+                        className="w-full bg-[#B16B6B] hover:bg-[#914848] text-white px-4 py-2.5 rounded-lg font-semibold shadow-sm hover:shadow-md transition-all duration-200 text-sm"
+                      >
+                        Add to Cart
+                      </button>
+                    </div>
                   </div>
-                                     <div className="w-full h-3 bg-[#C9FFE9] rounded-full overflow-hidden">
-                     <div 
-                       className="h-3 bg-[#26A0A2] rounded-full transition-all duration-1000 ease-out" 
-                       data-aos="progress-bar" 
-                       data-aos-delay="800" 
-                       data-aos-duration="1000"
-                       style={{ width: '0%' }}
-                       data-aos-once="true"
-                       data-target-width="95%"
-                     ></div>
-                   </div>
-                </div>
-                <div data-aos="fade-up" data-aos-delay="700" data-aos-duration="600">
-                  <div className="flex justify-between mb-1">
-                    <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-black'}`}>Community & Innovation</span>
-                    <span className="text-[#26A0A2] font-bold">90%</span>
-                  </div>
-                                     <div className="w-full h-3 bg-[#C9FFE9] rounded-full overflow-hidden">
-                     <div 
-                       className="h-3 bg-[#26A0A2] rounded-full transition-all duration-1000 ease-out" 
-                       data-aos="progress-bar" 
-                       data-aos-delay="900" 
-                       data-aos-duration="1000"
-                       style={{ width: '0%' }}
-                       data-aos-once="true"
-                       data-target-width="90%"
-                     ></div>
-              </div>
-                </div>
-                <div data-aos="fade-up" data-aos-delay="800" data-aos-duration="600">
-                  <div className="flex justify-between mb-1">
-                    <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-black'}`}>Support & Results</span>
-                    <span className="text-[#26A0A2] font-bold">98%</span>
-                  </div>
-                                     <div className="w-full h-3 bg-[#C9FFE9] rounded-full overflow-hidden">
-                     <div 
-                       className="h-3 bg-[#26A0A2] rounded-full transition-all duration-1000 ease-out" 
-                       data-aos="progress-bar" 
-                       data-aos-delay="1000" 
-                       data-aos-duration="1000"
-                       style={{ width: '0%' }}
-                       data-aos-once="true"
-                       data-target-width="98%"
-                     ></div>
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Limited Offers Section */}
+      <section className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-10 items-stretch">
+          {/* Left: Info */}
+          <div className="flex-1 flex flex-col justify-center mb-8 md:mb-0">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#B16B6B] mb-4 md:mb-8 text-left md:text-left">{t('specialOffersTitle')}</h2>
+            <p className="text-lg text-gray-700 mb-6 md:mb-10 max-w-md">{t('specialOffersSubtitle')}</p>
+            <button className="w-fit bg-[#B16B6B] text-white px-8 py-3 rounded-full font-semibold shadow hover:bg-[#914848] transition text-base">{t('shopNow')}</button>
+          </div>
+          {/* Right: 2x2 Image Grid */}
+          <div className="flex-[2] grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div className="rounded-2xl overflow-hidden shadow-lg relative">
+              <span className="absolute top-4 right-4 bg-[#B16B6B] text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow">Deal closes in 12h</span>
+              <img src={dis1Img} alt="Limited Offer 1" className="w-full h-64 object-cover" />
             </div>
+            <div className="rounded-2xl overflow-hidden shadow-lg relative">
+              <span className="absolute top-4 right-4 bg-[#B16B6B] text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow">Deal closes in 8h</span>
+              <img src={dis2Img} alt="Limited Offer 2" className="w-full h-64 object-cover" />
+            </div>
+            <div className="rounded-2xl overflow-hidden shadow-lg relative">
+              <span className="absolute top-4 right-4 bg-[#B16B6B] text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow">Deal closes in 5h</span>
+              <img src={dis3Img} alt="Limited Offer 3" className="w-full h-64 object-cover" />
+            </div>
+            <div className="rounded-2xl overflow-hidden shadow-lg relative">
+              <span className="absolute top-4 right-4 bg-[#B16B6B] text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow">Deal closes in 2h</span>
+              <img src={dis4Img} alt="Limited Offer 4" className="w-full h-64 object-cover" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Combo Deals Section */}
+      <section className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#B16B6B] mb-4">Combo Deals</h2>
+            <p className="text-lg text-gray-700 max-w-2xl mx-auto">Get more for less with our specially curated combo deals! Perfect pairings at unbeatable prices.</p>
           </div>
           
-        </div>
-      </section>
-
-           
-
-         
-
-      {/* Upcoming Events & Classes Section */}
-      <section className="w-full bg-gradient-to-br from-[#26A0A2] to-[#20c997] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white text-center mb-8 sm:mb-12">Upcoming Events & Classes</h2>
-        <div className="max-w-7xl mx-auto">
-          <div 
-            className="relative overflow-hidden"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            ref={carouselRef}
-          >
-            <div 
-              className="flex gap-6 transition-transform duration-100 ease-linear"
-              style={{ 
-                transform: `translateX(-${scrollPosition}px)`,
-                width: `${duplicatedEvents.length * getCardDimensions().totalWidth}px`
-              }}
-            >
-              {duplicatedEvents.map((event, idx) => (
-                <div 
-                  key={`${event.title}-${idx}`} 
-                  className={`event-card rounded-2xl shadow-md flex flex-col w-72 sm:w-80 flex-shrink-0 overflow-hidden transform transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-xl ${isDarkMode ? 'bg-black' : 'bg-white'}`}
-                >
-                  <img src={event.img} alt={event.title} className="w-full h-32 sm:h-40 object-cover" />
-                  <div className="p-4 sm:p-6 flex flex-col flex-1">
-                                          <h3 className={`text-base sm:text-lg md:text-xl font-bold mb-2 ${isDarkMode ? 'text-white' : 'text-[#17806d]'}`}>{event.title}</h3>
-                      <p className={`text-xs sm:text-sm mb-3 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>{event.time}</p>
-                    <div className="flex items-center gap-2 mb-4">
-                      <img src={instructorAvatars[event.instructor]} alt={event.instructor} className="w-6 h-6 sm:w-7 sm:h-7 rounded-full object-cover border-2 border-white shadow" />
-                      <span className="text-[#17806d] font-semibold text-xs sm:text-sm">{event.instructor}</span>
-                    </div>
-                    <button 
-                      onClick={() => {
-                        setSelectedEvent(event);
-                        setShowRegistrationForm(true);
-                      }}
-                      className="mt-auto bg-[#26A0A2] text-white font-semibold py-2 rounded-lg shadow hover:bg-[#17806d] transition"
-                    >
-                      Join Now
-                    </button>
-                  </div>
+          {/* Combo Deal Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Tech Essentials Combo */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 group">
+              <div className="relative">
+                <img src={apple1Img} alt="Tech Essentials Combo" className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                <div className="absolute top-3 left-3">
+                  <span className="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">25% OFF</span>
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Registration Form Modal */}
-      {showRegistrationForm && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
-            <div className="p-6">
-              {/* Header */}
-              <div className="flex justify-between items-center mb-6">
-                <h3 className="text-2xl font-bold text-[#26A0A2]">Register for Class</h3>
+                <div className="absolute top-3 right-3">
+                  <span className="bg-[#B16B6B] text-white text-xs font-bold px-2 py-1 rounded-full">Combo Deal</span>
+                </div>
+              </div>
+              <div className="p-4">
+                <h3 className="font-bold text-gray-800 text-lg mb-2">Tech Essentials Combo</h3>
+                <p className="text-sm text-gray-600 mb-3">Smartphone + Earbuds + Phone Case</p>
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <span className="text-[#B16B6B] font-bold text-xl">$899.99</span>
+                    <span className="text-gray-400 line-through text-sm ml-2">$1,199.99</span>
+                  </div>
+                  <span className="text-green-600 text-sm font-semibold">Save $300</span>
+                </div>
                 <button 
-                  onClick={() => setShowRegistrationForm(false)}
-                  className="text-gray-500 hover:text-gray-700 text-2xl font-bold"
+                  onClick={() => addComboToCart(getCombos()[0])}
+                  className="w-full bg-[#B16B6B] hover:bg-[#914848] text-white py-2.5 rounded-lg font-semibold transition-colors"
                 >
-                  ×
+                  Add Combo to Cart
                 </button>
               </div>
+            </div>
 
-              {/* Event Details */}
-              {selectedEvent && (
-                <div className="bg-gray-50 rounded-lg p-4 mb-6">
-                  <h4 className="font-semibold text-lg text-[#17806d] mb-2">{selectedEvent.title}</h4>
-                  <p className="text-gray-600 text-sm mb-1">{selectedEvent.time}</p>
-                  <p className="text-gray-600 text-sm">Instructor: {selectedEvent.instructor}</p>
+            {/* Fashion Starter Combo */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 group">
+              <div className="relative">
+                <img src={levis1Img} alt="Fashion Starter Combo" className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                <div className="absolute top-3 left-3">
+                  <span className="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">30% OFF</span>
                 </div>
-              )}
-
-              {/* Registration Form */}
-              <form 
-                className="space-y-4"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setShowRegistrationForm(false);
-                  setShowSuccessMessage(true);
-                  // Reset form after 3 seconds
-                  setTimeout(() => {
-                    setShowSuccessMessage(false);
-                  }, 3000);
-                }}
-              >
-                <div>
-                  <label className="block text-gray-700 font-medium mb-2">Full Name *</label>
-                  <input 
-                    type="text" 
-                    required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#26A0A2] focus:border-transparent"
-                    placeholder="Enter your full name"
-                  />
+                <div className="absolute top-3 right-3">
+                  <span className="bg-[#B16B6B] text-white text-xs font-bold px-2 py-1 rounded-full">Combo Deal</span>
                 </div>
-
-                <div>
-                  <label className="block text-gray-700 font-medium mb-2">Email Address *</label>
-                  <input 
-                    type="email" 
-                    required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#26A0A2] focus:border-transparent"
-                    placeholder="Enter your email"
-                  />
+              </div>
+              <div className="p-4">
+                <h3 className="font-bold text-gray-800 text-lg mb-2">Fashion Starter Combo</h3>
+                <p className="text-sm text-gray-600 mb-3">Jeans + T-Shirt + Sneakers + Belt</p>
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <span className="text-[#B16B6B] font-bold text-xl">$149.99</span>
+                    <span className="text-gray-400 line-through text-sm ml-2">$214.99</span>
+                  </div>
+                  <span className="text-green-600 text-sm font-semibold">Save $65</span>
                 </div>
-
-                <div>
-                  <label className="block text-gray-700 font-medium mb-2">Phone Number *</label>
-                  <input 
-                    type="tel" 
-                    required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#26A0A2] focus:border-transparent"
-                    placeholder="Enter your phone number"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-gray-700 font-medium mb-2">Experience Level</label>
-                  <select className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#26A0A2] focus:border-transparent">
-                    <option value="">Select your experience level</option>
-                    <option value="beginner">Beginner</option>
-                    <option value="intermediate">Intermediate</option>
-                    <option value="advanced">Advanced</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-gray-700 font-medium mb-2">Special Requirements</label>
-                  <textarea 
-                    rows="3"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#26A0A2] focus:border-transparent"
-                    placeholder="Any special requirements or notes..."
-                  ></textarea>
-                </div>
-
-                {/* Submit Button */}
                 <button 
-                  type="submit"
-                  className="w-full bg-[#26A0A2] text-white font-semibold py-3 rounded-lg hover:bg-[#17806d] transition duration-300"
+                  onClick={() => addComboToCart(getCombos()[1])}
+                  className="w-full bg-[#B16B6B] hover:bg-[#914848] text-white py-2.5 rounded-lg font-semibold transition-colors"
                 >
-                  Register Now
+                  Add Combo to Cart
                 </button>
-              </form>
+              </div>
+            </div>
 
-              {/* Terms */}
-              <p className="text-xs text-gray-500 mt-4 text-center">
-                By registering, you agree to our terms and conditions. We'll contact you shortly to confirm your registration.
-              </p>
+            {/* Home & Kitchen Bundle */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 group">
+              <div className="relative">
+                <img src={chair} alt="Home & Kitchen Bundle" className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                <div className="absolute top-3 left-3">
+                  <span className="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">35% OFF</span>
+                </div>
+                <div className="absolute top-3 right-3">
+                  <span className="bg-[#B16B6B] text-white text-xs font-bold px-2 py-1 rounded-full">Combo Deal</span>
+                </div>
+              </div>
+              <div className="p-4">
+                <h3 className="font-bold text-gray-800 text-lg mb-2">Home & Kitchen Bundle</h3>
+                <p className="text-sm text-gray-600 mb-3">Blender + Coffee Maker + Cookware Set</p>
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <span className="text-[#B16B6B] font-bold text-xl">$199.99</span>
+                    <span className="text-gray-400 line-through text-sm ml-2">$307.99</span>
+                  </div>
+                  <span className="text-green-600 text-sm font-semibold">Save $108</span>
+                </div>
+                <button 
+                  onClick={() => addComboToCart(getCombos()[2])}
+                  className="w-full bg-[#B16B6B] hover:bg-[#914848] text-white py-2.5 rounded-lg font-semibold transition-colors"
+                >
+                  Add Combo to Cart
+                </button>
+              </div>
+            </div>
+
+            {/* Beauty Care Essentials */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 group">
+              <div className="relative">
+                <img src={beauty} alt="Beauty Care Essentials" className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                <div className="absolute top-3 left-3">
+                  <span className="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">40% OFF</span>
+                </div>
+                <div className="absolute top-3 right-3">
+                  <span className="bg-[#B16B6B] text-white text-xs font-bold px-2 py-1 rounded-full">Combo Deal</span>
+                </div>
+              </div>
+              <div className="p-4">
+                <h3 className="font-bold text-gray-800 text-lg mb-2">Beauty Care Essentials</h3>
+                <p className="text-sm text-gray-600 mb-3">Skincare Set + Makeup Kit + Beauty Tools</p>
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <span className="text-[#B16B6B] font-bold text-xl">$89.99</span>
+                    <span className="text-gray-400 line-through text-sm ml-2">$149.99</span>
+                  </div>
+                  <span className="text-green-600 text-sm font-semibold">Save $60</span>
+                </div>
+                <button 
+                  onClick={() => addComboToCart(getCombos()[3])}
+                  className="w-full bg-[#B16B6B] hover:bg-[#914848] text-white py-2.5 rounded-lg font-semibold transition-colors"
+                >
+                  Add Combo to Cart
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      )}
+      </section>
 
-      {/* Success Message Modal */}
-      {showSuccessMessage && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 text-center">
+      {/* CTA Section */}
+      <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-[#B16B6B] to-[#914848] relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-10 left-10 w-32 h-32 border-2 border-white rounded-full"></div>
+          <div className="absolute bottom-10 right-10 w-24 h-24 border-2 border-white rounded-full"></div>
+          <div className="absolute top-1/2 left-1/4 w-16 h-16 border border-white rounded-full"></div>
+        </div>
+
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          {/* Main Heading */}
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+            {t('ctaTitle')}
+          </h2>
+
+          {/* Subtext */}
+          <p className="text-xl md:text-2xl text-white/90 mb-4 max-w-2xl mx-auto leading-relaxed">
+            {t('ctaSubtitle')}
+          </p>
+
+          {/* Features List */}
+          <div className="flex flex-wrap justify-center gap-6 md:gap-8 mb-10 text-white/80">
+            <div className="flex items-center gap-2">
+              <svg className="w-5 h-5 text-yellow-300" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+              </svg>
+              <span>{t('freeShipping')}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <svg className="w-5 h-5 text-yellow-300" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+              </svg>
+              <span>{t('bestPrices')}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <svg className="w-5 h-5 text-yellow-300" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+              </svg>
+              <span>{t('premiumBrands')}</span>
+            </div>
+          </div>
+
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <button className="bg-white text-[#B16B6B] px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-lg min-w-[200px]">
+              {t('shopNow')}
+            </button>
+             
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+
+      {/* Cart Popup Notification */}
+      {showCartPopup && addedProduct && (
+        <div className="fixed top-20 right-4 z-50 bg-white rounded-lg shadow-2xl border border-gray-200 p-4 max-w-sm animate-slide-in">
+          <div className="flex items-start gap-3">
             {/* Success Icon */}
-            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+            <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+              <svg className="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
               </svg>
             </div>
             
-            {/* Success Message */}
-            <h3 className="text-2xl font-bold text-gray-800 mb-4">Registration Successful!</h3>
-            <p className="text-gray-600 mb-6">
-              Thank you for registering for the class. We've sent a confirmation email with all the details.
-            </p>
-            
-            {/* Event Details */}
-            {selectedEvent && (
-              <div className="bg-gray-50 rounded-lg p-4 mb-6">
-                <h4 className="font-semibold text-lg text-[#17806d] mb-2">{selectedEvent.title}</h4>
-                <p className="text-gray-600 text-sm mb-1">{selectedEvent.time}</p>
-                <p className="text-gray-600 text-sm">Instructor: {selectedEvent.instructor}</p>
+            {/* Content */}
+            <div className="flex-1 min-w-0">
+              <h3 className="text-sm font-semibold text-gray-900">{t('addedToCart')}</h3>
+              <p className="text-sm text-gray-600 truncate">{addedProduct.title}</p>
+              <p className="text-xs text-gray-500">{addedProduct.brand} • ${addedProduct.price}</p>
+              
+              {/* Cart Summary */}
+              <div className="mt-2 pt-2 border-t border-gray-100">
+                <p className="text-xs text-gray-600">Cart: {cart.length} item{cart.length !== 1 ? 's' : ''}</p>
               </div>
-            )}
+            </div>
             
             {/* Close Button */}
             <button 
-              onClick={() => setShowSuccessMessage(false)}
-              className="bg-[#26A0A2] text-white font-semibold px-8 py-3 rounded-lg hover:bg-[#17806d] transition duration-300"
+              onClick={() => setShowCartPopup(false)}
+              className="flex-shrink-0 text-gray-400 hover:text-gray-600 transition-colors"
             >
-              Close
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+              </svg>
             </button>
           </div>
         </div>
       )}
-
-      {/* Insights Section */}
-      <section className={`w-full py-12 sm:py-16 text-justify px-4 sm:px-6 lg:px-8 transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
-            {/* Left Content */}
-            <div className="space-y-6 sm:space-y-8">
-              <div data-aos="fade-right" data-aos-duration="800">
-                <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                  Wellness <span className="text-[#26A0A2]">Insights</span>
-                </h2>
-                <p className={`text-base sm:text-lg leading-relaxed mb-6 sm:mb-8 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                  Discover the latest trends, research, and expert insights in health and wellness. Our comprehensive analysis helps you make informed decisions about your fitness journey.
-                </p>
-              </div>
-
-              {/* Insight Cards */}
-              <div className="space-y-4 sm:space-y-6">
-                <div className="flex items-start space-x-3 sm:space-x-4" data-aos="fade-up" data-aos-delay="200" data-aos-duration="600">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#26A0A2] rounded-full flex items-center justify-center flex-shrink-0">
-                    <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                  </div>
-                                      <div>
-                      <h3 className={`text-lg sm:text-xl font-semibold mb-2 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Evidence-Based Approach</h3>
-                      <p className={`text-sm sm:text-base ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>All our recommendations are backed by the latest scientific research and proven methodologies.</p>
-                    </div>
-                </div>
-
-                <div className="flex items-start space-x-3 sm:space-x-4" data-aos="fade-up" data-aos-delay="400" data-aos-duration="600">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#26A0A2] rounded-full flex items-center justify-center flex-shrink-0">
-                    <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className={`text-lg sm:text-xl font-semibold mb-2 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Personalized Strategies</h3>
-                    <p className={`text-sm sm:text-base ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>Tailored wellness strategies that adapt to your unique lifestyle and goals.</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-3 sm:space-x-4" data-aos="fade-up" data-aos-delay="600" data-aos-duration="600">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#26A0A2] rounded-full flex items-center justify-center flex-shrink-0">
-                    <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className={`text-lg sm:text-xl font-semibold mb-2 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Community Support</h3>
-                    <p className={`text-sm sm:text-base ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>Join a supportive community of like-minded individuals on their wellness journey.</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* CTA Button */}
-              <div data-aos="fade-up" data-aos-delay="800" data-aos-duration="600">
-                <button 
-                  onClick={navigateToBlog}
-                  className="bg-[#26A0A2] text-white font-semibold px-8 py-3 rounded-lg hover:bg-[#17806d] transition duration-300 transform hover:scale-105">
-                  Explore Insights
-                </button>
-              </div>
-            </div>
-
-            {/* Right Image */}
-            <div className="relative" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
-              <img 
-                src={insightsImg} 
-                alt="Wellness Insights" 
-                className="w-full h-[500px] object-cover rounded-2xl shadow-2xl relative z-10"
-              />
-              {/* Decorative Elements - Overlapping on Image */}
-              <div className="absolute -top-4 -right-4 w-24 h-24 bg-[#26A0A2] rounded-full opacity-30 z-20"></div>
-              <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-[#20c997] rounded-full opacity-25 z-20"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      {/* Footer */}
-      <Footer />
     </div>
   );
 };

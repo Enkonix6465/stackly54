@@ -81,9 +81,6 @@ function Section1() {
 
   const kpis = [
     { label: 'Total Users', value: totalUsers.toString(), color: '#ffe5d0' },
-    { label: 'Active Users', value: (userStats.active || 0).toString(), color: '#d0f4ff' },
-    { label: 'This Month', value: (userStats.thisMonth || 0).toString(), color: '#fff9d0' },
-    { label: 'Growth Rate', value: totalUsers > 0 ? '+12.5%' : '0%', color: '#f0e0ff' },
   ];
   const cardStyle = (color, clickable) => ({
     background: '#fff',
@@ -100,7 +97,7 @@ function Section1() {
     position: 'relative',
     overflow: 'hidden',
     cursor: clickable ? 'pointer' : 'default',
-    border: clickable ? '2px solid #2ec4b6' : 'none',
+    border: clickable ? '2px solid #B16B6B' : 'none',
     transition: 'box-shadow 0.2s, background 0.3s',
   });
   function RegisteredUsersModal({ open, onClose }) {
@@ -126,7 +123,7 @@ function Section1() {
             <div style={{ maxHeight: '400px', overflowY: 'auto', width: '100%' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', background: '#f6f8fa', borderRadius: 10, overflow: 'hidden', fontSize: 14, color: '#111' }}>
                 <thead>
-                  <tr style={{ background: '#e0f7f4', color: '#111', fontWeight: 700 }}>
+                  <tr style={{ background: '#f6eaea', color: '#111', fontWeight: 700 }}>
                     <th style={{ padding: 12, textAlign: 'left' }}>Name</th>
                     <th style={{ padding: 12, textAlign: 'left' }}>Email</th>
                     <th style={{ padding: 12, textAlign: 'left' }}>Phone</th>
@@ -161,7 +158,7 @@ function Section1() {
                             }
                           }}
                           style={{
-                            background: '#ff4757',
+                            background: '#B16B6B',
                             color: '#fff',
                             border: 'none',
                             borderRadius: '4px',
@@ -189,8 +186,8 @@ function Section1() {
     const style = document.createElement('style');
     style.innerHTML = `
       .kpi-card:hover {
-        background: linear-gradient(90deg, #20c997 0%, #2ec4b6 100%) !important;
-        box-shadow: 0 4px 24px rgba(46,196,182,0.18);
+        background: linear-gradient(90deg, #B16B6B 0%, #B16B6B 100%) !important;
+        box-shadow: 0 4px 24px rgba(177,107,107,0.18);
       }
       .kpi-card:hover span {
         color: #fff !important;
@@ -202,7 +199,7 @@ function Section1() {
   return (
     <>
       <h1 style={{ color: '#000', fontSize: 48, fontWeight: 800, margin: '32px 0 24px 0', textAlign: 'center', letterSpacing: '-1px' }}>
-         Health & Wellness Dashboard
+         Admin Dashboard
       </h1>
       <section style={{ background: 'transparent', borderRadius: 12, marginBottom: 32, padding: 0 }}>
         <div
@@ -222,8 +219,8 @@ function Section1() {
               style={cardStyle(kpi.color, kpi.label === 'Total Users')}
               onClick={kpi.label === 'Total Users' ? () => setShowRecent(true) : undefined}
             >
-              <span style={{ fontSize: 20, color: '#2e5d50', fontWeight: 700 }}>{kpi.label}</span>
-              <span style={{ fontSize: 20, fontWeight: 700, color: '#1a3c34', marginBottom: 2 }}>{kpi.value}</span>
+              <span style={{ fontSize: 20, color: kpi.label === 'Total Users' ? '#B16B6B' : '#2e5d50', fontWeight: 700 }}>{kpi.label}</span>
+              <span style={{ fontSize: 20, fontWeight: 700, color: kpi.label === 'Total Users' ? '#B16B6B' : '#1a3c34', marginBottom: 2 }}>{kpi.value}</span>
             </div>
           ))}
         </div>
@@ -969,74 +966,97 @@ function Section6() {
 
 // Main Dashboard Page
 export default function FullDashboard() {
+  // Demo data for graphs
+  const ordersData = [
+    { month: 'Jan', orders: 800 },
+    { month: 'Feb', orders: 1200 },
+    { month: 'Mar', orders: 1800 },
+    { month: 'Apr', orders: 2200 },
+    { month: 'May', orders: 2600 },
+    { month: 'Jun', orders: 3000 },
+    { month: 'Jul', orders: 3500 },
+    { month: 'Aug', orders: 4000 },
+    { month: 'Sep', orders: 4200 },
+    { month: 'Oct', orders: 4500 },
+    { month: 'Nov', orders: 4700 },
+    { month: 'Dec', orders: 5000 },
+  ];
+  const productCategoryData = [
+    { category: 'Electronics', sales: 3200 },
+    { category: 'Fashion', sales: 2800 },
+    { category: 'Home', sales: 2100 },
+    { category: 'Beauty', sales: 1700 },
+    { category: 'Sports', sales: 1500 },
+    { category: 'Books', sales: 1200 },
+  ];
+  const customerGrowthData = [
+    { month: 'Jan', customers: 200 },
+    { month: 'Feb', customers: 400 },
+    { month: 'Mar', customers: 700 },
+    { month: 'Apr', customers: 1100 },
+    { month: 'May', customers: 1600 },
+    { month: 'Jun', customers: 2200 },
+    { month: 'Jul', customers: 3000 },
+    { month: 'Aug', customers: 3900 },
+    { month: 'Sep', customers: 4800 },
+    { month: 'Oct', customers: 5700 },
+    { month: 'Nov', customers: 6500 },
+    { month: 'Dec', customers: 7500 },
+  ];
+
   return (
     <div style={{ minHeight: '100vh', width: '100%', fontFamily: 'Inter, Arial, sans-serif', overflowX: 'hidden', background: '#f0f2f5' }}>
       <Header />
       <div className="dashboard-container" style={{ maxWidth: 1200, margin: '0 auto', padding: '20px 16px' }}>
-        <style>{`
-          @media (max-width: 768px) {
-            .dashboard-container {
-              padding: 0 12px !important;
-            }
-            .kpi-grid {
-              grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
-              gap: 16px !important;
-            }
-            .section-container {
-              flex-direction: column !important;
-              gap: 20px !important;
-            }
-            .chart-container {
-              min-height: 200px !important;
-            }
-            .button-group {
-              flex-wrap: wrap !important;
-              gap: 8px !important;
-            }
-            .button-group button {
-              font-size: 14px !important;
-              padding: 6px 16px !important;
-            }
-            .section5-grid {
-              grid-template-columns: 1fr !important;
-              gap: 16px !important;
-            }
-            .section5-col {
-              min-width: 0 !important;
-              width: 100% !important;
-            }
-            .section6-flex {
-              flex-direction: column !important;
-              gap: 20px !important;
-            }
-            .section6-map, .section6-chart {
-              min-width: 0 !important;
-              width: 100% !important;
-              height: 200px !important;
-            }
-          }
-          @media (max-width: 480px) {
-            .dashboard-container {
-              padding: 0 8px !important;
-            }
-            .kpi-grid {
-              grid-template-columns: 1fr !important;
-              gap: 12px !important;
-            }
-            .chart-container {
-              min-height: 180px !important;
-            }
-            .button-group button {
-              font-size: 12px !important;
-              padding: 4px 12px !important;
-            }
-          }
-        `}</style>
-        <div className="dashboard-section"><Section1 /></div>
-        <div className="dashboard-section"><Section2 /></div>
-        <div className="dashboard-section"><Section3 /></div>
-        <div className="dashboard-section"><Section5 /></div>
-        <div className="dashboard-section"><Section6 /></div>
+        <Section1 />
+        {/* Attractive, website-relevant graphs */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32, margin: '32px 0' }}>
+          {/* Orders Delivered Over Time */}
+          <div style={{ background: '#fff', borderRadius: 18, boxShadow: '0 2px 12px rgba(177,107,107,0.10)', padding: 24 }}>
+            <h2 style={{ color: '#B16B6B', fontWeight: 700, fontSize: 22, marginBottom: 12 }}>Orders Delivered Over Time</h2>
+            <ResponsiveContainer width="100%" height={260}>
+              <AreaChart data={ordersData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="colorOrders" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#B16B6B" stopOpacity={0.4}/>
+                    <stop offset="95%" stopColor="#B16B6B" stopOpacity={0}/>
+                  </linearGradient>
+                </defs>
+                <XAxis dataKey="month" tick={{ fontSize: 13, fill: '#B16B6B' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 13, fill: '#B16B6B' }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0e0e0" />
+                <Tooltip />
+                <Area type="monotone" dataKey="orders" stroke="#B16B6B" fillOpacity={1} fill="url(#colorOrders)" strokeWidth={3} />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+          {/* Product Category Sales */}
+          <div style={{ background: '#fff', borderRadius: 18, boxShadow: '0 2px 12px rgba(177,107,107,0.10)', padding: 24 }}>
+            <h2 style={{ color: '#B16B6B', fontWeight: 700, fontSize: 22, marginBottom: 12 }}>Product Category Sales</h2>
+            <ResponsiveContainer width="100%" height={260}>
+              <BarChart data={productCategoryData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
+                <XAxis dataKey="category" tick={{ fontSize: 13, fill: '#B16B6B' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 13, fill: '#B16B6B' }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0e0e0" />
+                <Tooltip />
+                <Bar dataKey="sales" fill="#B16B6B" barSize={32} radius={[8,8,0,0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+        {/* Customer Growth Graph (full width) */}
+        <div style={{ background: '#fff', borderRadius: 18, boxShadow: '0 2px 12px rgba(177,107,107,0.10)', padding: 24, marginBottom: 32 }}>
+          <h2 style={{ color: '#B16B6B', fontWeight: 700, fontSize: 22, marginBottom: 12 }}>Customer Growth</h2>
+          <ResponsiveContainer width="100%" height={260}>
+            <LineChart data={customerGrowthData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
+              <XAxis dataKey="month" tick={{ fontSize: 13, fill: '#B16B6B' }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fontSize: 13, fill: '#B16B6B' }} axisLine={false} tickLine={false} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0e0e0" />
+              <Tooltip />
+              <Line type="monotone" dataKey="customers" stroke="#B16B6B" strokeWidth={3} dot={{ fill: '#B16B6B', r: 5 }} />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
       </div>
     </div>
   );

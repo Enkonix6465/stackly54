@@ -35,12 +35,12 @@ export default function Footer() {
                  {/* Brand & Tagline */}
          <div className="flex flex-col items-start space-y-3">
            <img src="/src/assets/logo.png" alt="Logo" className="h-28 w-28 object-contain" />
-           <span className="font-bold text-lg text-green-700">Health & Wellness</span>
-           <span className="text-sm  text-white">Empowering healthy lifestyles every day.</span>
+           <span className="font-bold text-lg" style={{ color: '#E57373' }}>ShopEase</span>
+           <span className="text-sm text-white">Your one-stop online shop for electronics, fashion, home essentials, and more. Discover top deals, fast delivery, and a seamless shopping experience!</span>
          </div>
         {/* Quick Navigation */}
         <div>
-          <h3 className="font-semibold mb-3 text-[#26A0A2]">Quick Links</h3>
+          <h3 className="font-semibold mb-3" style={{ color: '#E57373' }}>Quick Links</h3>
           <ul className="space-y-2">
             <li><Link to="/home1" className="hover:text-blue-600">Home</Link></li>
             <li><Link to="/about" className="hover:text-blue-600">About Us</Link></li>
@@ -51,28 +51,29 @@ export default function Footer() {
         </div>
                  {/* Explore Services */}
          <div>
-           <h3 className="font-semibold mb-3 text-[#26A0A2]">Explore Services</h3>
+           <h3 className="font-semibold mb-3" style={{ color: '#E57373' }}>Explore Services</h3>
            <ul className="space-y-2">
-             <li><Link to="/yoga" className="hover:text-blue-600">Yoga & Meditation</Link></li>
-             <li><Link to="/diet-nutrition" className="hover:text-blue-600">Diet & Nutrition</Link></li>
-             <li><Link to="/mental-wellness" className="hover:text-blue-600">Mental Wellness</Link></li>
-             <li><Link to="/fitness-programs" className="hover:text-blue-600">Fitness Programs</Link></li>
-             <li><Link to="/sleep-therapy" className="hover:text-blue-600">Sleep Therapy</Link></li>
-             <li><Link to="/lifestyle-coaching" className="hover:text-blue-600">Lifestyle Coaching</Link></li>
+             <li><Link to="/electronics" className="hover:text-blue-600">Electronics & Gadgets</Link></li>
+             <li><Link to="/fashion" className="hover:text-blue-600">Fashion & Apparel</Link></li>
+             <li><Link to="/furniture" className="hover:text-blue-600">Home & Kitchen</Link></li>
+             <li><Link to="/beauty" className="hover:text-blue-600">Beauty & Personal Care
+</Link></li>
+             <li><Link to="/sports" className="hover:text-blue-600">Sports & Fitness</Link></li>
+             <li><Link to="/stationary" className="hover:text-blue-600">Books & Stationery</Link></li>
            </ul>
          </div>
                  {/* Contact Info */}
          <div>
-           <h3 className="font-semibold mb-3 text-[#26A0A2]">Contact Us</h3>
+           <h3 className="font-semibold mb-3" style={{ color: '#E57373' }}>Contact Us</h3>
            <ul className="space-y-2 text-sm">
-             <li><span className="font-medium">Address:</span> 123 Wellness Ave, Healthy City</li>
-             <li><span className="font-medium">Phone:</span> (123) 456-7890</li>
-             <li><span className="font-medium">Email:</span> <a href="mailto:support@healthsite.com" className="hover:text-blue-600">support@healthsite.com</a></li>
-             <li><span className="font-medium">Hours:</span> Mon–Fri, 9 AM – 6 PM</li>
+             <li><span className="font-medium">Address:</span> 456 ShopEase Plaza, E-Commerce City</li>
+             <li><span className="font-medium">Phone:</span> (555) 123-4567</li>
+             <li><span className="font-medium">Email:</span> <a href="mailto:support@shopease.com" className="hover:text-blue-600">support@shopease.com</a></li>
+             <li><span className="font-medium">Hours:</span> 24/7 Online Support</li>
            </ul>
            {/* Social Media Icons */}
            <div className="mt-4">
-             <h4 className="font-medium mb-2 text-sm text-[#26A0A2]">Follow Us</h4>
+             <h4 className="font-medium mb-2 text-sm" style={{ color: '#E57373' }}>Follow Us</h4>
              <div className="flex space-x-3">
                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className={`transition-colors ${
                  isDarkMode ? 'text-white hover:text-pink-500' : 'text-gray-700 hover:text-pink-500'
@@ -87,33 +88,33 @@ export default function Footer() {
                  isDarkMode ? 'text-white hover:text-red-600' : 'text-gray-700 hover:text-red-600'
                }`}><FaYoutube size={18} /></a>
                <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className={`transition-colors ${
-                 isDarkMode ? 'text-white hover:text-green-600' : 'text-gray-700 hover:text-green-600'
+                 isDarkMode ? 'text-white hover:text-[#E57373]' : 'text-gray-700 hover:text-[#E57373]'
                }`}><FaWhatsapp size={18} /></a>
              </div>
            </div>
          </div>
         {/* Newsletter Signup */}
         <div>
-          <h3 className="font-semibold mb-3 text-[#26A0A2]">Newsletter</h3>
-          <p className="text-sm mb-2">Get weekly wellness tips and updates in your inbox.</p>
-          <form className="flex flex-col sm:flex-row gap-2 w-full" onSubmit={handleSubscribe}>
+          <h3 className="font-semibold mb-3" style={{ color: '#E57373' }}>Newsletter</h3>
+          <p className="text-sm mb-2">Get exclusive offers, new arrivals, and shopping tips delivered to your inbox.</p>
+          <form className="flex flex-col gap-2 w-full" onSubmit={handleSubscribe}>
             <input
               type="email"
               placeholder="Your email"
-              className="px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-400 flex-1 min-w-0"
+              className="px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2" style={{ '--tw-ring-color': '#E57373' }}
               value={email}
               onChange={e => setEmail(e.target.value)}
               required
             />
             <button
               type="submit"
-              className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 whitespace-nowrap"
+              className="text-white px-4 py-2 rounded whitespace-nowrap" style={{ backgroundColor: '#E57373' }}
             >
               Subscribe
             </button>
           </form>
           {subscribed && (
-            <div className="mt-2 text-green-600 text-sm font-semibold">Thanks for subscribing!</div>
+            <div className="mt-2 text-[#E57373] text-sm font-semibold">Thanks for subscribing!</div>
           )}
         </div>
       </div>
@@ -127,7 +128,7 @@ export default function Footer() {
        </div>
       {/* Copyright */}
       <div className="max-w-7xl mx-auto text-center text-xs text-gray-400 pt-4">
-        © 2025 Health & Wellness. All rights reserved.
+        © 2025 ShopEase. All rights reserved.
       </div>
     </footer>
   );

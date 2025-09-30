@@ -4,8 +4,8 @@ import Footer from "../footer";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import { useScrollToTop } from "../hooks/useScrollToTop";
 import missionImg from "../assets/mission.jpeg";
-import whoweareImg from "../assets/whoweare.jpeg";
-import whatwethinkImg from "../assets/whatwethink.jpg";
+import whoweareImg from "../assets/awards.jpg";
+import whatwethinkImg from "../assets/awards2.jpg";
 import aboutusVideo from "../assets/aboutus.mp4";
 import ourvaluesImg from "../assets/ourvalues.jpg";
 import user1 from "../assets/user1.jpeg";
@@ -237,15 +237,14 @@ function AboutHero() {
           <span className={`text-white transition-all duration-1000 ease-out delay-200 ${
             isVisible ? 'translate-x-0 opacity-100' : '-translate-x-20 opacity-0'
           }`}>About </span>
-          <span className={`text-[#26A0A2] transition-all duration-1000 ease-out delay-400 ${
+          <span className={`text-[#B16B6B] transition-all duration-1000 ease-out delay-400 ${
             isVisible ? 'translate-x-0 opacity-100' : 'translate-x-20 opacity-0'
           }`}>Us</span>
         </h1>
         <p className={`text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed transition-all duration-1000 ease-out delay-600 ${
           isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
         }`}>
-          Dedicated to transforming lives through comprehensive health and wellness solutions. 
-          We believe everyone deserves access to personalized care that nurtures mind, body, and spirit.
+          Welcome to our e-commerce platform—your destination for the best wellness products, exclusive combo deals, and unbeatable offers! Shop with confidence, enjoy fast delivery, and experience a seamless online shopping journey designed for your healthy lifestyle.
         </p>
       </div>
     </section>
@@ -256,104 +255,71 @@ function OurGrowthThroughYears({ isDarkMode }) {
   const { elementRef, isVisible } = useScrollAnimation(0.3, 200);
   
   const milestones = [
-         {
-       step: "01",
-       title: "Foundation (2016)",
-       description: "Started with a vision to transform wellness through personalized care and evidence-based practices. Established our first wellness center with a team of certified professionals.",
-       color: "bg-[#26A0A2]"
-     },
-         {
-       step: "02", 
-       title: "First 1000 Clients (2018)",
-       description: "Reached our first milestone of 1000 satisfied clients, proving the effectiveness of our holistic approach. Expanded our services to include nutrition, fitness, and mental wellness.",
-       color: "bg-gray-600"
-     },
-     {
-       step: "03",
-       title: "Digital Transformation (2020)", 
-       description: "Launched comprehensive online wellness platforms to reach more people globally. Introduced virtual consultations, digital wellness tracking, and mobile app for personalized care.",
-       color: "bg-[#26A0A2]"
-     },
-     {
-       step: "04",
-       title: "10,000+ Lives Transformed (2022)",
-       description: "Celebrated transforming over 10,000 lives with our holistic wellness programs. Recognized as a leading wellness destination with multiple awards and certifications.",
-       color: "bg-gray-600"
-     },
+    {
+      step: "01",
+      title: "Launch (2016)",
+      color: "bg-[#E57373]"
+    },
+    {
+      step: "02",
+      title: "Online (2018)",
+      color: "bg-[#E57373]"
+    },
+    {
+      step: "03",
+      title: "Growth (2020)",
+      color: "bg-[#E57373]"
+    },
+    {
+      step: "04",
+      title: "Marketplace (2022)",
+      color: "bg-[#E57373]"
+    },
     {
       step: "05",
-      title: "Industry Leader (2024)",
-      description: "Established as a leading wellness destination with cutting-edge technology, expert team, and comprehensive programs. Continuing to innovate and expand our impact globally.",
-      color: "bg-[#26A0A2]"
+      title: "Innovation (2024)",
+      color: "bg-[#E57373]"
+    },
+    {
+      step: "06",
+      title: "Global (2025)",
+      color: "bg-[#E57373]"
     }
   ];
 
   return (
-    <section ref={elementRef} className={`w-full py-20 px-4 transition-colors duration-300 ${
-      isDarkMode ? 'bg-black' : 'bg-gray-100'
-    }`}>
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className={`text-4xl md:text-5xl font-bold mb-6 transition-all duration-1000 ease-out delay-300 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
-          } ${
-            isDarkMode ? 'text-white' : 'text-[#26A0A2]'
-          }`}>
-            Our Growth Through Years
-          </h2>
-          <p className={`text-xl max-w-3xl mx-auto transition-all duration-1000 ease-out delay-500 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
-          } ${
-            isDarkMode ? 'text-gray-300' : 'text-gray-600'
-          }`}>
-            A journey of continuous growth, innovation, and commitment to transforming lives through wellness.
+    <section ref={elementRef} className={`w-full py-20 px-4 transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-gray-100'}`}>
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 items-start">
+        {/* Left: Heading and Description */}
+        <div className="lg:w-1/2 w-full mb-10 lg:mb-0">
+          <h2 className={`text-4xl md:text-5xl font-bold mb-6 transition-all duration-1000 ease-out delay-300 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'} ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Our  Growth Journey</h2>
+          <p className={`text-xl max-w-3xl transition-all duration-1000 ease-out delay-500 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'} ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
+            From humble beginnings to a thriving online marketplace, our e-commerce platform has revolutionized the way customers shop for wellness and lifestyle products. We are committed to providing a seamless, secure, and enjoyable shopping experience for everyone.
           </p>
+          <ul className="list-disc pl-6 mt-6 text-xl text-gray-600">
+            <li>Launched our online store to reach customers nationwide</li>
+            <li>Expanded product categories to include health, fitness, and lifestyle essentials</li>
+            <li>Introduced fast and reliable shipping options</li>
+            <li>Implemented secure payment gateways for worry-free transactions</li>
+            </ul>
         </div>
-        
-                 <div className="relative">
-           <div className="space-y-16">
-             {milestones.map((milestone, index) => {
-                               const year = milestone.title.split('(')[1].replace(')', '');
-                const isBlackCircle = year === '2016' || year === '2020' || year === '2024' || year === '2026';
-               
-                               return (
-                  <div key={index} className={`flex items-center ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}>
-                    {/* Content Banner */}
-                    <div className={`flex-1 ${index % 2 === 0 ? 'lg:pr-16' : 'lg:pl-16'} ${index % 2 === 0 ? 'scroll-animate-left' : 'scroll-animate-right'}`}>
-                      <div className={`p-8 rounded-2xl shadow-lg relative ${
-                        isDarkMode 
-                          ? (milestone.color === 'bg-[#26A0A2]' ? 'bg-[#26A0A2] text-white' : 'bg-black text-white')
-                          : milestone.color
-                      }`}>
-                        <div className="flex items-center mb-4">
-                          <h3 className={`text-2xl font-bold ${
-                            isDarkMode ? 'text-white' : 'text-white'
-                          }`}>{milestone.title.split('(')[0].trim()}</h3>
-                        </div>
-                        <p className={`leading-relaxed text-lg ${
-                          isDarkMode ? 'text-gray-300' : 'text-white/90'
-                        }`}>
-                          {milestone.description}
-                        </p>
-                      </div>
-                    </div>
-                    
-                    {/* Timeline Circle with Number */}
-                     <div className={`hidden lg:flex items-center justify-center w-20 h-20 rounded-full shadow-lg z-10 relative scroll-animate-scale ${
-                       isDarkMode 
-                         ? (isBlackCircle ? 'bg-black' : 'bg-[#26A0A2]')
-                         : (isBlackCircle ? 'bg-gray-600' : 'bg-[#26A0A2]')
-                     }`}>
-                       <div className="text-xl font-bold text-white">{year}</div>
-                     </div>
-                    
-                    {/* Spacer for mobile */}
-                    <div className="lg:hidden flex-1"></div>
-                  </div>
-                );
-             })}
-           </div>
-         </div>
+        {/* Right: 6 Milestone Cards in Grid */}
+          <div className="lg:w-1/2 w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {milestones.map((milestone, index) => {
+              const year = milestone.title.match(/\((.*?)\)/)?.[1];
+              // Use first word, or special for 10,000+ and E-Commerce
+              const oneWord = milestone.title.split('(')[0].trim();
+              return (
+                <div
+                  key={index}
+                  className="w-[260px] h-[180px] bg-[#E57373] border-2 border-white rounded-xl flex flex-col items-center justify-center mx-auto"
+                >
+                  <div className="text-2xl font-bold text-white mb-3 text-center">{oneWord}</div>
+                  <div className="text-lg font-semibold text-white text-center">{year}</div>
+                </div>
+              );
+            })}
+          </div>
       </div>
     </section>
   );
@@ -361,51 +327,28 @@ function OurGrowthThroughYears({ isDarkMode }) {
 
 function MissionVision({ isDarkMode }) {
   return (
-    <section className="w-full py-20 px-4 bg-[#26A0A2]">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Left: Image */}
-          <div className="relative scroll-animate-left">
-            <img 
-              src={whoweareImg} 
-              alt="Our Mission" 
-              className="w-full h-[500px] object-cover rounded-2xl shadow-2xl"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-2xl"></div>
-          </div>
-         
-          {/* Right: Content */}
-          <div className="space-y-8 scroll-animate-right">
-            <div>
-              <h2 className={`text-4xl md:text-5xl font-bold mb-6 leading-tight ${
-                isDarkMode ? 'text-black' : 'text-white'
-              }`}>
-                Our Mission & Vision
-              </h2>
-              <p className="text-lg text-justify text-white/90 leading-relaxed">
-                We are committed to empowering individuals to achieve their optimal well-being through 
-                evidence-based practices, personalized care, and a supportive community.
-              </p>
-            </div>
-            
-            <div className="space-y-6">
-              <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl border-l-4 border-white">
-                <h3 className="text-xl font-bold text-white mb-2">Our Mission</h3>
-                <p className="text-white/90">
-                  To provide accessible, comprehensive wellness solutions that transform lives 
-                  and create lasting positive change in our community.
-                </p>
-              </div>
-              
-              <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl border-l-4 border-white">
-                <h3 className="text-xl font-bold text-white mb-2">Our Vision</h3>
-                <p className="text-white/90">
-                  To be the leading wellness destination where individuals discover their path 
-                  to holistic health and sustainable lifestyle transformation.
-                </p>
-              </div>
-            </div>
-          </div>
+    <section className="w-full py-0 px-0">
+      <div className="w-full grid grid-cols-1 md:grid-cols-2">
+        {/* Mission (Left) */}
+        <div className="p-12 bg-[#E57373] text-white">
+          <h2 className="text-4xl font-bold mb-6">Our Mission</h2>
+          <p className="text-lg mb-6">To provide comprehensive, reliable, and innovative e-commerce solutions that transform how businesses and customers connect, shop, and grow in today's digital landscape.</p>
+          <ul className="space-y-3">
+            <li className="flex items-start"><span className="inline-block w-3 h-3 mt-2 mr-3 bg-white rounded-full"></span>Delivering seamless and secure online shopping experiences</li>
+            <li className="flex items-start"><span className="inline-block w-3 h-3 mt-2 mr-3 bg-white rounded-full"></span>Ensuring accessibility and affordability for all customers</li>
+            <li className="flex items-start"><span className="inline-block w-3 h-3 mt-2 mr-3 bg-white rounded-full"></span>Maintaining a diverse and high-quality product selection</li>
+            <li className="flex items-start"><span className="inline-block w-3 h-3 mt-2 mr-3 bg-white rounded-full"></span>Fostering innovation and customer satisfaction</li>
+          </ul>
+        </div>
+        {/* Vision (Right) */}
+        <div className="p-12 bg-white text-[#0f223a]">
+          <h2 className="text-4xl font-bold mb-6">Our Vision</h2>
+          <p className="text-lg mb-6">To democratize digital commerce and make cutting-edge online shopping accessible to everyone, empowering businesses and customers to thrive in the digital age.</p>
+          <ul className="space-y-3">
+            <li className="flex items-start"><span className="inline-block w-3 h-3 mt-2 mr-3 bg-[#0f223a] rounded-full"></span>A future where every business and customer can benefit from e-commerce</li>
+            <li className="flex items-start"><span className="inline-block w-3 h-3 mt-2 mr-3 bg-[#0f223a] rounded-full"></span>Solving complex challenges and unlocking new opportunities</li>
+            <li className="flex items-start"><span className="inline-block w-3 h-3 mt-2 mr-3 bg-[#0f223a] rounded-full"></span>Empowering innovation, growth, and success for all</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -413,26 +356,27 @@ function MissionVision({ isDarkMode }) {
 }
 
 function OurValues({ isDarkMode }) {
+  // E-commerce focused values
   const values = [
     {
+      title: "Customer Centricity",
+      description: "We put our customers first, ensuring a seamless, enjoyable, and personalized shopping experience every time.",
+      highlight: false
+    },
+    {
+      title: "Trust & Transparency",
+      description: "We build trust through honest communication, secure transactions, and clear policies for all our buyers and sellers.",
+      highlight: true
+    },
+    {
       title: "Innovation",
-      description: "We embrace cutting-edge wellness technology and evidence-based practices, always seeking better ways to deliver personalized health solutions.",
-      teal: false
+      description: "We constantly improve our platform with the latest technology to offer unique features, exclusive deals, and a modern e-commerce experience.",
+      highlight: true
     },
     {
-      title: "Integrity",
-      description: "We act with honesty, transparency, and the highest ethical standards in all our wellness practices and client relationships.",
-      teal: true
-    },
-    {
-      title: "Flexibility",
-      description: "We adapt quickly to individual needs and changing health goals, staying agile to meet evolving wellness requirements and lifestyle preferences.",
-      teal: true
-    },
-    {
-      title: "Excellence",
-      description: "We strive for the highest quality in everything we do, delivering outstanding wellness results and transformative experiences for our clients.",
-      teal: false
+      title: "Quality Assurance",
+      description: "We are committed to providing only the best products and services, with strict quality checks and reliable delivery.",
+      highlight: false
     }
   ];
 
@@ -443,7 +387,7 @@ function OurValues({ isDarkMode }) {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className={`text-4xl md:text-5xl font-bold mb-6 scroll-animate-left ${
-            isDarkMode ? 'text-white' : 'text-[#26A0A2]'
+            isDarkMode ? 'text-white' : 'text-[#E57373]'
           }`}>
             Our Values
           </h2>
@@ -464,11 +408,11 @@ function OurValues({ isDarkMode }) {
           {/* Right: 2x2 Grid of Value Cards */}
           <div className="grid text-justify grid-cols-2 gap-6 scroll-animate-right h-full">
             {values.map((value, index) => (
-              <div 
+              <div
                 key={index}
                 className={`p-6 shadow-md scroll-animate-scale flex flex-col justify-center ${
-                  value.teal 
-                    ? 'bg-[#26A0A2] text-white' 
+                  value.highlight
+                    ? 'bg-[#E57373] text-white'
                     : 'bg-white text-gray-900'
                 }`}
                 style={{
@@ -477,12 +421,12 @@ function OurValues({ isDarkMode }) {
                 }}
               >
                 <h3 className={`text-xl font-bold mb-3 ${
-                  value.teal ? 'text-white' : 'text-[#26A0A2]'
+                  value.highlight ? 'text-white' : 'text-[#E57373]'
                 }`}>
                   {value.title}
                 </h3>
                 <p className={`text-sm leading-relaxed ${
-                  value.teal ? 'text-white/90' : 'text-gray-900'
+                  value.highlight ? 'text-white/90' : 'text-gray-900'
                 }`}>
                   {value.description}
                 </p>
@@ -506,62 +450,32 @@ function WhatWeThink({ isDarkMode }) {
           <div className="flex flex-col justify-center space-y-4 scroll-animate-left">
             <div>
               <h2 className={`text-3xl md:text-4xl font-bold mb-3 leading-tight ${
-                isDarkMode ? 'text-white' : 'text-[#26A0A2]'
+                isDarkMode ? 'text-white' : 'text-[#E57373]'
               }`}>
-                What We Think
+                Awards & Recognition
               </h2>
               <p className={`text-base leading-relaxed ${
                 isDarkMode ? 'text-gray-300' : 'text-gray-600'
               }`}>
-                Our philosophy is rooted in the belief that true wellness encompasses mind, body, and spirit. 
-                We think that everyone deserves access to personalized, evidence-based wellness solutions that 
-                transform lives and create lasting positive change.
+                We are honored to be recognized by leading organizations for our commitment to quality, customer satisfaction, and innovation in e-commerce.
               </p>
+              <ul className={`list-disc pl-6 mt-4 ${
+                isDarkMode ? 'text-gray-300' : 'text-gray-700'
+              }`}>
+                <li>Best Emerging E-Commerce Brand 2023</li>
+                <li>Customer Choice Award 2024</li>
+                <li>Excellence in Online Shopping Experience 2024</li>
+                <li>Green Commerce Award 2025</li>
+                <li>Top 100 Fastest Growing E-Commerce Startups</li>
+                <li>Outstanding Customer Support Award</li>
+                <li>Innovation in Digital Retail 2025</li>
+                <li>Best User Experience Design</li>
+                <li>Trusted Brand in E-Commerce 2025</li>
+                <li>Leader in Sustainable Business Practices</li>
+              </ul>
             </div>
             
-            <div className="space-y-3">
-              <div className={`p-4 rounded-xl border-l-4 border-[#26A0A2] hover:scale-105 transition-all duration-300 ${
-                isDarkMode ? 'bg-gray-800' : 'bg-[#26A0A2]/5'
-              }`}>
-                <h3 className={`text-lg font-bold mb-1 ${
-                  isDarkMode ? 'text-white' : 'text-[#26A0A2]'
-                }`}>Holistic Approach</h3>
-                <p className={`text-sm ${
-                  isDarkMode ? 'text-gray-300' : 'text-gray-600'
-                }`}>
-                  We believe in addressing the complete person - not just symptoms, but the root causes 
-                  of wellness challenges through comprehensive, integrated care.
-                </p>
-              </div>
-              
-              <div className={`p-4 rounded-xl border-l-4 border-[#26A0A2] animate-fade-in-left-delay-3 hover:scale-105 transition-all duration-300 ${
-                isDarkMode ? 'bg-gray-800' : 'bg-[#26A0A2]/5'
-              }`}>
-                <h3 className={`text-lg font-bold mb-1 ${
-                  isDarkMode ? 'text-white' : 'text-[#26A0A2]'
-                }`}>Personalized Care</h3>
-                <p className={`text-sm ${
-                  isDarkMode ? 'text-gray-300' : 'text-gray-600'
-                }`}>
-                  Every individual is unique, and we think wellness solutions should be tailored to 
-                  personal needs, goals, and lifestyle preferences.
-                </p>
-              </div>
-              
-              <div className={`p-4 rounded-xl border-l-4 border-[#26A0A2] animate-fade-in-left-delay-4 hover:scale-105 transition-all duration-300 ${
-                isDarkMode ? 'bg-gray-800' : 'bg-[#26A0A2]/5'
-              }`}>
-                <h3 className={`text-lg font-bold mb-1 ${
-                  isDarkMode ? 'text-white' : 'text-[#26A0A2]'
-                }`}>Evidence-Based Practice</h3>
-                <p className={`text-sm ${
-                  isDarkMode ? 'text-gray-300' : 'text-gray-600'
-                }`}>
-                  We think the best wellness outcomes come from combining cutting-edge research with 
-                  time-tested holistic practices for optimal results.
-                </p>
-              </div>
-            </div>
+            {/* Removed awards and certifications cards as requested */}
           </div>
 
           {/* Right: Image */}
@@ -610,59 +524,6 @@ function WhatMakesUsUnique({ isDarkMode }) {
     }
   ];
 
-  return (
-    <section className="w-full py-20 px-4 bg-[#26A0A2]">
-      <div className="max-w-7xl mx-auto">
-        {/* Main Heading */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 scroll-animate">
-            What Makes Us Unique
-          </h2>
-        </div>
-
-        {/* Three Cards Layout */}
-        <div className="grid grid-cols-1 text-justify md:grid-cols-3 gap-8">
-          {uniqueFeatures.map((feature, index) => (
-            <div 
-              key={index}
-              className={`relative rounded-lg shadow-sm p-8 hover:shadow-md transition-all duration-300 scroll-animate-scale hover:scale-105 hover:-translate-y-2 ${
-                isDarkMode ? 'bg-black' : 'bg-white'
-              }`}
-              style={{
-                borderTopLeftRadius: '8px',
-                borderBottomRightRadius: '8px',
-                borderTop: `3px solid ${isDarkMode ? 'white' : 'white'}`,
-                borderLeft: `3px solid ${isDarkMode ? 'white' : 'white'}`,
-                borderBottom: `3px solid ${isDarkMode ? 'white' : 'white'}`,
-                borderRight: `3px solid ${isDarkMode ? 'white' : 'white'}`
-              }}
-            >
-              {/* Icon */}
-              <div className="w-16 h-16 bg-[#26A0A2] rounded-lg flex items-center justify-center mb-6">
-                <div className="text-white">
-                  {feature.icon}
-                </div>
-              </div>
-              
-              {/* Title */}
-              <h3 className={`text-xl font-bold mb-4 ${
-                isDarkMode ? 'text-white' : 'text-gray-900'
-              }`}>
-                {feature.title}
-              </h3>
-              
-              {/* Description */}
-              <p className={`leading-relaxed ${
-                isDarkMode ? 'text-gray-300' : 'text-gray-600'
-              }`}>
-                {feature.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
 }
 
 function TestimonialsSection() {
@@ -888,21 +749,20 @@ function StatsSection() {
 
 function CallToAction() {
   return (
-    <section className="w-full py-20 px-4 bg-gray-50">
+    <section className="w-full py-20 px-4 bg-[#E57373]">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 scroll-animate">
-          Ready to Start Your Wellness Journey?
+        <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 scroll-animate">
+          Ready to Shop Smarter?
         </h2>
-        <p className="text-xl text-gray-600 mb-8 leading-relaxed scroll-animate">
-          Join thousands of people who have already transformed their lives with our comprehensive wellness programs. 
-          Take the first step towards a healthier, happier you today.
+        <p className="text-xl text-white mb-8 leading-relaxed scroll-animate">
+          Join thousands of happy customers who trust us for quality products, exclusive deals, and a seamless online shopping experience. Discover the best in health, wellness, and lifestyle essentials—all in one place!
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center scroll-animate">
-          <button className="bg-[#26A0A2] text-white font-semibold px-8 py-4 rounded-xl hover:bg-[#0f766e] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
-            Start Your Journey
+          <button className="bg-white text-[#E57373] font-semibold px-8 py-4 rounded-xl hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+            Start Shopping
           </button>
-          <button className="bg-transparent text-[#26A0A2] font-semibold px-8 py-4 rounded-xl border-2 border-[#26A0A2] hover:bg-[#26A0A2] hover:text-white transition-all duration-300">
-            Contact Us
+          <button className="bg-transparent text-white font-semibold px-8 py-4 rounded-xl border-2 border-white hover:bg-white hover:text-[#E57373] transition-all duration-300">
+            Contact Support
           </button>
         </div>
       </div>
@@ -973,6 +833,7 @@ export default function About() {
       <WhatWeThink isDarkMode={isDarkMode} />
       <WhatMakesUsUnique isDarkMode={isDarkMode} />
       <OurValues isDarkMode={isDarkMode} />
+      <CallToAction />
       <Footer />
     </div>
   );

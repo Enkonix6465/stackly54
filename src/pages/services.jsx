@@ -1,18 +1,131 @@
-import React from "react";
+import React, { useState } from "react";
+import howitworks from '../assets/howitworks1.mov';
+import assistantImg from '../assets/assistant.png';
+function ShoppingAssistantSection({ isDarkMode }) {
+  const questions = [
+    {
+      id: 'style',
+      question: 'What is your preferred style?',
+      options: ['Modern', 'Classic', 'Trendy', 'Minimal']
+    },
+    {
+      id: 'budget',
+      question: 'What is your budget range?',
+      options: ['Under $50', '$50-$200', '$200-$500', 'No Limit']
+    },
+    {
+      id: 'need',
+      question: 'What are you shopping for today?',
+      options: ['Electronics', 'Fashion', 'Beauty', 'Furniture', 'Sports', 'Books']
+    }
+  ];
+
+  const [answers, setAnswers] = useState({});
+  const [showSuggestions, setShowSuggestions] = useState(false);
+
+  // Mocked product suggestions based on answers
+  const getSuggestions = () => {
+    if (!answers.need) return [];
+    // Simple mock: suggest a product from the chosen category
+    const suggestions = {
+      Electronics: ['Wireless Earbuds', 'Smartphone', 'Bluetooth Speaker'],
+      Fashion: ['Summer Dress', 'Sneakers', 'Denim Jacket'],
+      Beauty: ['Skincare Set', 'Perfume', 'Lipstick'],
+      Furniture: ['Modern Sofa', 'Study Desk', 'Accent Chair'],
+  Sports: ['Smart Watch', 'Running Shoes', 'Dumbbell Set'],
+      Books: ['Bestseller Novel', 'Cookbook', 'Self-Help Guide']
+    };
+    return suggestions[answers.need] || [];
+  };
+
+  const handleOptionSelect = (qid, option) => {
+    setAnswers(prev => ({ ...prev, [qid]: option }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setShowSuggestions(true);
+  };
+
+  return (
+    <section className={`w-full py-20 px-4 transition-colors duration-300 ${isDarkMode ? 'bg-[#23272f]' : 'bg-[#fff7f7]'}`}>
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        {/* Left: Content */}
+        <div>
+          <div className="mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{color: '#E57373'}}>
+              Your Personal Shopping Assistant
+            </h2>
+            <p className={`text-xl max-w-2xl ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>Not sure what to buy? Our smart assistant recommends products tailored just for you — based on your style, preferences, and browsing history.</p>
+          </div>
+          {!showSuggestions ? (
+            <form onSubmit={handleSubmit} className="space-y-8">
+              {questions.map(q => (
+                <div key={q.id}>
+                  <div className="text-lg font-semibold mb-4" style={{color: isDarkMode ? '#fff' : '#222'}}>{q.question}</div>
+                  <div className="flex flex-wrap gap-4">
+                    {q.options.map(opt => (
+                      <button
+                        type="button"
+                        key={opt}
+                        className={`px-5 py-2 rounded-full border-2 font-medium transition-all duration-200 ${answers[q.id] === opt ? 'bg-[#E57373] text-white border-[#E57373]' : 'bg-white text-[#E57373] border-[#E57373] hover:bg-[#E57373] hover:text-white'}`}
+                        onClick={() => handleOptionSelect(q.id, opt)}
+                      >
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <div className="text-center pt-4">
+                <button
+                  type="submit"
+                  className="bg-[#E57373] text-white font-semibold px-8 py-3 rounded-xl shadow hover:bg-[#d45d5d] transition-all duration-300"
+                  disabled={Object.keys(answers).length < questions.length}
+                >
+                  Show My Recommendations
+                </button>
+              </div>
+            </form>
+          ) : (
+            <div className="text-center">
+              <h3 className="text-2xl font-bold mb-6" style={{color: '#E57373'}}>Your Personalized Picks</h3>
+              <ul className="list-disc list-inside flex flex-col items-center gap-4 mb-8">
+                {getSuggestions().map((prod, idx) => (
+                  <li key={prod} className="bg-white border border-[#E57373] rounded-xl px-6 py-4 text-[#E57373] font-semibold shadow w-fit">
+                    {prod}
+                  </li>
+                ))}
+              </ul>
+              <button
+                className="bg-[#E57373] text-white font-semibold px-8 py-3 rounded-xl shadow hover:bg-[#d45d5d] transition-all duration-300"
+                onClick={() => { setShowSuggestions(false); setAnswers({}); }}
+              >
+                Start Over
+              </button>
+            </div>
+          )}
+        </div>
+        {/* Right: Image */}
+        <div className="flex justify-center items-center">
+          <img src={assistance} alt="AI Assistant" className="w-[400px] h-[400px] object-contain rounded-2xl shadow-2xl border-2 border-[#E57373] bg-white" />
+        </div>
+      </div>
+    </section>
+  );
+}
+// ...existing code...
 import { useNavigate } from "react-router-dom";
 import Header from "../Header";
 import Footer from "../footer";
 import { useScrollToTop } from "../hooks/useScrollToTop";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import servicesVideo from "../assets/services.mp4";
-import mentalWellnessImg from "../assets/mental.jpg";
-import sleepImg from "../assets/sleep.jpeg";
-import lifestyleCoachingImg from "../assets/detailed/Lifestyle Coaching.webp";
-import lifeImg from "../assets/life.jpg";
-import fitnessImg from "../assets/fitness.jpeg";
-import nutritionImg from "../assets/nutrition.jpeg";
-import yogaImg from "../assets/yoga.jpeg";
-import wellnessTipsImg from "../assets/tips.jpg";
+ import furniture from '../assets/furniture.jpg'; 
+import fashion from '../assets/fashion.webp';
+import beauty from '../assets/beauty.jpg';
+import sport from '../assets/sports.jpg';
+import assistance from '../assets/assistant.png';
 
 function ServicesHero() {
   const { elementRef, isVisible } = useScrollAnimation(0.1, 0);
@@ -41,34 +154,30 @@ function ServicesHero() {
         <source src={servicesVideo} type="video/mp4" />
         Your browser does not support the video tag.
       </video>
-      
       {/* Overlay for better text readability */}
       <div className="absolute inset-0 bg-black/40"></div>
-      
       <div className="max-w-7xl mx-auto text-center relative z-10">
         <h1 className={`text-5xl md:text-7xl font-bold mb-6 leading-tight text-white transition-all duration-1000 ease-out ${
           isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
         }`}>
-          Explore Our Services
+          Discover Our Products
         </h1>
         <p className={`text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed mb-8 transition-all duration-1000 ease-out delay-300 ${
           isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
         }`}>
-          Comprehensive wellness solutions designed to transform your life. 
-          From personalized fitness programs to holistic health guidance, 
-          we provide everything you need for your wellness journey.
+          Shop a wide range of quality products, enjoy exclusive deals, and experience fast, secure delivery—all in one place.
         </p>
         <div className={`flex flex-col sm:flex-row gap-4 justify-center transition-all duration-1000 ease-out delay-500 ${
           isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
         }`}>
           <button 
             onClick={scrollToServices}
-            className="bg-white text-[#26A0A2] font-semibold px-8 py-4 rounded-xl hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
-            Explore Services
+            className="bg-white text-[#E57373] font-semibold px-8 py-4 rounded-xl hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+            Explore Products
           </button>
           <button 
             onClick={navigateToContact}
-            className="bg-transparent text-white font-semibold px-8 py-4 rounded-xl border-2 border-white hover:bg-white hover:text-[#26A0A2] transition-all duration-300">
+            className="bg-transparent text-white font-semibold px-8 py-4 rounded-xl border-2 border-white hover:bg-white hover:text-[#E57373] transition-all duration-300">
             Get Started
           </button>
         </div>
@@ -77,773 +186,261 @@ function ServicesHero() {
   );
 }
 
-function OurServices({ isDarkMode }) {
-  const [currentSection, setCurrentSection] = React.useState(0);
+// Our Products Section (E-commerce)
+function OurProducts({ isDarkMode }) {
   const { elementRef, isVisible } = useScrollAnimation(0.3, 200);
-
-  React.useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSection(prev => prev === 0 ? 1 : 0);
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const section1 = [
+  // Example images, replace with your own assets if available
+  const products = [
     {
-      type: "image",
-      image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=300&fit=crop",
-      title: "Yoga & Meditation",
-      description: "Transform your mind and body through our comprehensive yoga and meditation programs. Experience deep relaxation, improved flexibility, and mental clarity with expert-guided sessions designed to reduce stress and enhance your overall well-being."
+      title: 'Electronics',
+      image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80',
+      description: 'Latest gadgets, smartphones, laptops, and more.'
     },
     {
-      type: "content",
-      title: "Fitness Programs",
-      description: "Revolutionize your fitness journey with our personalized training programs. Our certified trainers create custom workout plans that adapt to your progress, combining strength training, cardio, and flexibility exercises to help you achieve your fitness goals faster and more effectively.",
-      icon: "💪",
-      color: "bg-blue-500"
+      title: 'Fashion',
+      image: fashion,
+      description: 'Trendy clothing, shoes, and accessories for all.'
     },
     {
-      type: "image",
-      image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop",
-      title: "Nutrition Guidance",
-      description: "Discover the power of proper nutrition with our expert guidance. Our nutritionists develop personalized meal plans that align with your health objectives, dietary preferences, and lifestyle, ensuring sustainable eating habits that fuel your body and mind."
+      title: 'Beauty',
+      image:  beauty,
+      description: 'Cosmetics, skincare, and personal care essentials.'
     },
     {
-      type: "content",
-      title: "Yoga & Meditation",
-      description: "Embark on a transformative journey of self-discovery through our holistic yoga and meditation programs. Learn ancient techniques combined with modern approaches to achieve inner peace, emotional balance, and physical vitality in today's fast-paced world.",
-      icon: "🧘",
-      color: "bg-purple-500"
+      title: 'Furniture',
+      image: furniture,
+      description: 'Modern and classic furniture for every space.'
     },
     {
-      type: "image",
-      image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop",
-      title: "Personal Training",
-      description: "Experience the ultimate in personalized fitness with our one-on-one training sessions. Our expert trainers provide motivation, accountability, and scientifically-proven techniques to help you build strength, endurance, and confidence in a supportive environment."
+      title: 'Sport',
+      image: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=400&q=80',
+      description: 'Sportswear, equipment, and accessories.'
     },
     {
-      type: "content",
-      title: "Nutrition Guidance",
-      description: "Master the art of healthy eating with our comprehensive nutrition programs. From meal planning and grocery shopping guidance to cooking techniques and dietary education, we empower you to make informed food choices that support your health and wellness goals.",
-      icon: "🥗",
-      color: "bg-green-500"
-    }
+      title: 'Books',
+      image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=400&q=80',
+      description: 'Bestsellers, classics, and educational books.'
+    },
   ];
-
-  const section2 = [
-    {
-      type: "image",
-      image: mentalWellnessImg,
-      title: "Mental Wellness",
-      description: "Comprehensive mental health support including therapy, mindfulness practices, and stress management techniques. Our mental wellness programs help you build resilience and emotional well-being."
-    },
-    {
-      type: "content",
-      title: "Sleep Therapy",
-      description: "Specialized sleep therapy programs to help you achieve better sleep quality and overcome insomnia. Our experts provide personalized solutions for restful nights and improved overall health.",
-      icon: "💤",
-      color: "bg-blue-500"
-    },
-    {
-      type: "image",
-      image: lifeImg,
-      title: "Wellness Coaching",
-      description: "Holistic wellness coaching to help you achieve balance in all aspects of your life - physical, mental, and emotional."
-    },
-    {
-      type: "content",
-      title: "Mental Wellness",
-      description: "Comprehensive mental health support including therapy, mindfulness practices, and stress management techniques. Our mental wellness programs help you build resilience and emotional well-being.",
-      icon: "🧠",
-      color: "bg-purple-500"
-    },
-    {
-      type: "image",
-      image: sleepImg,
-      title: "Health Assessments",
-      description: "Comprehensive health evaluations and progress tracking to monitor your wellness journey and achievements."
-    },
-    {
-      type: "content",
-      title: "Lifestyle Coaching",
-      description: "Personalized lifestyle coaching to help you create sustainable habits and routines. Our coaches guide you through positive lifestyle changes for long-term health and wellness success.",
-      icon: "🌟",
-      color: "bg-green-500"
-    }
-  ];
-
-  const currentServices = currentSection === 0 ? section1 : section2;
 
   return (
-    <section id="our-services" ref={elementRef} className={`w-full py-20 px-4 transition-colors duration-300 ${
-      isDarkMode ? 'bg-black' : 'bg-white'
-    }`}>
+    <section ref={elementRef} id="our-products" className={`w-full py-20 px-4 transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-white'}`}> 
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className={`text-4xl md:text-5xl font-bold mb-6 transition-all duration-1000 ease-out delay-300 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
-          } ${
-            isDarkMode ? 'text-white' : 'text-gray-900'
-          }`}>
-            Our Services
-          </h2>
-          <p className={`text-xl max-w-3xl mx-auto transition-all duration-1000 ease-out delay-500 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
-          } ${
-            isDarkMode ? 'text-gray-300' : 'text-gray-600'
-          }`}>
-            Discover our comprehensive range of wellness services designed to support your health and fitness journey.
-          </p>
+        <div className="text-center mb-10">
+          <h2 className={`text-4xl md:text-5xl font-bold mb-4 ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Our Products</h2>
+          <p className={`text-lg ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>Browse our top categories and discover something for everyone.</p>
         </div>
-        
-        <div className="relative">
-          {/* Navigation Arrows */}
-          <button 
-            onClick={() => setCurrentSection(0)}
-            className={`absolute left-4 top-1/2 transform -translate-y-1/2 z-10 w-12 h-12 bg-white/80 hover:bg-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 ${currentSection === 0 ? 'opacity-50 cursor-not-allowed' : 'opacity-100 hover:scale-110'}`}
-            disabled={currentSection === 0}
-          >
-            <svg className="w-6 h-6 text-[#26A0A2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path>
-            </svg>
-          </button>
-          
-          <button 
-            onClick={() => setCurrentSection(1)}
-            className={`absolute right-4 top-1/2 transform -translate-y-1/2 z-10 w-12 h-12 bg-white/80 hover:bg-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 ${currentSection === 1 ? 'opacity-50 cursor-not-allowed' : 'opacity-100 hover:scale-110'}`}
-            disabled={currentSection === 1}
-          >
-            <svg className="w-6 h-6 text-[#26A0A2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </button>
-
-          <div className={`grid grid-cols-3 text-justify gap-0 transition-opacity duration-1000 ${currentSection === 0 ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}>
-            {section1.map((service, index) => (
-              <div key={index} className="relative">
-                {service.type === "image" ? (
-                  <div className="w-full h-64 bg-gray-200 overflow-hidden">
-                    <img 
-                      src={service.image} 
-                      alt={service.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                ) : (
-                  <div className="bg-[#26A0A2] p-8 h-64 flex flex-col justify-center">
-                    <h3 className="text-xl font-bold text-white mb-4">
-                      {service.title}
-                    </h3>
-                    <p className="text-white/90 text-sm leading-relaxed">
-                      {service.description}
-                    </p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-          
-          <div className={`grid grid-cols-3 gap-0 text-justify transition-opacity duration-1000 ${currentSection === 1 ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}>
-            {section2.map((service, index) => (
-              <div key={index} className="relative">
-                {service.type === "image" ? (
-                  <div className="w-full h-64 bg-gray-200 overflow-hidden">
-                    <img 
-                      src={service.image} 
-                      alt={service.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                ) : (
-                  <div className="bg-[#26A0A2] p-8 h-64 flex flex-col justify-center">
-                    <h3 className="text-xl font-bold text-white mb-4">
-                      {service.title}
-                    </h3>
-                    <p className="text-white/90 text-sm leading-relaxed">
-                      {service.description}
-                    </p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-        
-        {/* Section Indicators */}
-        <div className="flex justify-center mt-8 space-x-2">
-          <div className={`w-3 h-3 rounded-full transition-colors duration-300 ${currentSection === 0 ? 'bg-[#26A0A2]' : 'bg-gray-300'}`}></div>
-          <div className={`w-3 h-3 rounded-full transition-colors duration-300 ${currentSection === 1 ? 'bg-[#26A0A2]' : 'bg-gray-300'}`}></div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SymptomGoalChecker({ isDarkMode }) {
-  const navigate = useNavigate();
-  const [selectedSymptoms, setSelectedSymptoms] = React.useState([]);
-  const [showResults, setShowResults] = React.useState(false);
-  const { elementRef, isVisible } = useScrollAnimation(0.3, 200);
-
-  const clientSymptoms = [
-    {
-      id: "insomnia",
-      title: "Insomnia",
-      description: "Difficulty falling or staying asleep"
-    },
-    {
-      id: "stress",
-      title: "Chronic Stress",
-      description: "Constant worry and anxiety"
-    },
-    {
-      id: "fatigue",
-      title: "Low Energy",
-      description: "Feeling tired and unmotivated"
-    },
-    {
-      id: "weight_gain",
-      title: "Weight Issues",
-      description: "Struggling with weight management"
-    },
-    {
-      id: "back_pain",
-      title: "Back Pain",
-      description: "Chronic back and neck pain"
-    },
-    {
-      id: "digestive",
-      title: "Digestive Issues",
-      description: "Bloating, indigestion, gut problems"
-    },
-    {
-      id: "mood_swings",
-      title: "Mood Swings",
-      description: "Irregular mood and emotional instability"
-    },
-    {
-      id: "headaches",
-      title: "Frequent Headaches",
-      description: "Regular tension or migraine headaches"
-    }
-  ];
-
-  const serviceRecommendations = {
-    insomnia: [
-      {
-        title: "Sleep Therapy",
-        description: "Specialized sleep therapy programs to help you achieve better sleep quality and overcome insomnia",
-        image: sleepImg,
-        servicePage: "sleep-therapy"
-      },
-      {
-        title: "Yoga & Meditation",
-        description: "Mind-body wellness through yoga classes and meditation sessions for stress relief and inner peace",
-        image: yogaImg,
-        servicePage: "yoga-meditation"
-      }
-    ],
-    stress: [
-      {
-        title: "Mental Wellness",
-        description: "Comprehensive mental health support including therapy, mindfulness practices, and stress management",
-        image: mentalWellnessImg,
-        servicePage: "mental-wellness"
-      },
-      {
-        title: "Yoga & Meditation",
-        description: "Transform your mind and body through comprehensive yoga and meditation programs",
-        image: yogaImg,
-        servicePage: "yoga-meditation"
-      }
-    ],
-    fatigue: [
-      {
-        title: "Fitness Programs",
-        description: "Revolutionize your fitness journey with personalized training programs to boost energy",
-        image: fitnessImg,
-        servicePage: "fitness-programs"
-      },
-      {
-        title: "Nutrition Guidance",
-        description: "Expert nutrition advice and meal planning to fuel your body and mind",
-        image: nutritionImg,
-        servicePage: "nutrition-guidance"
-      }
-    ],
-    weight_gain: [
-      {
-        title: "Personal Training",
-        description: "One-on-one fitness coaching tailored to your weight loss goals and fitness level",
-        image: fitnessImg,
-        servicePage: "personal-training"
-      },
-      {
-        title: "Nutrition Guidance",
-        description: "Master the art of healthy eating with comprehensive nutrition programs",
-        image: nutritionImg,
-        servicePage: "nutrition-guidance"
-      }
-    ],
-    back_pain: [
-      {
-        title: "Yoga & Meditation",
-        description: "Improve flexibility and reduce pain through yoga classes and meditation sessions",
-        image: yogaImg,
-        servicePage: "yoga-meditation"
-      },
-      {
-        title: "Personal Training",
-        description: "Expert trainers provide techniques to strengthen core and improve posture",
-        image: fitnessImg,
-        servicePage: "personal-training"
-      }
-    ],
-    digestive: [
-      {
-        title: "Nutrition Guidance",
-        description: "Expert nutrition advice and meal planning to support digestive health",
-        image: nutritionImg,
-        servicePage: "nutrition-guidance"
-      },
-      {
-        title: "Lifestyle Coaching",
-        description: "Personalized lifestyle coaching to create sustainable healthy habits",
-        image: lifestyleCoachingImg,
-        servicePage: "lifestyle-coaching"
-      }
-    ],
-    mood_swings: [
-      {
-        title: "Mental Wellness",
-        description: "Comprehensive mental health support to help you build resilience and emotional well-being",
-        image: mentalWellnessImg,
-        servicePage: "mental-wellness"
-      },
-      {
-        title: "Lifestyle Coaching",
-        description: "Holistic wellness coaching to help you achieve balance in all aspects of your life",
-        image: lifestyleCoachingImg,
-        servicePage: "lifestyle-coaching"
-      }
-    ],
-    headaches: [
-      {
-        title: "Yoga & Meditation",
-        description: "Mind-body wellness through yoga classes and meditation sessions for stress relief",
-        image: yogaImg,
-        servicePage: "yoga-meditation"
-      },
-      {
-        title: "Sleep Therapy",
-        description: "Specialized sleep therapy programs to improve sleep quality and reduce headaches",
-        image: sleepImg,
-        servicePage: "sleep-therapy"
-      }
-    ]
-  };
-
-  const handleSymptomToggle = (symptomId) => {
-    setSelectedSymptoms(prev => 
-      prev.includes(symptomId) 
-        ? prev.filter(id => id !== symptomId)
-        : [...prev, symptomId]
-    );
-  };
-
-  const handleFindServices = () => {
-    if (selectedSymptoms.length > 0) {
-      // Scroll to top when showing results
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: 'smooth'
-      });
-      setShowResults(true);
-    }
-  };
-
-  const getRecommendedServices = () => {
-    const allServices = [];
-    const seenServices = new Set();
-    
-    selectedSymptoms.forEach(symptomId => {
-      if (serviceRecommendations[symptomId]) {
-        serviceRecommendations[symptomId].forEach(service => {
-          // Use service title as unique identifier to avoid duplicates
-          if (!seenServices.has(service.title)) {
-            seenServices.add(service.title);
-            allServices.push(service);
-          }
-        });
-      }
-    });
-    return allServices;
-  };
-
-  const handleServiceClick = (servicePage) => {
-    try {
-      // Scroll to top before navigation
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: 'smooth'
-      });
-      
-      // Navigate to the specific service page based on servicePage value
-      switch (servicePage) {
-        case 'yoga-meditation':
-          navigate('/yoga-meditation');
-          break;
-        case 'sleep-therapy':
-          navigate('/sleep-therapy');
-          break;
-        case 'mental-wellness':
-          navigate('/mental-wellness');
-          break;
-        case 'fitness-programs':
-          navigate('/fitness-programs');
-          break;
-        case 'nutrition-guidance':
-          navigate('/diet-nutrition');
-          break;
-        case 'personal-training':
-          navigate('/fitness-programs');
-          break;
-        case 'lifestyle-coaching':
-          navigate('/lifestyle-coaching');
-          break;
-        default:
-          console.warn(`Unknown service page: ${servicePage}`);
-          break;
-      }
-    } catch (error) {
-      console.error('Error navigating to service page:', error);
-    }
-  };
-
-  return (
-    <section ref={elementRef} className="w-full py-20 px-4 bg-[#26A0A2]">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className={`text-4xl md:text-5xl font-bold text-white mb-6 transition-all duration-1000 ease-out delay-300 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
-          }`}>
-            What are your current symptoms?
-          </h2>
-          <p className={`text-xl text-white/90 max-w-3xl mx-auto transition-all duration-1000 ease-out delay-500 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
-          }`}>
-            Tell us about your symptoms and we'll guide you to the most suitable wellness services.
-          </p>
-        </div>
-
-        {!showResults ? (
-          <>
-                         <div className="max-w-6xl mx-auto mb-12">
-               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                 {/* Left Column - First 4 symptoms */}
-                 <div className="space-y-4">
-                   {clientSymptoms.slice(0, 4).map((symptom) => (
-                     <label
-                       key={symptom.id}
-                       className={`flex items-center p-4 rounded-lg border-2 transition-all duration-300 cursor-pointer ${
-                         selectedSymptoms.includes(symptom.id)
-                           ? `border-[#26A0A2] shadow-lg ${isDarkMode ? 'bg-black' : 'bg-white'}`
-                           : `${isDarkMode ? 'border-gray-600 bg-black hover:border-[#26A0A2]' : 'border-gray-200 bg-white hover:border-[#26A0A2]'} hover:shadow-md`
-                       }`}
-                     >
-                       <input
-                         type="checkbox"
-                         checked={selectedSymptoms.includes(symptom.id)}
-                         onChange={() => handleSymptomToggle(symptom.id)}
-                         className="w-5 h-5 text-[#26A0A2] border-gray-300 rounded focus:ring-[#26A0A2] focus:ring-2 mr-4"
-                       />
-                       <div className="flex-1">
-                         <div className={`font-semibold text-lg ${
-                           selectedSymptoms.includes(symptom.id) ? 'text-[#26A0A2]' : (isDarkMode ? 'text-white' : 'text-gray-900')
-                         }`}>
-                           {symptom.title}
-                         </div>
-                         <div className={`text-sm mt-1 ${
-                           selectedSymptoms.includes(symptom.id) ? 'text-[#26A0A2]/80' : (isDarkMode ? 'text-gray-300' : 'text-gray-600')
-                         }`}>
-                           {symptom.description}
-                         </div>
-                       </div>
-                     </label>
-                   ))}
-                 </div>
-                 
-                 {/* Right Column - Last 4 symptoms */}
-                 <div className="space-y-4">
-                   {clientSymptoms.slice(4, 8).map((symptom) => (
-                     <label
-                       key={symptom.id}
-                       className={`flex items-center p-4 rounded-lg border-2 transition-all duration-300 cursor-pointer ${
-                         selectedSymptoms.includes(symptom.id)
-                           ? `border-[#26A0A2] shadow-lg ${isDarkMode ? 'bg-black' : 'bg-white'}`
-                           : `${isDarkMode ? 'border-gray-600 bg-black hover:border-[#26A0A2]' : 'border-gray-200 bg-white hover:border-[#26A0A2]'} hover:shadow-md`
-                       }`}
-                     >
-                       <input
-                         type="checkbox"
-                         checked={selectedSymptoms.includes(symptom.id)}
-                         onChange={() => handleSymptomToggle(symptom.id)}
-                         className="w-5 h-5 text-[#26A0A2] border-gray-300 rounded focus:ring-[#26A0A2] focus:ring-2 mr-4"
-                       />
-                       <div className="flex-1">
-                         <div className={`font-semibold text-lg ${
-                           selectedSymptoms.includes(symptom.id) ? 'text-[#26A0A2]' : (isDarkMode ? 'text-white' : 'text-gray-900')
-                         }`}>
-                           {symptom.title}
-                         </div>
-                         <div className={`text-sm mt-1 ${
-                           selectedSymptoms.includes(symptom.id) ? 'text-[#26A0A2]/80' : (isDarkMode ? 'text-gray-300' : 'text-gray-600')
-                         }`}>
-                           {symptom.description}
-                         </div>
-                       </div>
-                     </label>
-                   ))}
-                 </div>
-               </div>
-             </div>
-
-                         <div className="text-center">
-                                <button
-                   onClick={handleFindServices}
-                   disabled={selectedSymptoms.length === 0}
-                   className={`px-8 py-4 rounded-xl font-semibold transition-all duration-300 ${
-                     selectedSymptoms.length > 0
-                       ? 'bg-[#26A0A2] text-white hover:bg-[#1f8a8c] shadow-lg hover:shadow-xl transform hover:-translate-y-1'
-                       : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                   }`}
-                 >
-                   Find Services for My Symptoms
-                 </button>
-             </div>
-          </>
-        ) : (
-          <div className="space-y-8">
-            <div className="text-center mb-8">
-              <h3 className={`text-2xl font-bold mb-4 ${
-                isDarkMode ? 'text-white' : 'text-gray-900'
-              }`}>
-                Recommended Services for Your Symptoms
-              </h3>
-              <p className={`mb-6 ${
-                isDarkMode ? 'text-gray-300' : 'text-gray-600'
-              }`}>
-                Based on your symptoms, these services are specifically designed to help you find relief and improve your health.
-              </p>
-              <button
-                onClick={() => {
-                  // Scroll to top
-                  window.scrollTo({
-                    top: 0,
-                    left: 0,
-                    behavior: 'smooth'
-                  });
-                  setShowResults(false);
-                  setSelectedSymptoms([]);
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {products.map((product, idx) => {
+            // Border radius for top-left and bottom-right corners for all cards
+            let borderRadius = '24px 0 0 24px'; // top-left and bottom-right
+            return (
+              <div
+                key={idx}
+                className="relative overflow-hidden shadow-lg group h-72 flex-1 flex flex-col justify-end p-0 m-0 border-none"
+                style={{
+                  background: `url('${product.image}') center/cover no-repeat`,
+                  margin: 0,
+                  padding: 0,
+                  borderRadius: '30px 0 24px 0',
                 }}
-                className="bg-white text-[#26A0A2] px-6 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
               >
-                ← Back to Symptoms
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {getRecommendedServices().map((service, index) => (
-                <div key={`${service.title}-${index}`} className={`p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border ${
-                  isDarkMode ? 'bg-black border-gray-700' : 'bg-white border-gray-100'
-                }`}>
-                  <div className="w-16 h-16 rounded-lg overflow-hidden mb-4">
-                    <img 
-                      src={service.image} 
-                      alt={service.title || 'Service'}
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        e.target.style.display = 'none';
-                        console.warn(`Failed to load image for service: ${service.title}`);
-                      }}
-                    />
-                  </div>
-                  <h4 className={`text-lg font-bold mb-3 ${
-                    isDarkMode ? 'text-white' : 'text-gray-900'
-                  }`}>
-                    {service.title || 'Service'}
-                  </h4>
-                  <p className={`text-sm leading-relaxed mb-4 ${
-                    isDarkMode ? 'text-gray-300' : 'text-gray-600'
-                  }`}>
-                    {service.description || 'No description available'}
-                  </p>
-                  <button 
-                    onClick={() => handleServiceClick(service.servicePage)}
-                    className="bg-[#26A0A2] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#1f8a8c] transition-colors duration-300"
-                  >
-                    View Service Details
-                  </button>
+                <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition duration-300"></div>
+                <div className="relative z-10 p-6">
+                  <h3 className="text-2xl font-bold text-white mb-2">{product.title}</h3>
+                  <p className="text-white text-base mb-4">{product.description}</p>
+                  <button className="bg-white text-[#E57373] font-semibold px-5 py-2 rounded-lg shadow hover:bg-[#E57373] hover:text-white transition">View More</button>
                 </div>
-              ))}
-            </div>
-          </div>
-        )}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
 }
 
-function WhatYouCanAchieve({ isDarkMode }) {
-  const goals = [
+export function ServicesPage() {
+  const [isDarkMode, setIsDarkMode] = React.useState(false);
+  useScrollToTop();
+  React.useEffect(() => {
+    const darkMode = localStorage.getItem('darkMode') === 'true';
+    setIsDarkMode(darkMode);
+  }, []);
+  return (
+    <div className={`min-h-screen transition-colors duration-300 ${isDarkMode ? 'bg-gray-900' : 'bg-white'}`}>
+      <Header />
+      <ServicesHero />
+      <OurProducts isDarkMode={isDarkMode} />
+      <Footer />
+    </div>
+  );
+}
+
+
+// Legacy section refactored into a function to avoid orphaned JSX
+function LegacyServicesSection({ currentSection, setCurrentSection, section1, section2 }) {
+  return (
+    <>
+      <button 
+        onClick={() => setCurrentSection(1)}
+        className={`absolute right-4 top-1/2 transform -translate-y-1/2 z-10 w-12 h-12 bg-white/80 hover:bg-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 ${currentSection === 1 ? 'opacity-50 cursor-not-allowed' : 'opacity-100 hover:scale-110'}`}
+        disabled={currentSection === 1}
+      >
+        <svg className="w-6 h-6 text-[#26A0A2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+
+      <div className={`grid grid-cols-3 text-justify gap-0 transition-opacity duration-1000 ${currentSection === 0 ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}>
+        {section1.map((service, index) => (
+          <div key={index} className="relative">
+            {service.type === "image" ? (
+              <div className="w-full h-64 bg-gray-200 overflow-hidden">
+                <img 
+                  src={service.image} 
+                  alt={service.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ) : (
+              <div className="bg-[#26A0A2] p-8 h-64 flex flex-col justify-center">
+                <h3 className="text-xl font-bold text-white mb-4">
+                  {service.title}
+                </h3>
+                <p className="text-white/90 text-sm leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div className={`grid grid-cols-3 gap-0 text-justify transition-opacity duration-1000 ${currentSection === 1 ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}>
+        {section2.map((service, index) => (
+          <div key={index} className="relative">
+            {service.type === "image" ? (
+              <div className="w-full h-64 bg-gray-200 overflow-hidden">
+                <img 
+                  src={service.image} 
+                  alt={service.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ) : (
+              <div className="bg-[#26A0A2] p-8 h-64 flex flex-col justify-center">
+                <h3 className="text-xl font-bold text-white mb-4">
+                  {service.title}
+                </h3>
+                <p className="text-white/90 text-sm leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Section Indicators */}
+      <div className="flex justify-center mt-8 space-x-2">
+        <div className={`w-3 h-3 rounded-full transition-colors duration-300 ${currentSection === 0 ? 'bg-[#26A0A2]' : 'bg-gray-300'}`}></div>
+        <div className={`w-3 h-3 rounded-full transition-colors duration-300 ${currentSection === 1 ? 'bg-[#26A0A2]' : 'bg-gray-300'}`}></div>
+      </div>
+    </>
+  );
+}
+function ProcessOverview({ isDarkMode }) {
+  const steps = [
     {
-      title: "Improved Flexibility",
-      description: "Enhance your range of motion and joint mobility through our specialized yoga and stretching programs designed for all fitness levels.",
-      color: "bg-[#26A0A2]",
-      number: "01"
+      title: "Browse & Discover",
+      description: "Explore thousands of products across categories."
     },
     {
-      title: "Reduced Anxiety",
-      description: "Lower stress levels and improve mental clarity with our mindfulness practices, meditation sessions, and stress management techniques.",
-      color: "bg-[#26A0A2]",
-      number: "02"
+      title: "Add to Cart",
+      description: "Select your favorites and add them to your cart with one click."
     },
     {
-      title: "Better Posture",
-      description: "Strengthen your core and achieve proper spine alignment through our posture correction programs and specialized training sessions.",
-      color: "bg-[#26A0A2]",
-      number: "03"
+      title: "Secure Checkout",
+      description: "Fast & safe payments with multiple options."
     },
     {
-      title: "Inner Calm",
-      description: "Achieve deep sense of peace and emotional balance through our holistic wellness practices and expert-guided meditation programs.",
-      color: "bg-[#26A0A2]",
-      number: "04"
+      title: "Fast Delivery",
+      description: "Get your order delivered quickly and track it in real-time."
     }
   ];
-
   return (
-    <section className={`w-full py-20 px-4 transition-colors duration-300 ${
-      isDarkMode ? 'bg-black' : 'bg-white'
-    }`}>
+    <section className={`w-full py-20 px-4 transition-colors duration-300 ${isDarkMode ? 'bg-[#1a1a1a]' : 'bg-[#f8fafc]'}`}>
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        {/* Left: Cards */}
+        <div>
+          <div className="mb-16 text-center md:text-left">
+            <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>How It Works</h2>
+            <p className={`text-xl max-w-2xl mx-auto md:mx-0 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>Step Simple Flow</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            {steps.map((step, idx) => (
+              <div key={idx} className={`rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 bg-white flex flex-col items-center p-8 mb-4 ${isDarkMode ? 'bg-[#23272f] text-white' : 'text-gray-900'}`}>
+                <div className="text-5xl font-bold mb-4 text-[#E57373]">{idx + 1}</div>
+                <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
+                <p className="text-base text-center">{step.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        {/* Right: Video */}
+        <div className="flex justify-center items-center">
+          <div className="w-[740px] h-[500px] rounded-2xl shadow-2xl border-2 border-[#E57373] overflow-hidden flex items-center justify-center bg-black">
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  className="w-full h-full object-cover rounded-2xl"
+                >
+                  <source src={howitworks} type="video/mp4" />
+                   Your browser does not support the video tag.
+                </video>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+function WhyChooseUs({ isDarkMode }) {
+  const reasons = [
+    {
+      title: "Wide Product Selection",
+      description: "Shop from a huge variety of categories including electronics, fashion, beauty, furniture, sports, and books—all in one place."
+    },
+    {
+      title: "Best Prices & Deals",
+      description: "Enjoy competitive pricing, exclusive discounts, and regular sales to get the best value for your money."
+    },
+    {
+      title: "Fast & Secure Delivery",
+      description: "Experience quick, reliable shipping and secure packaging, ensuring your orders arrive safely and on time."
+    },
+    {
+      title: "Trusted by Thousands",
+      description: "Join a growing community of happy customers who love our quality products and excellent customer service."
+    }
+  ];
+  return (
+    <section className={`w-full py-20 px-4 transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${
-            isDarkMode ? 'text-white' : 'text-gray-900'
-          }`}>
-            What You Can Achieve
-          </h2>
-          <p className={`text-xl max-w-3xl mx-auto ${
-            isDarkMode ? 'text-gray-300' : 'text-gray-600'
-          }`}>
-            Discover realistic, inspiring outcomes from using our wellness services. 
-            Transform your life with proven results and sustainable improvements.
-          </p>
+          <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ color: '#E57373' }}>Why Choose Us</h2>
+          <p className={`text-xl max-w-3xl mx-auto ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>Discover what sets us apart and why our clients trust us for their health and wellness journey.</p>
         </div>
-        
         <div className="grid grid-cols-1 text-justify md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {goals.map((goal, index) => (
-            <div 
-              key={index} 
-              className={`rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 relative overflow-hidden ${
-                isDarkMode ? 'bg-black' : 'bg-white'
-              }`}
-            >
-              {/* Colored Tab */}
-              <div className={`${goal.color} text-white p-4 rounded-tl-xl`}>
-                <div className="text-3xl font-bold">{goal.number}</div>
-              </div>
-              
-              {/* Card Content */}
+          {reasons.map((reason, index) => (
+            <div key={index} className={`rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 relative overflow-hidden ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
               <div className="p-6">
-                {/* Title and Description */}
-                <div>
-                  <h3 className={`text-lg font-bold mb-3 ${goal.color.replace('bg-', 'text-')}`}>
-                    {goal.title}
-                  </h3>
-                  <p className={`text-sm leading-relaxed ${
-                    isDarkMode ? 'text-gray-300' : 'text-gray-600'
-                  }`}>
-                    {goal.description}
-                  </p>
-                </div>
+                <h3 className={`text-lg font-bold mb-3 ${isDarkMode ? 'text-[#26A0A2]' : 'text-[#E57373]'}`}>{reason.title}</h3>
+                <p className={`text-sm leading-relaxed ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>{reason.description}</p>
               </div>
             </div>
           ))}
-        </div>
-        
-
-      </div>
-    </section>
-  );
-}
-
-function HealthWellnessTips({ isDarkMode }) {
-  const tips = [
-    {
-      title: "Stay Hydrated",
-      description: "Drink at least 8 glasses of water daily to maintain optimal body function and energy levels."
-    },
-    {
-      title: "Get Quality Sleep",
-      description: "Aim for 7-9 hours of sleep per night to support recovery and mental clarity."
-    },
-    {
-      title: "Move Daily",
-      description: "Incorporate at least 30 minutes of physical activity into your daily routine."
-    },
-    {
-      title: "Practice Mindfulness",
-      description: "Take 10-15 minutes daily for meditation or deep breathing exercises."
-    },
-    {
-      title: "Eat Balanced Meals",
-      description: "Focus on whole foods, lean proteins, and plenty of fruits and vegetables."
-    }
-  ];
-
-  return (
-    <section className="w-full py-20 px-4 bg-[#26A0A2]">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
-          {/* Left Side - Image */}
-          <div className="order-2 lg:order-1 flex items-center">
-            <img 
-              src={wellnessTipsImg} 
-              alt="Health and Wellness" 
-              className="w-full h-[600px] object-cover rounded-2xl shadow-2xl"
-            />
-          </div>
-          
-          {/* Right Side - Tips */}
-          <div className="order-1 lg:order-2 flex flex-col justify-center">
-            <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${
-              isDarkMode ? 'text-black' : 'text-white'
-            }`}>
-              Health & Wellness Tips
-            </h2>
-            <p className="text-xl text-white/90 mb-8">
-              Simple, effective strategies to enhance your daily wellness routine and improve your overall health.
-            </p>
-            
-            <div className="space-y-6">
-              {tips.map((tip, index) => (
-                <div key={index} className="border-l-4 border-white pl-6 py-2">
-                  <h3 className={`text-lg font-semibold mb-2 ${
-                    isDarkMode ? 'text-black' : 'text-white'
-                  }`}>
-                    {tip.title}
-                  </h3>
-                  <p className="text-white/80 leading-relaxed">
-                    {tip.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -870,26 +467,25 @@ function CTASection({ isDarkMode }) {
     }`}>
       <div className="max-w-7xl mx-auto text-center">
         <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${
-          isDarkMode ? 'text-white' : 'text-[#26A0A2]'
+          isDarkMode ? 'text-white' : 'text-[#E57373]'
         }`}>
-          Ready to Transform Your Life?
+          Ready to Shop Amazing Deals?
         </h2>
         <p className={`text-xl max-w-3xl mx-auto mb-8 ${
           isDarkMode ? 'text-gray-300' : 'text-gray-600'
         }`}>
-          Join thousands of people who have already improved their health and wellness with our expert guidance and proven programs.
+          Discover exclusive offers, top brands, and fast delivery on thousands of products. Start your seamless shopping experience now!
         </p>
-        
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <button 
-            onClick={navigateToContact}
-            className="bg-[#26A0A2] text-white font-semibold px-8 py-4 rounded-xl hover:bg-[#1f8a8c] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
-            Get Started Today
+            onClick={scrollToServices}
+            className="bg-[#E57373] text-white font-semibold px-8 py-4 rounded-xl hover:bg-[#d45d5d] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+            Browse Products
           </button>
           <button 
-            onClick={scrollToServices}
-            className="bg-transparent text-[#26A0A2] font-semibold px-8 py-4 rounded-xl border-2 border-[#26A0A2] hover:bg-[#26A0A2] hover:text-white transition-all duration-300">
-            Learn More
+            onClick={navigateToContact}
+            className="bg-transparent text-[#E57373] font-semibold px-8 py-4 rounded-xl border-2 border-[#E57373] hover:bg-[#E57373] hover:text-white transition-all duration-300">
+            Contact Support
           </button>
         </div>
       </div>
@@ -925,11 +521,12 @@ export default function Services() {
     <div className={`min-h-screen transition-colors duration-300 ${isDarkMode ? 'bg-gray-900' : 'bg-white'}`}>
       <Header />
       <ServicesHero />
-      <OurServices isDarkMode={isDarkMode} />
-      <SymptomGoalChecker isDarkMode={isDarkMode} />
-      <WhatYouCanAchieve isDarkMode={isDarkMode} />
-      <HealthWellnessTips isDarkMode={isDarkMode} />
-      <CTASection isDarkMode={isDarkMode} />
+  <OurProducts isDarkMode={isDarkMode} />
+   <ProcessOverview isDarkMode={isDarkMode} />
+    <WhyChooseUs isDarkMode={isDarkMode} />
+
+  <ShoppingAssistantSection isDarkMode={isDarkMode} />
+  <CTASection isDarkMode={isDarkMode} />
       <Footer />
     </div>
   );

@@ -11,6 +11,97 @@ export default function Header() {
   const [servicesTimeout, setServicesTimeout] = useState(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isAvatarDropdownOpen, setIsAvatarDropdownOpen] = useState(false);
+  
+  // Language states
+  const [selectedLanguage, setSelectedLanguage] = useState("English");
+  const [currentLangCode, setCurrentLangCode] = useState("en");
+  const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
+
+  // Language options
+  const languages = [
+    { code: 'en', name: 'English', flag: '🇺🇸' },
+    { code: 'ar', name: 'العربية', flag: '🇸🇦' },
+    { code: 'he', name: 'עברית', flag: '🇮🇱' }
+  ];
+
+  // Translation objects for header
+  const translations = {
+    en: {
+      home: "Home",
+      aboutUs: "About Us",
+      services: "Services",
+      blog: "Blog",
+      contactUs: "Contact Us",
+      userProfile: "User Profile",
+      signedIn: "Signed in",
+      logout: "Logout",
+      viewAllServices: "View All Services",
+      electronicsGadgets: "Electronics & Gadgets",
+      fashionApparel: "Fashion & Apparel",
+      homeKitchen: "Home & Kitchen",
+      beautyPersonalCare: "Beauty & Personal Care",
+      sportsFitness: "Sports & Fitness",
+      booksStationery: "Books & Stationery",
+      switchToLightMode: "Switch to Light Mode",
+      switchToDarkMode: "Switch to Dark Mode"
+    },
+    ar: {
+      home: "الرئيسية",
+      aboutUs: "من نحن",
+      services: "الخدمات",
+      blog: "المدونة",
+      contactUs: "اتصل بنا",
+      userProfile: "الملف الشخصي",
+      signedIn: "مسجل الدخول",
+      logout: "تسجيل الخروج",
+      viewAllServices: "عرض جميع الخدمات",
+      electronicsGadgets: "الإلكترونيات والأدوات",
+      fashionApparel: "الموضة والملابس",
+      homeKitchen: "المنزل والمطبخ",
+      beautyPersonalCare: "الجمال والعناية الشخصية",
+      sportsFitness: "الرياضة واللياقة",
+      booksStationery: "الكتب والقرطاسية",
+      switchToLightMode: "التبديل للوضع المضيء",
+      switchToDarkMode: "التبديل للوضع المظلم"
+    },
+    he: {
+      home: "בית",
+      aboutUs: "עלינו",
+      services: "שירותים",
+      blog: "בלוג",
+      contactUs: "צור קשר",
+      userProfile: "פרופיל משתמש",
+      signedIn: "מחובר",
+      logout: "התנתק",
+      viewAllServices: "צפה בכל השירותים",
+      electronicsGadgets: "אלקטרוניקה וגאדג'טים",
+      fashionApparel: "אופנה ובגדים",
+      homeKitchen: "בית ומטבח",
+      beautyPersonalCare: "יופי וטיפוח אישי",
+      sportsFitness: "ספורט וכושר",
+      booksStationery: "ספרים וכלי כתיבה",
+      switchToLightMode: "עבור למצב בהיר",
+      switchToDarkMode: "עבור למצב כהה"
+    }
+  };
+
+  // Helper functions
+  const t = (key) => translations[currentLangCode][key] || translations.en[key];
+  const isRTL = currentLangCode === 'ar' || currentLangCode === 'he';
+
+  const handleLanguageChange = (lang) => {
+    setSelectedLanguage(lang.name);
+    setCurrentLangCode(lang.code);
+    setShowLanguageDropdown(false);
+    
+    // Save language preference to localStorage
+    localStorage.setItem('selectedLanguage', lang.code);
+    
+    // Dispatch event to notify other components
+    window.dispatchEvent(new CustomEvent('languageChanged', { 
+      detail: { code: lang.code, name: lang.name, isRTL: lang.code === 'ar' || lang.code === 'he' } 
+    }));
+  };
 
   useEffect(() => {
     let currentUser = { firstName: '', lastName: '' };
@@ -20,13 +111,22 @@ export default function Header() {
     setInitials(
       `${currentUser.firstName?.[0] || ''}${currentUser.lastName?.[0] || ''}`.toUpperCase()
     );
+    
+    // Load saved language preference
+    const savedLangCode = localStorage.getItem('selectedLanguage') || 'en';
+    const savedLang = languages.find(lang => lang.code === savedLangCode) || languages[0];
+    setCurrentLangCode(savedLang.code);
+    setSelectedLanguage(savedLang.name);
   }, []);
 
-  // Close avatar dropdown when clicking outside
+  // Close dropdowns when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (isAvatarDropdownOpen && !event.target.closest('.avatar-dropdown')) {
         setIsAvatarDropdownOpen(false);
+      }
+      if (showLanguageDropdown && !event.target.closest('.language-dropdown')) {
+        setShowLanguageDropdown(false);
       }
     };
 
@@ -34,7 +134,7 @@ export default function Header() {
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [isAvatarDropdownOpen]);
+  }, [isAvatarDropdownOpen, showLanguageDropdown]);
 
   // Dark mode functionality
   useEffect(() => {
@@ -95,7 +195,10 @@ export default function Header() {
   };
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 w-full shadow-md transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
+    <header 
+      className={`fixed top-0 left-0 right-0 z-50 w-full shadow-md transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-white'}`}
+      style={{ direction: isRTL ? 'rtl' : 'ltr' }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
         {/* Logo - Left Side */}
         <div className="flex items-center">
@@ -108,10 +211,10 @@ export default function Header() {
         <nav className="hidden lg:flex items-center space-x-12">
           <div className="relative">
             <button
-              className={`text-lg font-semibold hover:text-teal flex items-center gap-1 focus:outline-none transition-colors duration-200 ${isDarkMode ? 'text-white' : 'text-black'}`}
+              className={`text-lg font-semibold hover:text-[#E57373] flex items-center gap-1 focus:outline-none transition-colors duration-200 ${isDarkMode ? 'text-white' : 'text-black'}`}
               onClick={() => setHomeDropdown((open) => !open)}
             >
-              Home
+              {t('home')}
               <svg className="w-5 h-5 ml-1" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
             </button>
             {homeDropdown && (
@@ -123,17 +226,17 @@ export default function Header() {
               </div>
             )}
           </div>
-          <Link to="/about" className={`text-lg font-semibold hover:text-teal transition-colors duration-200 ${isDarkMode ? 'text-white' : 'text-black'}`} onClick={scrollToTop}>About Us</Link>
+          <Link to="/about" className={`text-lg font-semibold hover:text-[#E57373] transition-colors duration-200 ${isDarkMode ? 'text-white' : 'text-black'}`} onClick={scrollToTop}>{t('aboutUs')}</Link>
           <div className="relative">
             <button
-              className={`text-lg font-semibold hover:text-teal flex items-center gap-1 focus:outline-none transition-colors duration-200 ${isDarkMode ? 'text-white' : 'text-black'}`}
+              className={`text-lg font-semibold hover:text-[#E57373] flex items-center gap-1 focus:outline-none transition-colors duration-200 ${isDarkMode ? 'text-white' : 'text-black'}`}
               onClick={() => { navigate('/services'); scrollToTop(); }}
               onMouseEnter={handleServicesMouseEnter}
               onMouseLeave={handleServicesMouseLeave}
               onFocus={() => setServicesDropdown(true)}
               onBlur={() => setServicesDropdown(false)}
             >
-              Services
+              {t('services')}
               <svg className="w-5 h-5 ml-1" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
             </button>
             {servicesDropdown && (
@@ -150,79 +253,112 @@ export default function Header() {
                     scrollToTop();
                   }}
                 >
-                  View All Services
+                  {t('viewAllServices')}
                 </div>
                 <div 
                   className={`block px-4 py-3 text-base hover:bg-ice transition-colors duration-200 cursor-pointer ${isDarkMode ? 'text-white hover:bg-gray-700' : 'text-black hover:bg-gray-100'}`} 
                   onClick={() => { 
                     setServicesDropdown(false); 
-                    navigate('/yoga');
+                    navigate('/electronics');
                     scrollToTop();
                   }}
                 >
-                  Yoga & Meditation
+                  {t('electronicsGadgets')}
                 </div>
                 <div 
                   className={`block px-4 py-3 text-base hover:bg-ice transition-colors duration-200 cursor-pointer ${isDarkMode ? 'text-white hover:bg-gray-700' : 'text-black hover:bg-gray-100'}`} 
                   onClick={() => { 
                     setServicesDropdown(false); 
-                    navigate('/diet-nutrition');
+                    navigate('/fashion');
                     scrollToTop();
                   }}
                 >
-                  Diet & Nutrition
+                  {t('fashionApparel')}
                 </div>
                 <div 
                   className={`block px-4 py-3 text-base hover:bg-ice transition-colors duration-200 cursor-pointer ${isDarkMode ? 'text-white hover:bg-gray-700' : 'text-black hover:bg-gray-100'}`} 
                   onClick={() => { 
                     setServicesDropdown(false); 
-                    navigate('/mental-wellness');
+                    navigate('/furniture');
                     scrollToTop();
                   }}
                 >
-                  Mental Wellness
+                  {t('homeKitchen')}
                 </div>
                 <div 
                   className={`block px-4 py-3 text-base hover:bg-ice transition-colors duration-200 cursor-pointer ${isDarkMode ? 'text-white hover:bg-gray-700' : 'text-black hover:bg-gray-100'}`} 
                   onClick={() => { 
                     setServicesDropdown(false); 
-                    navigate('/fitness-programs');
+                    navigate('/beauty');
                     scrollToTop();
                   }}
                 >
-                  Fitness Programs
+                  {t('beautyPersonalCare')}
                 </div>
                 <div 
                   className={`block px-4 py-3 text-base hover:bg-ice transition-colors duration-200 cursor-pointer ${isDarkMode ? 'text-white hover:bg-gray-700' : 'text-black hover:bg-gray-100'}`} 
                   onClick={() => { 
                     setServicesDropdown(false); 
-                    navigate('/sleep-therapy');
+                    navigate('/sports');
                     scrollToTop();
                   }}
                 >
-                  Sleep Therapy
+                  {t('sportsFitness')}
                 </div>
                 <div 
                   className={`block px-4 py-3 text-base hover:bg-ice transition-colors duration-200 cursor-pointer ${isDarkMode ? 'text-white hover:bg-gray-700' : 'text-black hover:bg-gray-100'}`} 
                   onClick={() => { 
                     setServicesDropdown(false); 
-                    navigate('/lifestyle-coaching');
+                    navigate('/stationary');
                     scrollToTop();
                   }}
                 >
-                  Lifestyle Coaching
+                  {t('booksStationery')}
                 </div>
               </div>
             )}
           </div>
-          <Link to="/blog" className={`text-lg font-semibold hover:text-teal transition-colors duration-200 ${isDarkMode ? 'text-white' : 'text-black'}`} onClick={scrollToTop}>Blog</Link>
-          <Link to="/contact" className={`text-lg font-semibold hover:text-teal transition-colors duration-200 ${isDarkMode ? 'text-white' : 'text-black'}`} onClick={scrollToTop}>Contact Us</Link>
+          <Link to="/blog" className={`text-lg font-semibold hover:text-[#E57373] transition-colors duration-200 ${isDarkMode ? 'text-white' : 'text-black'}`} onClick={scrollToTop}>{t('blog')}</Link>
+          <Link to="/contact" className={`text-lg font-semibold hover:text-[#E57373] transition-colors duration-200 ${isDarkMode ? 'text-white' : 'text-black'}`} onClick={scrollToTop}>{t('contactUs')}</Link>
           
+          {/* Language Dropdown */}
+          <div className="relative language-dropdown">
+            <button
+              onClick={() => setShowLanguageDropdown(!showLanguageDropdown)}
+              className={`p-2 rounded-lg transition-colors duration-200 flex items-center space-x-1 ${isDarkMode ? 'bg-gray-700 hover:bg-gray-600' : 'bg-gray-200 hover:bg-gray-300'}`}
+              title="Change Language"
+            >
+              <svg className={`w-5 h-5 ${isDarkMode ? 'text-white' : 'text-gray-600'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+              </svg>
+              <span className={`text-lg ${isDarkMode ? 'text-white' : 'text-gray-600'}`}>
+                {languages.find(lang => lang.code === currentLangCode)?.flag}
+              </span>
+            </button>
+            {showLanguageDropdown && (
+              <div className={`absolute right-0 mt-2 min-w-[150px] rounded-lg shadow-lg z-50 ${isDarkMode ? 'bg-gray-800 border border-gray-600' : 'bg-white border border-gray-200'}`}>
+                {languages.map((lang) => (
+                  <button
+                    key={lang.code}
+                    onClick={() => handleLanguageChange(lang)}
+                    className={`w-full px-4 py-2 text-left flex items-center space-x-2 hover:bg-gray-100 first:rounded-t-lg last:rounded-b-lg transition-colors
+                      ${selectedLanguage === lang.name 
+                        ? (isDarkMode ? "bg-gray-700 text-cyan-400" : "bg-gray-100 text-gray-900") 
+                        : (isDarkMode ? "text-white hover:bg-gray-700" : "text-gray-700 hover:bg-gray-100")}`}
+                  >
+                    <span className="text-lg">{lang.flag}</span>
+                    <span className="text-sm font-medium">{lang.name}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
           {/* Dark Mode Toggle Button */}
           <button
             onClick={toggleDarkMode}
             className={`p-2 rounded-lg transition-colors duration-200 ${isDarkMode ? 'bg-gray-700 hover:bg-gray-600' : 'bg-gray-200 hover:bg-gray-300'}`}
-            title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            title={isDarkMode ? t('switchToLightMode') : t('switchToDarkMode')}
           >
             {isDarkMode ? (
               <svg className="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
@@ -239,27 +375,27 @@ export default function Header() {
           <div className="relative avatar-dropdown">
             <div 
               onClick={() => setIsAvatarDropdownOpen(!isAvatarDropdownOpen)}
-              className="w-10 h-10 bg-[#26A0A2] rounded-full flex items-center justify-center text-white font-bold text-base cursor-pointer hover:bg-[#1f8a8c] transition-colors duration-200"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-base cursor-pointer transition-colors duration-200" style={{ backgroundColor: '#E57373' }}
             >
               {initials}
             </div>
             
             {/* Avatar Dropdown */}
             {isAvatarDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
+              <div className={`absolute ${isRTL ? 'left-0' : 'right-0'} mt-2 w-48 border rounded-lg shadow-lg z-50 ${isDarkMode ? 'bg-gray-800 border-gray-600' : 'bg-white border-gray-200'}`}>
                 <div className="py-2">
-                  <div className="px-4 py-2 text-sm text-gray-700 border-b border-gray-100">
-                    <div className="font-medium">User Profile</div>
-                    <div className="text-gray-500 text-xs">Signed in</div>
+                  <div className={`px-4 py-2 text-sm border-b ${isDarkMode ? 'text-gray-300 border-gray-600' : 'text-gray-700 border-gray-100'}`}>
+                    <div className="font-medium">{t('userProfile')}</div>
+                    <div className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>{t('signedIn')}</div>
                   </div>
                   <button
                     onClick={handleLogout}
-                    className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200 flex items-center"
+                    className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-100 transition-colors duration-200 flex items-center ${isDarkMode ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-700 hover:bg-gray-100'}`}
                   >
-                    <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className={`w-4 h-4 ${isRTL ? 'ml-2' : 'mr-2'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                     </svg>
-                    Logout
+                    {t('logout')}
                   </button>
                 </div>
               </div>
@@ -269,11 +405,44 @@ export default function Header() {
 
         {/* Mobile Menu Button */}
         <div className="lg:hidden flex items-center space-x-3">
+          {/* Language Dropdown for Mobile */}
+          <div className="relative language-dropdown">
+            <button
+              onClick={() => setShowLanguageDropdown(!showLanguageDropdown)}
+              className={`p-2 rounded-lg transition-colors duration-200 flex items-center space-x-1 ${isDarkMode ? 'bg-gray-700 hover:bg-gray-600' : 'bg-gray-200 hover:bg-gray-300'}`}
+              title="Change Language"
+            >
+              <svg className={`w-4 h-4 ${isDarkMode ? 'text-white' : 'text-gray-600'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+              </svg>
+              <span className="text-sm">
+                {languages.find(lang => lang.code === currentLangCode)?.flag}
+              </span>
+            </button>
+            {showLanguageDropdown && (
+              <div className={`absolute right-0 mt-2 min-w-[140px] rounded-lg shadow-lg z-50 ${isDarkMode ? 'bg-gray-800 border border-gray-600' : 'bg-white border border-gray-200'}`}>
+                {languages.map((lang) => (
+                  <button
+                    key={lang.code}
+                    onClick={() => handleLanguageChange(lang)}
+                    className={`w-full px-3 py-2 text-left flex items-center space-x-2 hover:bg-gray-100 first:rounded-t-lg last:rounded-b-lg transition-colors text-sm
+                      ${selectedLanguage === lang.name 
+                        ? (isDarkMode ? "bg-gray-700 text-cyan-400" : "bg-gray-100 text-gray-900") 
+                        : (isDarkMode ? "text-white hover:bg-gray-700" : "text-gray-700 hover:bg-gray-100")}`}
+                  >
+                    <span>{lang.flag}</span>
+                    <span className="font-medium">{lang.name}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
           {/* Dark Mode Toggle Button for Mobile */}
           <button
             onClick={toggleDarkMode}
             className={`p-2 rounded-lg transition-colors duration-200 ${isDarkMode ? 'bg-gray-700 hover:bg-gray-600' : 'bg-gray-200 hover:bg-gray-300'}`}
-            title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            title={isDarkMode ? t('switchToLightMode') : t('switchToDarkMode')}
           >
             {isDarkMode ? (
               <svg className="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
@@ -313,7 +482,7 @@ export default function Header() {
                 onClick={() => setHomeDropdown(!homeDropdown)}
                 className={`w-full text-left flex items-center justify-between py-3 px-4 rounded-lg transition-colors duration-200 ${isDarkMode ? 'text-white hover:bg-gray-800' : 'text-black hover:bg-gray-100'}`}
               >
-                <span className="font-semibold">Home</span>
+                <span className="font-semibold">{t('home')}</span>
                 <svg className={`w-5 h-5 transition-transform duration-200 ${homeDropdown ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
@@ -344,7 +513,7 @@ export default function Header() {
               onClick={closeMobileMenu}
               className={`block py-3 px-4 rounded-lg font-semibold transition-colors duration-200 ${isDarkMode ? 'text-white hover:bg-gray-800' : 'text-black hover:bg-gray-100'}`}
             >
-              About Us
+              {t('aboutUs')}
             </Link>
 
             {/* Services Dropdown */}
@@ -353,7 +522,7 @@ export default function Header() {
                 onClick={() => { closeMobileMenu(); navigate('/services'); }}
                 className={`w-full text-left flex items-center justify-between py-3 px-4 rounded-lg transition-colors duration-200 ${isDarkMode ? 'text-white hover:bg-gray-800' : 'text-black hover:bg-gray-100'}`}
               >
-                <span className="font-semibold">Services</span>
+                <span className="font-semibold">{t('services')}</span>
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 9l6 6 6-6" />
                 </svg>
@@ -366,7 +535,7 @@ export default function Header() {
               onClick={closeMobileMenu}
               className={`block py-3 px-4 rounded-lg font-semibold transition-colors duration-200 ${isDarkMode ? 'text-white hover:bg-gray-800' : 'text-black hover:bg-gray-100'}`}
             >
-              Blog
+              {t('blog')}
             </Link>
 
             {/* Contact Us */}
@@ -375,14 +544,14 @@ export default function Header() {
               onClick={closeMobileMenu}
               className={`block py-3 px-4 rounded-lg font-semibold transition-colors duration-200 ${isDarkMode ? 'text-white hover:bg-gray-800' : 'text-black hover:bg-gray-100'}`}
             >
-              Contact Us
+              {t('contactUs')}
             </Link>
 
             {/* User Profile */}
             <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
               <div className="flex items-center space-x-3 px-4">
-                <div className="w-8 h-8 bg-teal rounded-full flex items-center justify-center text-white font-bold text-sm">{initials}</div>
-                <span className={`font-medium ${isDarkMode ? 'text-white' : 'text-black'}`}>User Profile</span>
+                <div className="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm" style={{ backgroundColor: '#E57373' }}>{initials}</div>
+                <span className={`font-medium ${isDarkMode ? 'text-white' : 'text-black'}`}>{t('userProfile')}</span>
               </div>
             </div>
           </div>

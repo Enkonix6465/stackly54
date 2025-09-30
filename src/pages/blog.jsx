@@ -5,9 +5,9 @@ import Header from '../Header';
 import Footer from '../footer';
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import { useScrollToTop } from "../hooks/useScrollToTop";
-import morningWellness from '../assets/morning wellness.jpeg';
-import mindfulMeditation from '../assets/mindfulMeditation.jpeg';
-import nutrition from '../assets/nutrition.jpeg';
+import morningWellness from '../assets/a1.jpg';
+import mindfulMeditation from '../assets/a2.jpg';
+import nutrition from '../assets/a3.jpg';
 import blogVideo from '../assets/blogVideo.mp4';
 import quizImage from '../assets/quiz.jpg';
 
@@ -18,7 +18,7 @@ function Blog() {
   const [selectedAnswers, setSelectedAnswers] = useState({});
   const [showResults, setShowResults] = useState(false);
   const [currentMythFact, setCurrentMythFact] = useState(0);
-  const [selectedCategory, setSelectedCategory] = useState('fitness');
+  const [selectedCategory, setSelectedCategory] = useState('newArrivals');
   const [currentSentenceIndex, setCurrentSentenceIndex] = useState(0);
 
   // Scroll to top when component mounts
@@ -39,179 +39,179 @@ function Blog() {
     return () => window.removeEventListener('darkModeChanged', handleDarkModeChange);
   }, []);
 
-  // Category content data
+  // E-commerce Blog Category Content
   const categoryContent = {
-    fitness: {
-      title: "Fitness & Exercise",
-      description: "Transform your life through movement and strength training. Our fitness category covers everything from beginner workouts to advanced training programs.",
+    newArrivals: {
+      title: "New Arrivals",
+      description: "Stay updated with the latest products in our store. Discover trending items and exclusive launches you won't want to miss!",
       benefits: [
-        "Improved cardiovascular health",
-        "Increased strength and flexibility",
-        "Better mood and mental clarity",
-        "Enhanced energy levels throughout the day"
+        "Access to the newest products",
+        "Exclusive early-bird offers",
+        "Stay ahead of trends",
+        "Limited edition collections"
       ],
-      tips: "Start with 30 minutes of moderate exercise daily and gradually increase intensity. Remember, consistency is key to seeing results.",
-      articles: "50+ articles on workouts, training plans, and fitness tips"
+      tips: "Check back often for new drops and sign up for notifications to never miss a launch!",
+      articles: "20+ articles on new arrivals and product launches"
     },
-    healthyEating: {
-      title: "Healthy Eating",
-      description: "Discover the power of nutrition and learn how to fuel your body with wholesome, delicious foods that support your wellness journey.",
+    shoppingGuides: {
+      title: "Shopping Guides",
+      description: "Get expert tips on how to shop smart, find the best deals, and choose the right products for your needs.",
       benefits: [
-        "Better digestion and gut health",
-        "Stable energy levels",
-        "Improved immune function",
-        "Enhanced mental clarity and focus"
+        "Save money with smart shopping",
+        "Find the perfect product",
+        "Learn about product features",
+        "Make informed decisions"
       ],
-      tips: "Focus on whole foods, eat a rainbow of fruits and vegetables, and stay hydrated. Small changes lead to big results.",
-      articles: "40+ articles on nutrition, meal planning, and healthy recipes"
+      tips: "Always compare products and read reviews before making a purchase.",
+      articles: "30+ articles on shopping tips and buying guides"
     },
-    weightLoss: {
-      title: "Weight Loss",
-      description: "Achieve sustainable weight loss through science-backed strategies, balanced nutrition, and lifestyle changes that last.",
+    bestSellers: {
+      title: "Best Sellers",
+      description: "Explore our most popular products loved by customers. See what’s trending and why shoppers can’t get enough!",
       benefits: [
-        "Sustainable weight management",
-        "Improved body composition",
-        "Better metabolic health",
-        "Increased confidence and self-esteem"
+        "Tried and tested by many",
+        "Top-rated by customers",
+        "Great value for money",
+        "Frequently restocked"
       ],
-      tips: "Focus on creating a calorie deficit through diet and exercise, prioritize protein, and be patient with your progress.",
-      articles: "35+ articles on weight loss strategies and success stories"
+      tips: "Check customer reviews to see real experiences before you buy.",
+      articles: "15+ articles on best sellers and customer favorites"
     },
-    wellness: {
-      title: "Overall Wellness",
-      description: "Holistic approaches to health that encompass physical, mental, and emotional well-being for a balanced lifestyle.",
+    deals: {
+      title: "Deals & Discounts",
+      description: "Don’t miss out on our latest deals, discounts, and special offers. Save big on your favorite products!",
       benefits: [
-        "Comprehensive health improvement",
-        "Better stress management",
-        "Enhanced quality of life",
-        "Improved relationships and social connections"
+        "Exclusive savings",
+        "Limited-time offers",
+        "Bundle deals",
+        "Seasonal sales"
       ],
-      tips: "Take a holistic approach by addressing all aspects of health: physical, mental, emotional, and spiritual.",
-      articles: "60+ articles on holistic wellness and lifestyle balance"
+      tips: "Subscribe to our newsletter for early access to sales and promo codes.",
+      articles: "25+ articles on deals, discounts, and shopping events"
     },
-    healthyMind: {
-      title: "Healthy Mind",
-      description: "Nurture your mental health through mindfulness, stress management, and cognitive wellness practices.",
+    productCare: {
+      title: "Product Care",
+      description: "Learn how to take care of your purchases to ensure they last longer and perform better.",
       benefits: [
-        "Reduced stress and anxiety",
-        "Improved focus and concentration",
-        "Better emotional regulation",
-        "Enhanced creativity and problem-solving"
+        "Extend product lifespan",
+        "Keep items looking new",
+        "Maximize value",
+        "Reduce waste"
       ],
-      tips: "Practice mindfulness daily, prioritize sleep, and don't hesitate to seek professional help when needed.",
-      articles: "45+ articles on mental health and cognitive wellness"
+      tips: "Follow care instructions and use recommended cleaning products for best results.",
+      articles: "10+ articles on product care and maintenance"
     },
-    sleep: {
-      title: "Sleep & Recovery",
-      description: "Optimize your sleep quality and recovery to support your overall health and performance goals.",
+    customerStories: {
+      title: "Customer Stories",
+      description: "Read real stories and reviews from our customers. See how our products make a difference in everyday life.",
       benefits: [
-        "Better physical recovery",
-        "Enhanced cognitive function",
-        "Improved mood and emotional stability",
-        "Stronger immune system"
+        "Authentic experiences",
+        "Inspiration for your next purchase",
+        "Community insights",
+        "Tips from real users"
       ],
-      tips: "Create a consistent sleep schedule, optimize your sleep environment, and avoid screens before bedtime.",
-      articles: "30+ articles on sleep optimization and recovery strategies"
+      tips: "Share your own story for a chance to be featured and win rewards!",
+      articles: "18+ articles on customer experiences and testimonials"
     },
-    stressManagement: {
-      title: "Stress Management",
-      description: "Learn effective techniques to manage stress and build resilience in today's fast-paced world.",
+    howTo: {
+      title: "How-To & Tutorials",
+      description: "Step-by-step guides to help you get the most out of your purchases, from setup to advanced tips.",
       benefits: [
-        "Reduced cortisol levels",
-        "Better emotional balance",
-        "Improved decision-making",
-        "Enhanced overall well-being"
+        "Easy product setup",
+        "Unlock advanced features",
+        "Troubleshooting help",
+        "Boost your confidence as a user"
       ],
-      tips: "Practice deep breathing, regular exercise, and time management. Remember to take breaks and prioritize self-care.",
-      articles: "40+ articles on stress management and resilience building"
+      tips: "Watch our video tutorials for visual step-by-step instructions.",
+      articles: "22+ articles on how-to guides and tutorials"
     },
-    meditation: {
-      title: "Meditation & Mindfulness",
-      description: "Discover inner peace and mental clarity through meditation practices and mindfulness techniques.",
+    trends: {
+      title: "Trends & Inspiration",
+      description: "Stay inspired with the latest trends in fashion, tech, home, and more. Find ideas for your next purchase!",
       benefits: [
-        "Reduced anxiety and depression",
-        "Improved focus and attention",
-        "Better emotional regulation",
-        "Enhanced self-awareness"
+        "Discover what’s hot",
+        "Get inspired for your next buy",
+        "See how to style or use products",
+        "Expert trend forecasts"
       ],
-      tips: "Start with just 5-10 minutes daily. Focus on your breath and be patient with your practice.",
-      articles: "35+ articles on meditation techniques and mindfulness practices"
+      tips: "Follow us on social media for daily trend updates and inspiration.",
+      articles: "28+ articles on trends and inspiration"
     },
-    nutrition: {
-      title: "Nutrition Science",
-      description: "Explore the science behind nutrition and learn evidence-based approaches to fueling your body optimally.",
+    faqs: {
+      title: "FAQs & Support",
+      description: "Find answers to common questions about shopping, shipping, returns, and more.",
       benefits: [
-        "Evidence-based dietary choices",
-        "Better understanding of food's impact",
-        "Optimized nutrient absorption",
-        "Improved long-term health outcomes"
+        "Quick problem solving",
+        "Hassle-free shopping",
+        "Clear return policies",
+        "24/7 support resources"
       ],
-      tips: "Focus on nutrient density, understand your individual needs, and consult with professionals for personalized advice.",
-      articles: "50+ articles on nutrition science and dietary research"
+      tips: "Check our FAQ page before reaching out for faster solutions.",
+      articles: "12+ articles on FAQs and customer support"
     },
-    selfCare: {
-      title: "Self Care",
-      description: "Prioritize yourself with meaningful self-care practices that nourish your mind, body, and soul.",
+    sustainability: {
+      title: "Sustainability",
+      description: "Learn about our commitment to sustainability and how you can shop more responsibly.",
       benefits: [
-        "Improved self-esteem and confidence",
-        "Better stress management",
-        "Enhanced emotional well-being",
-        "Stronger personal boundaries"
+        "Eco-friendly product options",
+        "Tips for greener shopping",
+        "Company sustainability initiatives",
+        "Reduce your carbon footprint"
       ],
-      tips: "Make self-care a non-negotiable part of your routine. Remember, you can't pour from an empty cup.",
-      articles: "40+ articles on self-care practices and personal development"
+      tips: "Look for our eco-labels and read our sustainability blog for more tips.",
+      articles: "14+ articles on sustainability and green shopping"
     }
   };
 
   const quizQuestions = [
     {
-      question: "What is the recommended daily water intake for adults?",
-      options: ["4-6 glasses", "6-8 glasses", "8-10 glasses", "10-12 glasses"],
-      correct: 2
-    },
-    {
-      question: "Which of these is NOT a benefit of regular exercise?",
-      options: ["Improved mood", "Better sleep", "Increased stress", "Stronger immune system"],
-      correct: 2
-    },
-    {
-      question: "How many hours of sleep do adults typically need per night?",
-      options: ["4-5 hours", "5-6 hours", "7-9 hours", "10-12 hours"],
-      correct: 2
-    },
-    {
-      question: "Which food group should make up the largest portion of your plate?",
-      options: ["Proteins", "Vegetables", "Grains", "Fruits"],
+      question: "What's the most important factor when choosing health products online?",
+      options: ["Lowest price", "Customer reviews and ratings", "Brand popularity", "Colorful packaging"],
       correct: 1
     },
     {
-      question: "What is the best time to exercise for weight loss?",
-      options: ["Early morning", "Afternoon", "Evening", "Any time that fits your schedule"],
-      correct: 3
-    },
-    {
-      question: "Which vitamin is known as the 'sunshine vitamin'?",
-      options: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin E"],
-      correct: 2
-    },
-    {
-      question: "How often should you take breaks when working at a computer?",
-      options: ["Every 30 minutes", "Every hour", "Every 2 hours", "Only when tired"],
+      question: "Which category offers the best value for fitness beginners on our website?",
+      options: ["Premium gym equipment", "Basic fitness accessories", "Professional supplements", "Luxury wellness products"],
       correct: 1
     },
     {
-      question: "Which of these is a sign of good mental health?",
-      options: ["Feeling happy all the time", "Never experiencing stress", "Being able to cope with challenges", "Always being positive"],
-      correct: 2
+      question: "What should you check before buying electronics online?",
+      options: ["Only the price", "Warranty and return policy", "Brand name only", "Product color"],
+      correct: 1
     },
     {
-      question: "What percentage of your body weight should come from protein?",
-      options: ["5-10%", "10-15%", "15-20%", "20-25%"],
-      correct: 2
+      question: "How often should you replace your fitness accessories?",
+      options: ["Every month", "When they show wear or damage", "Every year regardless", "Never"],
+      correct: 1
     },
     {
-      question: "Which activity is best for reducing stress?",
-      options: ["Watching TV", "Mindfulness meditation", "Social media scrolling", "Eating comfort food"],
+      question: "What's the best way to find deals on our website?",
+      options: ["Check daily", "Sign up for newsletters", "Only shop during holidays", "Buy the most expensive items"],
+      correct: 1
+    },
+    {
+      question: "Which product category typically has the longest lifespan?",
+      options: ["Beauty products", "Electronics", "Fashion items", "Consumables"],
+      correct: 1
+    },
+    {
+      question: "What's the smartest approach to online shopping?",
+      options: ["Buy everything at once", "Compare similar products", "Choose the first option", "Only buy branded items"],
+      correct: 1
+    },
+    {
+      question: "When is the best time to shop for seasonal items?",
+      options: ["During peak season", "Off-season for better prices", "Only during sales", "Anytime"],
+      correct: 1
+    },
+    {
+      question: "What should you prioritize when building a home fitness setup?",
+      options: ["Most expensive equipment", "Essential basics first", "Latest trends", "Brand matching"],
+      correct: 1
+    },
+    {
+      question: "How can you make the most of your shopping budget?",
+      options: ["Buy luxury items only", "Use price comparison and reviews", "Shop impulsively", "Choose based on ads"],
       correct: 1
     }
   ];
@@ -258,53 +258,53 @@ function Blog() {
     return correct;
   };
 
-  const mythsAndFacts = [
+  const shoppingTips = [
     {
-      myth: [
-        "Drinking 8 glasses of water daily is necessary for everyone",
-        "Eating late at night causes weight gain",
-        "Carbs are bad for you and should be avoided",
-        "You need to exercise for hours to see results"
+      budgetTips: [
+        "Set a budget before shopping and stick to it",
+        "Compare prices across different stores and online platforms",
+        "Look for seasonal sales and clearance items",
+        "Use cashback apps and loyalty programs"
       ],
-      fact: [
-        "Water needs vary by individual. Factors like activity level, climate, and diet determine your actual needs.",
-        "Weight gain is about total calories consumed vs. burned, not timing.",
-        "Carbohydrates are essential for energy. The key is choosing complex carbs over refined carbs.",
-        "Even 30 minutes of moderate exercise daily provides significant health benefits."
+      smartTips: [
+        "Read product reviews from verified customers before purchasing.",
+        "Check return policies and warranty information.",
+        "Consider the total cost of ownership, not just the initial price.",
+        "Sign up for price alerts on items you want to buy later."
       ]
     },
     {
-      myth: [
-        "Skipping meals helps you lose weight faster",
-        "All fats are unhealthy and should be avoided",
-        "You can't build muscle after age 40",
-        "Detox diets are necessary to cleanse your body"
+      budgetTips: [
+        "Buy generic or store brands for basic items",
+        "Shop during off-peak hours for better deals",
+        "Use coupons and discount codes strategically",
+        "Consider buying in bulk for frequently used items"
       ],
-      fact: [
-        "Skipping meals often leads to overeating later and slows metabolism.",
-        "Healthy fats are essential for brain health and hormone production.",
-        "You can build muscle at any age with proper strength training and nutrition.",
-        "Your liver and kidneys naturally detoxify your body."
+      smartTips: [
+        "Check product dimensions and specifications carefully.",
+        "Look for energy-efficient models to save on long-term costs.",
+        "Research the brand's customer service reputation.",
+        "Consider buying refurbished or open-box items for electronics."
       ]
     },
     {
-      myth: [
-        "You need protein supplements to build muscle",
-        "Stretching before exercise prevents injuries",
-        "Supplements can replace a healthy diet",
-        "You must eat immediately after working out"
+      budgetTips: [
+        "Track your spending to identify unnecessary purchases",
+        "Wait 24-48 hours before making large purchases",
+        "Subscribe to newsletters for exclusive deals and early access",
+        "Use price comparison websites and browser extensions"
       ],
-      fact: [
-        "Most people can get enough protein from whole foods.",
-        "Dynamic stretching before exercise is beneficial, but static stretching can increase injury risk.",
-        "Supplements should complement, not replace, a balanced diet.",
-        "The anabolic window is longer than previously thought - you have 2-3 hours post-workout."
+      smartTips: [
+        "Read the fine print on promotions and sales.",
+        "Check if the seller is authorized and legitimate.",
+        "Look for free shipping options or minimum order thresholds.",
+        "Consider the environmental impact and sustainability of your purchases."
       ]
     }
   ];
 
-  const handleMythFactNext = () => {
-    if (currentMythFact < mythsAndFacts.length - 1) {
+  const handleTipNext = () => {
+    if (currentMythFact < shoppingTips.length - 1) {
       setCurrentMythFact(currentMythFact + 1);
     }
   };
@@ -323,7 +323,7 @@ function Blog() {
     <div className={`min-h-screen ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
       <Header />
       {/* Section 1 - Hero Section */}
-      <section className={`w-full h-screen relative overflow-hidden ${isDarkMode ? 'bg-gray-900' : 'bg-teal-50'}`}>
+      <section className={`w-full h-screen relative overflow-hidden ${isDarkMode ? 'bg-gray-900' : 'bg-[#E57373]/10'}`}>
         {/* Background Video */}
         <video 
           autoPlay 
@@ -337,576 +337,281 @@ function Blog() {
         
         {/* Content Overlay */}
         <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
-          <h1 className={`text-4xl md:text-6xl font-bold mb-6 transition-all duration-1000 ease-out animate-fade-in-up ${isDarkMode ? 'text-white' : 'text-teal-700'}`}>
-            Wellness Blog
+          <h1 className={`text-4xl md:text-6xl font-bold mb-6 transition-all duration-1000 ease-out animate-fade-in-up ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>
+            E-Commerce Blog
           </h1>
           <p className={`text-xl md:text-2xl max-w-3xl mx-auto transition-all duration-1000 ease-out delay-300 animate-fade-in-up-delay-1 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-            Discover expert insights, tips, and stories to help you on your wellness journey
+            Explore shopping tips, product reviews, deals, and the latest trends to make your online shopping experience smarter and more enjoyable.
           </p>
+        </div>
+                 {/* Customer Testimonials Section */}
+                 <div className="mt-20">
+                   <h2 className={`text-3xl font-bold text-center mb-12 ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Latest Deals & Offers</h2>
+                   <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                     {/* Deal 1 */}
+                     <div className={`rounded-xl shadow-lg bg-white p-8 flex flex-col items-center ${isDarkMode ? 'bg-gray-800' : 'bg-white'}`}>
+                       <img src="https://images.unsplash.com/photo-1512295767273-ac109ac3acfa?auto=format&fit=crop&w=400&q=80" alt="Flash Sale" className="w-full h-32 object-cover rounded-lg mb-4" />
+                       <h3 className="font-semibold text-[#E57373] mb-2">Flash Sale: Up to 50% Off</h3>
+                       <p className="text-gray-600 text-center mb-2">Hurry! Limited-time discounts on electronics, fashion, and more. Shop your favorites before they're gone.</p>
+                       <span className="inline-block bg-[#E57373]/10 text-[#E57373] px-3 py-1 rounded-full text-xs font-medium mb-2">Ends in 12h</span>
+                       <a href="#" className="text-[#E57373] font-medium mt-2">Shop Now &rarr;</a>
+                     </div>
+                     {/* Deal 2 */}
+                     <div className={`rounded-xl shadow-lg bg-white p-8 flex flex-col items-center ${isDarkMode ? 'bg-gray-800' : 'bg-white'}`}>
+                       <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Bundle Offer" className="w-full h-32 object-cover rounded-lg mb-4" />
+                       <h3 className="font-semibold text-[#E57373] mb-2">Bundle & Save</h3>
+                       <p className="text-gray-600 text-center mb-2">Buy 2 or more select products and get an extra 20% off. Perfect for gifting or stocking up!</p>
+                       <span className="inline-block bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-medium mb-2">Online Exclusive</span>
+                       <a href="#" className="text-[#E57373] font-medium mt-2">View Bundles &rarr;</a>
+                     </div>
+                     {/* Deal 3 */}
+                     <div className={`rounded-xl shadow-lg bg-white p-8 flex flex-col items-center ${isDarkMode ? 'bg-gray-800' : 'bg-white'}`}>
+                       <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80" alt="Free Shipping" className="w-full h-32 object-cover rounded-lg mb-4" />
+                       <h3 className="font-semibold text-[#E57373] mb-2">Free Shipping Weekend</h3>
+                       <p className="text-gray-600 text-center mb-2">Enjoy free shipping on all orders this weekend only. No minimum purchase required!</p>
+                       <span className="inline-block bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-medium mb-2">This Weekend</span>
+                       <a href="#" className="text-[#E57373] font-medium mt-2">Learn More &rarr;</a>
+                     </div>
+                   </div>
+                 </div>
+      </section>
+      
+
+      {/* Section 2 - Featured Articles */}
+      <section className={`w-full py-16 px-4 ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
+        <div className="max-w-7xl mx-auto">
+          <h2 className={`text-3xl font-bold text-center mb-12 transition-all duration-1000 ease-out animate-fade-in-up ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>
+            Featured Articles
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Featured Article Card 1 */}
+            <div className={`rounded-xl shadow-lg overflow-hidden ${isDarkMode ? 'bg-gray-800' : 'bg-white'} hover:shadow-xl transition-shadow duration-300`}>
+              <div className="h-48 overflow-hidden">
+                <img 
+                  src={morningWellness} 
+                  alt="New Arrivals" 
+                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className={`text-xl font-bold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
+                  5 Must-Have Products from Our Latest Arrivals
+                </h3>
+                <p className={`text-sm mb-4 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
+                  Discover the hottest new products in our store and why customers are loving them!
+                </p>
+                <div className="flex items-center mb-4">
+                  <div className="w-8 h-8 bg-[#E57373]/10 rounded-full flex items-center justify-center mr-3">
+                    <span className="text-[#E57373] text-sm font-bold">E</span>
+                  </div>
+                  <div className="flex-1">
+                    <p className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Ecom Team</p>
+                    <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>2d ago • 4 min read</p>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => navigate('/article/new-arrivals')}
+                  className="text-[#E57373] font-semibold hover:text-[#E57373]/80 transition-colors"
+                >
+                  Read More →
+                </button>
+              </div>
+            </div>
+
+            {/* Featured Article Card 2 */}
+            <div className={`rounded-xl shadow-lg overflow-hidden ${isDarkMode ? 'bg-gray-800' : 'bg-white'} hover:shadow-xl transition-shadow duration-300`}>
+              <div className="h-48 overflow-hidden">
+                <img 
+                  src={mindfulMeditation} 
+                  alt="Shopping Guide" 
+                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className={`text-xl font-bold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
+                  The Ultimate Guide to Smart Online Shopping
+                </h3>
+                <p className={`text-sm mb-4 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
+                  Tips and tricks to help you save money, find the best deals, and shop with confidence.
+                </p>
+                <div className="flex items-center mb-4">
+                  <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-3">
+                    <span className="text-purple-600 text-sm font-bold">A</span>
+                  </div>
+                  <div className="flex-1">
+                    <p className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Alex Smith</p>
+                    <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>1d ago • 6 min read</p>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => navigate('/article/shopping-guide')}
+                  className="text-[#E57373] font-semibold hover:text-[#E57373]/80 transition-colors"
+                >
+                  Read More →
+                </button>
+              </div>
+            </div>
+
+            {/* Featured Article Card 3 */}
+            <div className={`rounded-xl shadow-lg overflow-hidden ${isDarkMode ? 'bg-gray-800' : 'bg-white'} hover:shadow-xl transition-shadow duration-300`}>
+              <div className="h-48 overflow-hidden">
+                <img 
+                  src={nutrition} 
+                  alt="Best Sellers" 
+                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className={`text-xl font-bold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
+                  Top 10 Best Sellers: What Everyone is Buying Right Now
+                </h3>
+                <p className={`text-sm mb-4 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
+                  See which products are trending and why they’re customer favorites this month.
+                </p>
+                <div className="flex items-center mb-4">
+                  <div className="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mr-3">
+                    <span className="text-orange-600 text-sm font-bold">C</span>
+                  </div>
+                  <div className="flex-1">
+                    <p className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Customer Care</p>
+                    <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>3d ago • 5 min read</p>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => navigate('/article/best-sellers')}
+                  className="text-[#E57373] font-semibold hover:text-[#E57373]/80 transition-colors"
+                >
+                  Read More →
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-             {/* Section 2 - Featured Articles */}
-       <section className={`w-full py-16 px-4 ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
-         <div className="max-w-7xl mx-auto">
-           <h2 className={`text-3xl font-bold text-center mb-12 transition-all duration-1000 ease-out animate-fade-in-up ${isDarkMode ? 'text-white' : 'text-teal-700'}`}>
-             Featured Articles
-           </h2>
-           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-             {/* Featured Article Card 1 */}
-             <div className={`rounded-xl shadow-lg overflow-hidden ${isDarkMode ? 'bg-gray-800' : 'bg-white'} hover:shadow-xl transition-shadow duration-300`}>
-               <div className="h-48 overflow-hidden">
-                 <img 
-                   src={morningWellness} 
-                   alt="Morning Wellness" 
-                   className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
-                 />
-               </div>
-               <div className="p-6">
-                 <h3 className={`text-xl font-bold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                   The Complete Guide to Morning Wellness Routines
-                 </h3>
-                 <p className={`text-sm mb-4 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                   Discover how to start your day with energy and purpose through proven wellness practices
-                 </p>
-                 <div className="flex items-center mb-4">
-                   <div className="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center mr-3">
-                     <span className="text-teal-600 text-sm font-bold">W</span>
-                   </div>
-                   <div className="flex-1">
-                     <p className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Wellness Team</p>
-                     <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>2d ago • 5 min read</p>
-                   </div>
-                 </div>
-                 <button 
-                   onClick={() => navigate('/article/morning-wellness')}
-                   className="text-teal-500 font-semibold hover:text-teal-600 transition-colors"
-                 >
-                   Read More →
-                 </button>
-               </div>
-             </div>
-
-             {/* Featured Article Card 2 */}
-             <div className={`rounded-xl shadow-lg overflow-hidden ${isDarkMode ? 'bg-gray-800' : 'bg-white'} hover:shadow-xl transition-shadow duration-300`}>
-               <div className="h-48 overflow-hidden">
-                 <img 
-                   src={mindfulMeditation} 
-                   alt="Mindful Meditation" 
-                   className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
-                 />
-               </div>
-               <div className="p-6">
-                 <h3 className={`text-xl font-bold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                   Mindfulness Meditation: A Beginner's Journey
-                 </h3>
-                 <p className={`text-sm mb-4 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                   Learn the fundamentals of meditation and how it can transform your mental health
-                 </p>
-                 <div className="flex items-center mb-4">
-                   <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-3">
-                     <span className="text-purple-600 text-sm font-bold">S</span>
-                   </div>
-                   <div className="flex-1">
-                     <p className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Sarah Chen</p>
-                     <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>1d ago • 8 min read</p>
-                   </div>
-                 </div>
-                 <button 
-                   onClick={() => navigate('/article/mindfulness-meditation')}
-                   className="text-teal-500 font-semibold hover:text-teal-600 transition-colors"
-                 >
-                   Read More →
-                 </button>
-               </div>
-             </div>
-
-             {/* Featured Article Card 3 */}
-             <div className={`rounded-xl shadow-lg overflow-hidden ${isDarkMode ? 'bg-gray-800' : 'bg-white'} hover:shadow-xl transition-shadow duration-300`}>
-               <div className="h-48 overflow-hidden">
-                 <img 
-                   src={nutrition} 
-                   alt="Nutrition" 
-                   className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
-                 />
-               </div>
-               <div className="p-6">
-                 <h3 className={`text-xl font-bold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                   The Power of Mindful Nutrition: Fueling Your Body and Mind
-                 </h3>
-                 <p className={`text-sm mb-4 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                   Understanding how to nourish your body mindfully can transform your relationship with food
-                 </p>
-                 <div className="flex items-center mb-4">
-                   <div className="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mr-3">
-                     <span className="text-orange-600 text-sm font-bold">E</span>
-                   </div>
-                   <div className="flex-1">
-                     <p className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Dr. Emily Rodriguez</p>
-                     <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>3d ago • 6 min read</p>
-                   </div>
-                 </div>
-                 <button 
-                   onClick={() => navigate('/article/nutrition-wellness')}
-                   className="text-teal-500 font-semibold hover:text-teal-600 transition-colors"
-                 >
-                   Read More →
-                 </button>
-               </div>
-             </div>
-           </div>
-         </div>
-       </section>
-
        {/* Section 3 - Workout Comparison */}
-       <section className={`w-full py-16 px-4 ${isDarkMode ? 'bg-teal-500' : 'bg-teal-500'}`}>
-         <div className="max-w-7xl mx-auto">
-           <h2 className={`text-3xl font-bold text-center mb-12 ${isDarkMode ? 'text-white' : 'text-teal-700'}`}>
-             Find Your Perfect Workout
-           </h2>
-           <p className={`text-lg text-center mb-12 max-w-3xl mx-auto ${isDarkMode ? 'text-gray-300' : 'text-white'}`}>
-             Compare different workout types to discover which one matches your fitness goals and lifestyle
-           </p>
-           
-           <div className="overflow-x-auto">
-             <div className={`rounded-xl shadow-lg overflow-hidden ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
-               <div className="min-w-full">
-                 {/* Table Header */}
-                 <div className={`grid grid-cols-5 gap-4 p-6 border-b-2 ${isDarkMode ? 'bg-gray-700 border-gray-600' : 'bg-teal-50 border-teal-200'}`}>
-                   <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-teal-700'}`}>Workout Type</div>
-                   <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-teal-700'}`}>Intensity</div>
-                   <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-teal-700'}`}>Focus Area</div>
-                   <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-teal-700'}`}>Best For</div>
-                   <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-teal-700'}`}>Equipment</div>
-                 </div>
-                 
-                 {/* Table Rows */}
-                 <div className="divide-y divide-gray-200">
-                   {/* Yoga Row */}
-                   <div className={`grid grid-cols-5 gap-4 p-6 hover:bg-teal-50 transition-colors ${isDarkMode ? 'hover:bg-gray-700' : ''}`}>
-                     <div className="flex items-center">
-                       
-                       <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Yoga</span>
-                     </div>
-                     <div className="flex items-center">
-                       <span className={`px-3 py-1 rounded-full text-sm font-medium ${isDarkMode ? 'text-gray-300' : 'text-black'}`}
-                       >Low</span>
-                     </div>
-                     <div className={`${isDarkMode ? 'text-gray-300' : 'text-black'}`}>
-                       Flexibility, Balance, Mindfulness
-                     </div>
-                     <div className={`${isDarkMode ? 'text-gray-300' : 'text-black'}`}>
-                       Stress Relief, Beginners
-                     </div>
-                     <div className={`${isDarkMode ? 'text-gray-300' : 'text-black'}`}>
-                       Mat only
-                     </div>
-                   </div>
-                   
-                   {/* Cardio Row */}
-                   <div className={`grid grid-cols-5 gap-4 p-6 hover:bg-teal-50 transition-colors ${isDarkMode ? 'hover:bg-gray-700' : ''}`}>
-                     <div className="flex items-center">
-                       
-                       <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Cardio</span>
-                     </div>
-                     <div className="flex items-center">
-                       <span className={`px-3 py-1 rounded-full text-sm font-medium ${isDarkMode ? 'text-gray-300' : 'text-black'}`}
-                       >Moderate to High</span>
-                     </div>
-                     <div className={`${isDarkMode ? 'text-gray-300' : 'text-black'}`}>
-                       Endurance, Heart Health
-                     </div>
-                     <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>
-                       Fat Loss, Stamina
-                     </div>
-                     <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>
-                       Shoes, treadmill/bike
-                     </div>
-                   </div>
-                   
-                   {/* Weight Lifting Row */}
-                   <div className={`grid grid-cols-5 gap-4 p-6 hover:bg-teal-50 transition-colors ${isDarkMode ? 'hover:bg-gray-700' : ''}`}>
-                     <div className="flex items-center">
-                       
-                       <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Weight Lifting</span>
-                     </div>
-                     <div className="flex items-center">
-                       <span className={`px-3 py-1 rounded-full text-sm font-medium ${isDarkMode ? 'text-white' : 'text-black'}`}
-                       >High</span>
-                     </div>
-                     <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>
-                       Strength, Muscle Building
-                     </div>
-                     <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>
-                       Body Sculpting
-                     </div>
-                     <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>
-                       Weights, Machines
-                     </div>
-                   </div>
-                   
-                   {/* CrossFit Row */}
-                   <div className={`grid grid-cols-5 gap-4 p-6 hover:bg-teal-50 transition-colors ${isDarkMode ? 'hover:bg-gray-700' : ''}`}>
-                     <div className="flex items-center">
-                       
-                       <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>CrossFit</span>
-                     </div>
-                     <div className="flex items-center">
-                       <span className={`px-3 py-1 rounded-full text-sm font-medium ${isDarkMode ? 'text-white' : 'text-black'}`}
-                       >High</span>
-                     </div>
-                     <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>
-                       Full Body, Power
-                     </div>
-                     <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>
-                       Advanced Fitness
-                     </div>
-                     <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>
-                       Weights, Ropes, Rigs
-                     </div>
-                   </div>
-                   
-                   {/* Pilates Row */}
-                   <div className={`grid grid-cols-5 gap-4 p-6 hover:bg-teal-50 transition-colors ${isDarkMode ? 'hover:bg-gray-700' : ''}`}>
-                     <div className="flex items-center">
-                       
-                       <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Pilates</span>
-                     </div>
-                     <div className="flex items-center">
-                       <span className={`px-3 py-1 rounded-full text-sm font-medium ${isDarkMode ? 'text-white' : 'text-black'}`}
-                       >Low to Moderate</span>
-                     </div>
-                     <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>
-                       Core Strength, Posture
-                     </div>
-                     <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>
-                       Beginners, Rehab
-                     </div>
-                     <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>
-                       Mat, reformer
-                     </div>
-                   </div>
-                 </div>
-               </div>
-             </div>
-           </div>
-           </div>
-        </section>
+      <section className={`w-full py-16 px-4 ${isDarkMode ? 'bg-[#E57373]' : 'bg-[#E57373]/10'}`}>
+        <div className="max-w-7xl mx-auto">
+          <h2 className={`text-3xl font-bold text-center mb-12 ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Compare Popular Products</h2>
+          <p className={`text-lg text-center mb-12 max-w-3xl mx-auto ${isDarkMode ? 'text-gray-200' : 'text-[#E57373]/80'}`}>See how our best-selling products stack up to help you choose the right one for your needs.</p>
+          <div className="overflow-x-auto">
+            <div className={`rounded-xl shadow-lg overflow-hidden ${isDarkMode ? 'bg-black' : 'bg-white'}`}> 
+              <div className="min-w-full">
+                {/* Table Header */}
+                <div className={`grid grid-cols-4 gap-4 p-6 border-b-2 ${isDarkMode ? 'bg-gray-700 border-gray-600' : 'bg-[#E57373]/10 border-[#E57373]/20'}`}>
+                  <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Product</div>
+                  <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Price</div>
+                  <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Features</div>
+                  <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Rating</div>
+                </div>
+                {/* Table Rows */}
+                <div className="divide-y divide-gray-200">
+                  {/* Product 1 */}
+                  <div className={`grid grid-cols-4 gap-4 p-6 hover:bg-[#E57373]/5 transition-colors ${isDarkMode ? 'hover:bg-gray-700' : ''}`}>
+                    <div className="flex items-center">
+                      <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Wireless Earbuds</span>
+                    </div>
+                    <div className="flex items-center">
+                      <span className={`px-3 py-1 rounded-full text-sm font-medium ${isDarkMode ? 'text-white' : 'text-black'}`}>$59</span>
+                    </div>
+                    <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>Noise cancellation, 24h battery, water resistant</div>
+                    <div className={`${isDarkMode ? 'text-yellow-400' : 'text-yellow-600'}`}>★★★★☆</div>
+                  </div>
+                  {/* Product 2 */}
+                  <div className={`grid grid-cols-4 gap-4 p-6 hover:bg-[#E57373]/5 transition-colors ${isDarkMode ? 'hover:bg-gray-700' : ''}`}>
+                    <div className="flex items-center">
+                      <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Smart Watch</span>
+                    </div>
+                    <div className="flex items-center">
+                      <span className={`px-3 py-1 rounded-full text-sm font-medium ${isDarkMode ? 'text-white' : 'text-black'}`}>$129</span>
+                    </div>
+                    <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>Heart rate, GPS, notifications, swimproof</div>
+                    <div className={`${isDarkMode ? 'text-yellow-400' : 'text-yellow-600'}`}>★★★★★</div>
+                  </div>
+                  {/* Product 3 */}
+                  <div className={`grid grid-cols-4 gap-4 p-6 hover:bg-[#E57373]/5 transition-colors ${isDarkMode ? 'hover:bg-gray-700' : ''}`}>
+                    <div className="flex items-center">
+                      <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Blender Pro 900</span>
+                    </div>
+                    <div className="flex items-center">
+                      <span className={`px-3 py-1 rounded-full text-sm font-medium ${isDarkMode ? 'text-white' : 'text-black'}`}>$89</span>
+                    </div>
+                    <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>900W power, 3 speeds, easy clean</div>
+                    <div className={`${isDarkMode ? 'text-yellow-400' : 'text-yellow-600'}`}>★★★★☆</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
              {/* Section 4 - Categories */}
-             <section className={`w-full py-16 px-4 ${isDarkMode ? 'bg-black' : 'bg-teal-50'}`}>
-               <div className="max-w-7xl mx-auto">
-                 <h2 className={`text-3xl font-bold text-center mb-12 ${isDarkMode ? 'text-white' : 'text-teal-700'}`}>
-                   Explore Wellness Categories
-                 </h2>
-                 
-                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                   {/* Left Side - Category Content */}
-                   <div className={`p-8 text-justify rounded-xl shadow-lg ${isDarkMode ? 'bg-gray-800' : 'bg-white'}`}>
-                     <h3 className={`text-2xl font-bold mb-4 ${isDarkMode ? 'text-teal-400' : 'text-teal-600'}`}>
-                       {categoryContent[selectedCategory].title}
-                     </h3>
-                     
-                     <p className={`text-lg mb-6 leading-relaxed ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                       {categoryContent[selectedCategory].description}
-                     </p>
-                     
-                     <div className="mb-6">
-                       <h4 className={`text-lg font-semibold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                         Key Benefits:
-                       </h4>
-                       <ul className="space-y-2">
-                         {categoryContent[selectedCategory].benefits.map((benefit, index) => (
-                           <li key={index} className={`flex items-start ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                             <svg className="w-5 h-5 text-teal-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                               <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                             </svg>
-                             {benefit}
-                           </li>
-                         ))}
-                       </ul>
-                     </div>
-                     
-                     <div className="mb-6">
-                       <h4 className={`text-lg font-semibold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                         Pro Tip:
-                       </h4>
-                       <p className={`italic ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                         {categoryContent[selectedCategory].tips}
-                       </p>
-                     </div>
-                     
-                     <div className={`p-4 rounded-lg ${isDarkMode ? 'bg-teal-900/20 border border-teal-500' : 'bg-teal-50 border border-teal-200'}`}>
-                       <p className={`text-sm font-medium ${isDarkMode ? 'text-teal-300' : 'text-teal-700'}`}>
-                         {categoryContent[selectedCategory].articles}
-                       </p>
-                     </div>
-                   </div>
-                   
-                   {/* Right Side - Circular Category Wheel */}
-                   <div className="flex justify-center">
-                     <div className="relative w-[500px] h-[500px]">
-                       {/* Center */}
-                       <div className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full ${isDarkMode ? 'bg-gray-800' : 'bg-white'} shadow-2xl flex items-center justify-center z-20 border-4 border-teal-500`}>
-                         <span className={`text-lg font-bold ${isDarkMode ? 'text-teal-400' : 'text-teal-600'}`}>CATEGORIES</span>
-                       </div>
-                       
-                       {/* Connecting Lines */}
-                       <svg className="absolute top-0 left-0 w-full h-full" style={{ zIndex: 10 }}>
-                         <circle cx="250" cy="250" r="230" fill="none" stroke="#26A69A" strokeWidth="2" strokeDasharray="5,5"/>
-                         <circle cx="250" cy="250" r="140" fill="none" stroke="#26A69A" strokeWidth="1" strokeDasharray="3,3"/>
-                       </svg>
-                       
-                       {/* Category Segments - Positioned in a perfect circle */}
-                       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full" style={{ zIndex: 15 }}>
-                         {/* Fitness - Top */}
-                         <div 
-                           onClick={() => setSelectedCategory('fitness')}
-                           className={`absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full flex flex-col items-center justify-center cursor-pointer hover:scale-125 hover:z-50 transition-all duration-300 shadow-xl border-2 border-white ${
-                             selectedCategory === 'fitness' 
-                               ? 'bg-gradient-to-br from-teal-500 to-teal-700 ring-4 ring-teal-300' 
-                               : 'bg-gradient-to-br from-teal-400 to-teal-600'
-                           }`}
-                         >
-                           <svg className="w-6 h-6 text-white mb-1" fill="currentColor" viewBox="0 0 24 24">
-                             <path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/>
-                           </svg>
-                           <span className="text-[10px] text-white font-bold">FITNESS</span>
-                         </div>
-                         
-                         {/* Healthy Eating - Top Right */}
-                         <div 
-                           onClick={() => setSelectedCategory('healthyEating')}
-                           className={`absolute top-[8%] right-[8%] w-24 h-24 rounded-full flex flex-col items-center justify-center cursor-pointer hover:scale-125 hover:z-50 transition-all duration-300 shadow-xl border-2 border-white ${
-                             selectedCategory === 'healthyEating' 
-                               ? 'bg-gradient-to-br from-teal-500 to-teal-700 ring-4 ring-teal-300' 
-                               : 'bg-gradient-to-br from-teal-500 to-teal-700'
-                           }`}
-                         >
-                           <svg className="w-6 h-6 text-white mb-1" fill="currentColor" viewBox="0 0 24 24">
-                             <path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/>
-                           </svg>
-                           <span className="text-[8px] text-white font-bold text-center">HEALTHY<br/>EATING</span>
-                         </div>
-                         
-                         {/* Weight Loss - Right */}
-                         <div 
-                           onClick={() => setSelectedCategory('weightLoss')}
-                           className={`absolute top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full flex flex-col items-center justify-center cursor-pointer hover:scale-125 hover:z-50 transition-all duration-300 shadow-xl border-2 border-white ${
-                             selectedCategory === 'weightLoss' 
-                               ? 'bg-gradient-to-br from-teal-500 to-teal-700 ring-4 ring-teal-300' 
-                               : 'bg-gradient-to-br from-teal-600 to-teal-800'
-                           }`}
-                         >
-                           <svg className="w-6 h-6 text-white mb-1" fill="currentColor" viewBox="0 0 24 24">
-                             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                           </svg>
-                           <span className="text-[8px] text-white font-bold text-center">WEIGHT<br/>LOSS</span>
-                         </div>
-                         
-                         {/* Wellness - Bottom Right */}
-                         <div 
-                           onClick={() => setSelectedCategory('wellness')}
-                           className={`absolute bottom-[8%] right-[8%] w-24 h-24 rounded-full flex flex-col items-center justify-center cursor-pointer hover:scale-125 hover:z-50 transition-all duration-300 shadow-xl border-2 border-white ${
-                             selectedCategory === 'wellness' 
-                               ? 'bg-gradient-to-br from-teal-500 to-teal-700 ring-4 ring-teal-300' 
-                               : 'bg-gradient-to-br from-teal-700 to-teal-900'
-                           }`}
-                         >
-                           <svg className="w-6 h-6 text-white mb-1" fill="currentColor" viewBox="0 0 24 24">
-                             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                           </svg>
-                           <span className="text-[10px] text-white font-bold">WELLNESS</span>
-                         </div>
-                         
-                         {/* Healthy Mind - Bottom */}
-                         <div 
-                           onClick={() => setSelectedCategory('healthyMind')}
-                           className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 w-24 h-24 rounded-full flex flex-col items-center justify-center cursor-pointer hover:scale-125 hover:z-50 transition-all duration-300 shadow-xl border-2 border-white ${
-                             selectedCategory === 'healthyMind' 
-                               ? 'bg-gradient-to-br from-teal-500 to-teal-700 ring-4 ring-teal-300' 
-                               : 'bg-gradient-to-br from-teal-800 to-teal-900'
-                           }`}
-                         >
-                           <svg className="w-6 h-6 text-white mb-1" fill="currentColor" viewBox="0 0 24 24">
-                             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-                           </svg>
-                           <span className="text-[8px] text-white font-bold text-center">HEALTHY<br/>MIND</span>
-                         </div>
-                         
-                         {/* Sleep - Bottom Left */}
-                         <div 
-                           onClick={() => setSelectedCategory('sleep')}
-                           className={`absolute bottom-[8%] left-[8%] w-24 h-24 rounded-full flex flex-col items-center justify-center cursor-pointer hover:scale-125 hover:z-50 transition-all duration-300 shadow-xl border-2 border-white ${
-                             selectedCategory === 'sleep' 
-                               ? 'bg-gradient-to-br from-teal-500 to-teal-700 ring-4 ring-teal-300' 
-                               : 'bg-gradient-to-br from-teal-300 to-teal-500'
-                           }`}
-                         >
-                           <svg className="w-6 h-6 text-white mb-1" fill="currentColor" viewBox="0 0 24 24">
-                             <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7z"/>
-                             <path d="M9 11h3.63L9 15.2V17h6v-2h-3.63L15 10.8V9H9z"/>
-                           </svg>
-                           <span className="text-[10px] text-white font-bold">SLEEP</span>
-                         </div>
-                         
-                         {/* Stress Management - Left */}
-                         <div 
-                           onClick={() => setSelectedCategory('stressManagement')}
-                           className={`absolute top-1/2 left-0 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full flex flex-col items-center justify-center cursor-pointer hover:scale-125 hover:z-50 transition-all duration-300 shadow-xl border-2 border-white ${
-                             selectedCategory === 'stressManagement' 
-                               ? 'bg-gradient-to-br from-teal-500 to-teal-700 ring-4 ring-teal-300' 
-                               : 'bg-gradient-to-br from-teal-400 to-teal-600'
-                           }`}
-                         >
-                           <svg className="w-6 h-6 text-white mb-1" fill="currentColor" viewBox="0 0 24 24">
-                             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-                           </svg>
-                           <span className="text-[7px] text-white font-bold text-center leading-tight">STRESS<br/>MANAGEMENT</span>
-                         </div>
-                         
-                         {/* Meditation - Top Left */}
-                         <div 
-                           onClick={() => setSelectedCategory('meditation')}
-                           className={`absolute top-[8%] left-[8%] w-24 h-24 rounded-full flex flex-col items-center justify-center cursor-pointer hover:scale-125 hover:z-50 transition-all duration-300 shadow-xl border-2 border-white ${
-                             selectedCategory === 'meditation' 
-                               ? 'bg-gradient-to-br from-teal-500 to-teal-700 ring-4 ring-teal-300' 
-                               : 'bg-gradient-to-br from-teal-500 to-teal-700'
-                           }`}
-                         >
-                           <svg className="w-6 h-6 text-white mb-1" fill="currentColor" viewBox="0 0 24 24">
-                             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-                           </svg>
-                           <span className="text-[10px] text-white font-bold">MEDITATION</span>
-                         </div>
-                         
-                         {/* Nutrition - Bottom Center */}
-                         <div 
-                           onClick={() => setSelectedCategory('nutrition')}
-                           className={`absolute bottom-[25%] left-1/2 transform -translate-x-1/2 translate-y-1/2 w-24 h-24 rounded-full flex flex-col items-center justify-center cursor-pointer hover:scale-125 hover:z-50 transition-all duration-300 shadow-xl border-2 border-white ${
-                             selectedCategory === 'nutrition' 
-                               ? 'bg-gradient-to-br from-teal-500 to-teal-700 ring-4 ring-teal-300' 
-                               : 'bg-gradient-to-br from-teal-600 to-teal-800'
-                           }`}
-                         >
-                           <svg className="w-6 h-6 text-white mb-1" fill="currentColor" viewBox="0 0 24 24">
-                             <path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/>
-                           </svg>
-                           <span className="text-[10px] text-white font-bold">NUTRITION</span>
-                         </div>
-                         
-                         {/* Self Care - Top Center */}
-                         <div 
-                           onClick={() => setSelectedCategory('selfCare')}
-                           className={`absolute top-[25%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full flex flex-col items-center justify-center cursor-pointer hover:scale-125 hover:z-50 transition-all duration-300 shadow-xl border-2 border-white ${
-                             selectedCategory === 'selfCare' 
-                               ? 'bg-gradient-to-br from-teal-500 to-teal-700 ring-4 ring-teal-300' 
-                               : 'bg-gradient-to-br from-teal-700 to-teal-900'
-                           }`}
-                         >
-                           <svg className="w-6 h-6 text-white mb-1" fill="currentColor" viewBox="0 0 24 24">
-                             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                           </svg>
-                           <span className="text-[10px] text-white font-bold">SELF CARE</span>
-                         </div>
-                       </div>
-                     </div>
-                   </div>
-                 </div>
-                 
-                 {/* Category List for Mobile */}
-                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 lg:hidden">
-                   {[
-                     { name: 'Fitness', icon: '💪', key: 'fitness' },
-                     { name: 'Healthy Eating', icon: '🥗', key: 'healthyEating' },
-                     { name: 'Weight Loss', icon: '⚖️', key: 'weightLoss' },
-                     { name: 'Wellness', icon: '🌟', key: 'wellness' },
-                     { name: 'Healthy Mind', icon: '🧠', key: 'healthyMind' },
-                     { name: 'Sleep', icon: '😴', key: 'sleep' },
-                     { name: 'Stress Management', icon: '🧘', key: 'stressManagement' },
-                     { name: 'Meditation', icon: '🧘‍♀️', key: 'meditation' },
-                     { name: 'Nutrition', icon: '🥑', key: 'nutrition' },
-                     { name: 'Self Care', icon: '💝', key: 'selfCare' }
-                   ].map((category, index) => (
-                     <div 
-                       key={index} 
-                       onClick={() => setSelectedCategory(category.key)}
-                       className={`text-center p-4 rounded-xl cursor-pointer transition-all hover:scale-105 ${
-                         selectedCategory === category.key
-                           ? isDarkMode ? 'bg-teal-700' : 'bg-teal-100'
-                           : isDarkMode ? 'bg-gray-800 hover:bg-gray-700' : 'bg-white hover:bg-teal-50'
-                       }`}
-                     >
-                       <div className="text-2xl mb-2">{category.icon}</div>
-                       <h3 className={`text-sm font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>{category.name}</h3>
-                     </div>
-                   ))}
-                 </div>
-               </div>
+             <section className={`w-full py-16 px-4 ${isDarkMode ? 'bg-black' : 'bg-[#E57373]/10'}`}>
              </section>
         
-        {/* Section 5 - Myths vs Facts - Two Column Layout */}
+        {/* Section 5 - Shopping Tips - Two Column Layout */}
         <section className={`w-full text-justify py-20 ${isDarkMode ? 'bg-gray-900' : 'bg-white'}`}>
           {/* Section Header */}
           <div className="text-center mb-16 px-4 max-w-7xl mx-auto">
-            <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${isDarkMode ? 'text-white' : 'text-teal-500'}`}>
-              Myths vs Facts
+            <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>
+              Smart Shopping Tips
             </h2>
             <p className={`text-xl max-w-3xl mx-auto ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-              Let's debunk common wellness misconceptions with science-backed facts
+              Master the art of smart shopping with budget-friendly strategies and expert tips
             </p>
           </div>
 
           {/* Two Column Layout */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 min-h-[600px]">
-              {/* Left Column: Myths */}
-              <div className="bg-gradient-to-b from-teal-700 to-teal-500 p-12 flex flex-col justify-center">
-                <h3 className="text-4xl font-bold text-white mb-6">Myths</h3>
+              {/* Left Column: Budget Tips */}
+              <div className="bg-gradient-to-b from-[#E57373] to-[#E57373]/80 p-12 flex flex-col justify-center">
+                <h3 className="text-4xl font-bold text-white mb-6">Budget Tips</h3>
                 <p className="text-white text-lg mb-8 leading-relaxed">
-                  Common misconceptions about health and wellness that many people believe to be true, but are actually myths that can mislead our wellness journey.
+                  Essential money-saving strategies that help you get the most value from every purchase while staying within your budget.
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-start">
                     <div className="w-3 h-3 bg-white rounded-full mt-2 mr-4 flex-shrink-0"></div>
-                    <p className="text-white text-base">{mythsAndFacts[currentMythFact].myth[currentSentenceIndex]}</p>
+                    <p className="text-white text-base">{shoppingTips[currentMythFact].budgetTips[currentSentenceIndex]}</p>
                   </div>
                   <div className="flex items-start">
                     <div className="w-3 h-3 bg-white rounded-full mt-2 mr-4 flex-shrink-0"></div>
-                    <p className="text-white text-base">{mythsAndFacts[currentMythFact].myth[(currentSentenceIndex + 1) % mythsAndFacts[currentMythFact].myth.length]}</p>
+                    <p className="text-white text-base">{shoppingTips[currentMythFact].budgetTips[(currentSentenceIndex + 1) % shoppingTips[currentMythFact].budgetTips.length]}</p>
                   </div>
                   <div className="flex items-start">
                     <div className="w-3 h-3 bg-white rounded-full mt-2 mr-4 flex-shrink-0"></div>
-                    <p className="text-white text-base">{mythsAndFacts[currentMythFact].myth[(currentSentenceIndex + 2) % mythsAndFacts[currentMythFact].myth.length]}</p>
+                    <p className="text-white text-base">{shoppingTips[currentMythFact].budgetTips[(currentSentenceIndex + 2) % shoppingTips[currentMythFact].budgetTips.length]}</p>
                   </div>
                   <div className="flex items-start">
                     <div className="w-3 h-3 bg-white rounded-full mt-2 mr-4 flex-shrink-0"></div>
-                    <p className="text-white text-base">{mythsAndFacts[currentMythFact].myth[(currentSentenceIndex + 3) % mythsAndFacts[currentMythFact].myth.length]}</p>
+                    <p className="text-white text-base">{shoppingTips[currentMythFact].budgetTips[(currentSentenceIndex + 3) % shoppingTips[currentMythFact].budgetTips.length]}</p>
                   </div>
                 </div>
               </div>
 
-              {/* Right Column: Facts */}
+              {/* Right Column: Smart Tips */}
               <div className="bg-white p-12 flex flex-col justify-center">
-                <h3 className="text-4xl font-bold text-teal-700 mb-6">Facts</h3>
-                <p className="text-teal-700 text-lg mb-8 leading-relaxed">
-                  Evidence-based truths about health and wellness that can guide us toward better lifestyle choices and improved well-being.
+                <h3 className="text-4xl font-bold text-[#E57373] mb-6">Smart Tips</h3>
+                <p className="text-[#E57373] text-lg mb-8 leading-relaxed">
+                  Expert advice for making informed purchasing decisions that ensure quality, value, and satisfaction with your shopping choices.
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-start">
-                    <div className="w-3 h-3 bg-teal-700 rounded-full mt-2 mr-4 flex-shrink-0"></div>
-                    <p className="text-teal-700 text-base">{mythsAndFacts[currentMythFact].fact[currentSentenceIndex]}</p>
+                    <div className="w-3 h-3 bg-[#E57373] rounded-full mt-2 mr-4 flex-shrink-0"></div>
+                    <p className="text-[#E57373] text-base">{shoppingTips[currentMythFact].smartTips[currentSentenceIndex]}</p>
                   </div>
                   <div className="flex items-start">
-                    <div className="w-3 h-3 bg-teal-700 rounded-full mt-2 mr-4 flex-shrink-0"></div>
-                    <p className="text-teal-700 text-base">{mythsAndFacts[currentMythFact].fact[(currentSentenceIndex + 1) % mythsAndFacts[currentMythFact].fact.length]}</p>
+                    <div className="w-3 h-3 bg-[#E57373] rounded-full mt-2 mr-4 flex-shrink-0"></div>
+                    <p className="text-[#E57373] text-base">{shoppingTips[currentMythFact].smartTips[(currentSentenceIndex + 1) % shoppingTips[currentMythFact].smartTips.length]}</p>
                   </div>
                   <div className="flex items-start">
-                    <div className="w-3 h-3 bg-teal-700 rounded-full mt-2 mr-4 flex-shrink-0"></div>
-                    <p className="text-teal-700 text-base">{mythsAndFacts[currentMythFact].fact[(currentSentenceIndex + 2) % mythsAndFacts[currentMythFact].fact.length]}</p>
+                    <div className="w-3 h-3 bg-[#E57373] rounded-full mt-2 mr-4 flex-shrink-0"></div>
+                    <p className="text-[#E57373] text-base">{shoppingTips[currentMythFact].smartTips[(currentSentenceIndex + 2) % shoppingTips[currentMythFact].smartTips.length]}</p>
                   </div>
                   <div className="flex items-start">
-                    <div className="w-3 h-3 bg-teal-700 rounded-full mt-2 mr-4 flex-shrink-0"></div>
-                    <p className="text-teal-700 text-base">{mythsAndFacts[currentMythFact].fact[(currentSentenceIndex + 3) % mythsAndFacts[currentMythFact].fact.length]}</p>
+                    <div className="w-3 h-3 bg-[#E57373] rounded-full mt-2 mr-4 flex-shrink-0"></div>
+                    <p className="text-[#E57373] text-base">{shoppingTips[currentMythFact].smartTips[(currentSentenceIndex + 3) % shoppingTips[currentMythFact].smartTips.length]}</p>
                   </div>
                 </div>
               </div>
@@ -914,11 +619,11 @@ function Blog() {
         </section>
 
 
-      {/* Section 6 - 2 Minute Quiz */}
+      {/* Section 6 - Smart Shopper Quiz */}
       <section className={`w-full py-16 px-4 ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
         <div className="max-w-6xl mx-auto">
-          <h2 className={`text-3xl font-bold text-center mb-12 ${isDarkMode ? 'text-white' : 'text-teal-700'}`}>
-            2 Minute Quiz
+          <h2 className={`text-3xl font-bold text-center mb-12 ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>
+            Smart Shopper Quiz
           </h2>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
@@ -949,7 +654,7 @@ function Blog() {
                     </div>
                     <div className={`w-full h-2 rounded-full ${isDarkMode ? 'bg-gray-700' : 'bg-gray-200'}`}>
                       <div 
-                        className="h-2 bg-teal-500 rounded-full transition-all duration-300"
+                        className="h-2 bg-[#E57373] rounded-full transition-all duration-300"
                         style={{ width: `${((currentQuestion + 1) / quizQuestions.length) * 100}%` }}
                       ></div>
                     </div>
@@ -968,7 +673,7 @@ function Blog() {
                         onClick={() => handleAnswerSelect(index)}
                         className={`w-full text-left p-4 rounded-lg border-2 transition-all duration-200 ${
                           selectedAnswers[currentQuestion] === index
-                            ? 'border-teal-500 bg-teal-50'
+                            ? 'border-[#E57373] bg-[#E57373]/10'
                             : `${isDarkMode ? 'border-gray-600 hover:border-gray-500' : 'border-gray-200 hover:border-gray-300'}`
                         } ${getAnswerColor(currentQuestion, index)}`}
                         disabled={selectedAnswers[currentQuestion] !== undefined}
@@ -988,15 +693,14 @@ function Blog() {
                       className={`px-6 py-3 rounded-lg font-semibold transition-colors ${
                         currentQuestion === 0
                           ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                          : 'bg-teal-500 text-white hover:bg-teal-600'
+                          : 'bg-[#E57373] text-white hover:bg-[#E57373]/90'
                       }`}
                     >
                       ← Previous
                     </button>
-                    
                     <button
                       onClick={handleNext}
-                      className="px-6 py-3 bg-teal-500 text-white rounded-lg font-semibold hover:bg-teal-600 transition-colors"
+                      className="px-6 py-3 bg-[#E57373] text-white rounded-lg font-semibold hover:bg-[#E57373]/90 transition-colors"
                     >
                       {currentQuestion === quizQuestions.length - 1 ? 'See Results' : 'Next →'}
                     </button>
@@ -1010,14 +714,14 @@ function Blog() {
                   </h3>
                   
                   <div className="text-center mb-8">
-                    <div className={`text-6xl font-bold mb-4 ${isDarkMode ? 'text-teal-400' : 'text-teal-600'}`}>
+                    <div className={`text-6xl font-bold mb-4 ${isDarkMode ? 'text-[#E57373]' : 'text-[#E57373]'}`}>
                       {calculateScore()}/{quizQuestions.length}
                     </div>
                     <p className={`text-lg ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                      {calculateScore() >= 8 ? 'Excellent! You have great wellness knowledge!' :
-                       calculateScore() >= 6 ? 'Good job! You know your wellness basics!' :
-                       calculateScore() >= 4 ? 'Not bad! Keep learning about wellness!' :
-                       'Keep learning! Wellness is a journey!'}
+                      {calculateScore() >= 8 ? 'Excellent! You are a smart shopping expert!' :
+                       calculateScore() >= 6 ? 'Good job! You know how to shop wisely!' :
+                       calculateScore() >= 4 ? 'Not bad! Keep learning smart shopping tips!' :
+                       'Keep exploring! Smart shopping saves money and time!'}
                     </p>
                   </div>
 
@@ -1028,7 +732,7 @@ function Blog() {
                         setSelectedAnswers({});
                         setShowResults(false);
                       }}
-                      className="px-6 py-3 bg-teal-500 text-white rounded-lg font-semibold hover:bg-teal-600 transition-colors"
+                      className="px-6 py-3 bg-[#E57373] text-white rounded-lg font-semibold hover:bg-[#E57373]/90 transition-colors"
                     >
                       Take Quiz Again
                     </button>
@@ -1037,6 +741,27 @@ function Blog() {
               )}
             </div>
           </div>
+        </div>
+      </section>
+      {/* CTA Section */}
+      <section className={`w-full py-16 px-4 ${isDarkMode ? 'bg-[#E57373]' : 'bg-[#E57373]/20'}`}>
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className={`text-3xl font-bold mb-4 ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Don't Miss Out on Exclusive Offers!</h2>
+          <p className={`text-lg mb-8 ${isDarkMode ? 'text-gray-200' : 'text-[#E57373]'}`}>Subscribe to our newsletter for the latest deals, shopping tips, and product updates delivered straight to your inbox.</p>
+          <form className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              className="px-6 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#E57373] w-full sm:w-auto"
+              required
+            />
+            <button
+              type="submit"
+              className={`px-8 py-3 rounded-lg font-semibold transition-colors ${isDarkMode ? 'bg-[#E57373] text-white hover:bg-[#E57373]/90' : 'bg-[#E57373] text-white hover:bg-[#E57373]/80'}`}
+            >
+              Subscribe Now
+            </button>
+          </form>
         </div>
       </section>
       <Footer />
