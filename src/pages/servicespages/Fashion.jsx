@@ -2,6 +2,382 @@ import React, { useState, useEffect } from 'react';
 import Header from '../../Header.jsx';
 import AOS from 'aos';
 import '../../aos-custom.css';
+
+// Add custom RTL styles
+const customStyles = `
+  /* RTL-specific styles */
+  .rtl {
+    direction: rtl;
+  }
+
+  .rtl .flex-row-reverse {
+    flex-direction: row-reverse;
+  }
+
+  .rtl .text-right {
+    text-align: right;
+  }
+
+  .rtl .mr-3 {
+    margin-right: 0;
+    margin-left: 0.75rem;
+  }
+
+  .rtl .ml-3 {
+    margin-left: 0;
+    margin-right: 0.75rem;
+  }
+
+  .rtl .mr-4 {
+    margin-right: 0;
+    margin-left: 1rem;
+  }
+
+  .rtl .ml-4 {
+    margin-left: 0;
+    margin-right: 1rem;
+  }
+`;
+
+// Translation objects
+const translations = {
+  en: {
+    // Hero section
+    heroTitle: "Elevate Your Style",
+    heroTitleAccent: "with Fashion",
+    heroSubtitle: "Discover the latest trends in fashion, clothing, and accessories for every style and occasion.",
+    shopNow: "Shop Now",
+    
+    // Benefits section
+    benefitsTitle: "Why Choose",
+    benefitsTitleAccent: "Our Fashion Collection?",
+    benefitsSubtitle: "Fashion that fits your lifestyle and budget.",
+    benefits: [
+      "Improves energy levels and vitality",
+      "Helps maintain healthy weight", 
+      "Enhances mental clarity and focus",
+      "Promotes better digestion",
+      "Supports immune system function",
+      "Boosts metabolism and performance"
+    ],
+    
+    // Programs section
+    programsTitle: "Fashion Warranty Programs",
+    programsSubtitle: "Shop with confidence with our comprehensive warranty coverage",
+    programs: [
+      {
+        title: "Trendy Apparel Selection",
+        description: "All products come with a 1-year warranty for manufacturing defects. Shop the latest styles with confidence."
+      },
+      {
+        title: "Premium Fabric Guarantee", 
+        description: "Enjoy a 6-month color and fabric warranty on all fashion items. Quality you can trust."
+      },
+      {
+        title: "Size & Fit Assurance",
+        description: "Free exchanges within 30 days and warranty on stitching for 1 year. Perfect fit, guaranteed."
+      },
+      {
+        title: "Designer Collections",
+        description: "Exclusive pieces with a 1-year warranty on zippers, buttons, and embellishments. Shop worry-free."
+      },
+      {
+        title: "Sustainable Fashion",
+        description: "Eco-friendly materials with a 1-year durability warranty. Style that lasts and cares for the planet."
+      },
+      {
+        title: "Accessories & More",
+        description: "Bags, belts, and more—all with a 6-month warranty. Complete your look with peace of mind."
+      }
+    ],
+    
+    // How it works section
+    howItWorksTitle: "How It Works",
+    howItWorks: [
+      "Browse our wide range of fashion items",
+      "Add your favorite products to the cart", 
+      "Securely checkout with multiple payment options",
+      "Get fast and reliable delivery to your doorstep",
+      "Enjoy after-sales support and warranty services"
+    ],
+    
+    // Features
+    features: [
+      "Free shipping on selected items",
+      "Easy return and exchange",
+      "24/7 customer support",
+      "Exclusive discounts for members"
+    ],
+    
+    // Products
+    products: {
+      jacket: "Leather Jacket",
+      churidar: "Traditional Churidar",
+      jeans: "Denim Jeans",
+      shirt: "Casual Shirt",
+      blushPinkSuit: "Blush Pink Suit",
+      classicWhiteShirt: "Classic White Shirt",
+      greySlimFitSuit: "Grey Slim Fit Suit",
+      plaidCasualShirt: "Plaid Casual Shirt",
+      reviews: "Reviews",
+      deal: "Deal",
+      buyNow: "Buy now"
+    },
+    
+    // CTA section
+    ctaTitle: "Ready to Upgrade Your Wardrobe?",
+    ctaSubtitle: "Discover the latest fashion trends, quality clothing, and stylish accessories. Shop now and enjoy exclusive offers, fast shipping, and top-notch customer support!",
+    ctaButton: "Shop Fashion Now",
+    
+    // Alt texts
+    altTexts: {
+      fashionStyle: "Fashion Style",
+      trendyOutfit: "Trendy Outfit",
+      fashionBenefits: "Fashion Benefits",
+      fashionGadget: "Fashion Item",
+      styleBoost: "Style Boost",
+      fashionSteps: "Fashion Steps"
+    },
+    
+    // Step label
+    step: "Step",
+    
+    // Perfect Product text
+    findPerfectProduct: "Find Your Perfect Product, Effortlessly",
+    
+    // Start Journey button
+    startYourJourney: "Start Your Journey",
+    
+    // Recommendations section
+    ourRecommendations: "Our recommendations !!!",
+    discoverTrending: "Discover trending gadgets handpicked for you.",
+    shopBestDeals: "Shop the best deals and exclusive offers now!"
+  },
+  ar: {
+    // Hero section
+    heroTitle: "ارتق بأسلوبك",
+    heroTitleAccent: "مع الموضة",
+    heroSubtitle: "اكتشف أحدث صيحات الموضة والملابس والإكسسوارات لكل أسلوب ومناسبة.",
+    shopNow: "تسوق الآن",
+    
+    // Benefits section
+    benefitsTitle: "لماذا تختار",
+    benefitsTitleAccent: "مجموعة الأزياء لدينا؟",
+    benefitsSubtitle: "أزياء تناسب أسلوب حياتك وميزانيتك.",
+    benefits: [
+      "يحسن مستويات الطاقة والحيوية",
+      "يساعد في الحفاظ على وزن صحي",
+      "يعزز الوضوح الذهني والتركيز", 
+      "يعزز الهضم الأفضل",
+      "يدعم وظائف الجهاز المناعي",
+      "يعزز التمثيل الغذائي والأداء"
+    ],
+    
+    // Programs section
+    programsTitle: "برامج ضمان الأزياء",
+    programsSubtitle: "تسوق بثقة مع تغطية الضمان الشاملة لدينا",
+    programs: [
+      {
+        title: "تشكيلة الملابس العصرية",
+        description: "جميع المنتجات تأتي بضمان لمدة عام واحد لعيوب التصنيع. تسوق أحدث الأساليب بثقة."
+      },
+      {
+        title: "ضمان الأقمشة الممتازة",
+        description: "استمتع بضمان لمدة 6 أشهر على الألوان والأقمشة لجميع عناصر الأزياء. جودة يمكنك الوثوق بها."
+      },
+      {
+        title: "ضمان الحجم والمقاس",
+        description: "تبديل مجاني خلال 30 يوماً وضمان على الخياطة لمدة عام واحد. مقاس مثالي مضمون."
+      },
+      {
+        title: "المجموعات المصممة",
+        description: "قطع حصرية مع ضمان لمدة عام واحد على السحابات والأزرار والزينة. تسوق دون قلق."
+      },
+      {
+        title: "الموضة المستدامة",
+        description: "مواد صديقة للبيئة مع ضمان متانة لمدة عام واحد. أسلوب يدوم ويهتم بالكوكب."
+      },
+      {
+        title: "الإكسسوارات والمزيد",
+        description: "حقائب وأحزمة والمزيد - جميعها مع ضمان لمدة 6 أشهر. أكمل إطلالتك براحة بال."
+      }
+    ],
+    
+    // How it works section
+    howItWorksTitle: "كيف يعمل",
+    howItWorks: [
+      "تصفح مجموعتنا الواسعة من عناصر الأزياء",
+      "أضف منتجاتك المفضلة إلى السلة",
+      "الدفع بأمان مع خيارات دفع متعددة",
+      "احصل على توصيل سريع وموثوق إلى باب منزلك",
+      "استمتع بدعم ما بعد البيع وخدمات الضمان"
+    ],
+    
+    // Features
+    features: [
+      "شحن مجاني على منتجات مختارة",
+      "إرجاع واستبدال سهل",
+      "دعم عملاء على مدار الساعة",
+      "خصومات حصرية للأعضاء"
+    ],
+    
+    // Products
+    products: {
+      jacket: "جاكيت جلدي",
+      churidar: "شوريدار تقليدي",
+      jeans: "بنطال جينز",
+      shirt: "قميص كاجوال",
+      blushPinkSuit: "بدلة وردية فاتحة",
+      classicWhiteShirt: "قميص أبيض كلاسيكي",
+      greySlimFitSuit: "بدلة رمادية ضيقة",
+      plaidCasualShirt: "قميص كاجوال مربعات",
+      reviews: "مراجعات",
+      deal: "عرض",
+      buyNow: "اشتر الآن"
+    },
+    
+    // CTA section
+    ctaTitle: "مستعد لترقية خزانة ملابسك؟",
+    ctaSubtitle: "اكتشف أحدث صيحات الموضة والملابس عالية الجودة والإكسسوارات الأنيقة. تسوق الآن واستمتع بالعروض الحصرية والشحن السريع ودعم العملاء الممتاز!",
+    ctaButton: "تسوق الأزياء الآن",
+    
+    // Alt texts
+    altTexts: {
+      fashionStyle: "أسلوب الأزياء",
+      trendyOutfit: "زي عصري",
+      fashionBenefits: "فوائد الأزياء",
+      fashionGadget: "عنصر أزياء",
+      styleBoost: "تعزيز الأناقة",
+      fashionSteps: "خطوات الأزياء"
+    },
+    
+    // Step label
+    step: "خطوة",
+    
+    // Perfect Product text
+    findPerfectProduct: "اعثر على منتجك المثالي بسهولة",
+    
+    // Start Journey button
+    startYourJourney: "ابدأ رحلتك",
+    
+    // Recommendations section
+    ourRecommendations: "!!! توصياتنا",
+    discoverTrending: "اكتشف الأدوات الرائجة المختارة خصيصاً لك.",
+    shopBestDeals: "تسوق أفضل الصفقات والعروض الحصرية الآن!"
+  },
+  he: {
+    // Hero section
+    heroTitle: "שדרג את הסגנון שלך",
+    heroTitleAccent: "עם אופנה",
+    heroSubtitle: "גלה את המגמות החדשות באופנה, בגדים ואביזרים לכל סגנון ואירוע.",
+    shopNow: "קנה עכשיו",
+    
+    // Benefits section
+    benefitsTitle: "למה לבחור",
+    benefitsTitleAccent: "בקולקציית האופנה שלנו?",
+    benefitsSubtitle: "אופנה שמתאימה לאורח החיים והתקציב שלך.",
+    benefits: [
+      "משפר את רמות האנרגיה והחיוניות",
+      "עוזר לשמור על משקל בריא",
+      "משפר בהירות מנטלית וריכוז",
+      "מעודד עיכול טוב יותר",
+      "תומך בתפקוד המערכת החיסונית",
+      "מאיץ חילוף חומרים וביצועים"
+    ],
+    
+    // Programs section
+    programsTitle: "תוכניות אחריות אופנה",
+    programsSubtitle: "קנה בביטחון עם כיסוי אחריות מקיף שלנו",
+    programs: [
+      {
+        title: "מבחר בגדים טרנדיים",
+        description: "כל המוצרים מגיעים עם אחריות לשנה אחת לפגמי ייצור. קנה את הסגנונות החדישים בביטחון."
+      },
+      {
+        title: "אחריות בדים איכותיים",
+        description: "תהנה מאחריות 6 חודשים על צבעים ובדים לכל פריטי האופנה. איכות שבה אתה יכול לבטוח."
+      },
+      {
+        title: "הבטחת מידה והתאמה",
+        description: "החלפות חינם תוך 30 יום ואחריות על תפירה למשך שנה אחת. התאמה מושלמת מובטחת."
+      },
+      {
+        title: "קולקציות מעצבים",
+        description: "פריטים בלעדיים עם אחריות לשנה אחת על רוכסנים, כפתורים וקישוטים. קנה ללא דאגה."
+      },
+      {
+        title: "אופנה בת קיימא",
+        description: "חומרים ידידותיים לסביבה עם אחריות עמידות לשנה אחת. סגנון שנמשך ודואג לכדור הארץ."
+      },
+      {
+        title: "אביזרים ועוד",
+        description: "תיקים, חגורות ועוד - כולם עם אחריות 6 חודשים. השלם את המראה שלך בשלווה."
+      }
+    ],
+    
+    // How it works section
+    howItWorksTitle: "איך זה עובד",
+    howItWorks: [
+      "עיין במגוון הרחב של פריטי אופנה שלנו",
+      "הוסף את המוצרים המועדפים שלך לעגלה",
+      "שלם בבטחה עם מספר אפשרויות תשלום",
+      "קבל משלוח מהיר ואמין עד לבית שלך",
+      "תהנה מתמיכה לאחר המכירה ושירותי אחריות"
+    ],
+    
+    // Features
+    features: [
+      "משלוח חינם על פריטים נבחרים",
+      "החזרה והחלפה קלה",
+      "תמיכת לקוחות 24/7",
+      "הנחות בלעדיות לחברים"
+    ],
+    
+    // Products
+    products: {
+      jacket: "מעיל עור",
+      churidar: "צ'ורידאר מסורתי",
+      jeans: "ג'ינס",
+      shirt: "חולצה קז'ואל",
+      blushPinkSuit: "חליפה וורודה עדינה",
+      classicWhiteShirt: "חולצה לבנה קלאסית", 
+      greySlimFitSuit: "חליפה אפורה צמודה",
+      plaidCasualShirt: "חולצה קז'ואל משובצת",
+      reviews: "ביקורות",
+      deal: "מבצע",
+      buyNow: "קנה עכשיו"
+    },
+    
+    // CTA section
+    ctaTitle: "מוכן לשדרג את ארון הבגדים שלך?",
+    ctaSubtitle: "גלה את מגמות האופנה החדשות ביותר, בגדים איכותיים ואביזרים מסוגננים. קנה עכשיו ותהנה מהצעות בלעדיות, משלוח מהיר ותמיכת לקוחות ברמה הגבוהה ביותר!",
+    ctaButton: "קנה אופנה עכשיו",
+    
+    // Alt texts
+    altTexts: {
+      fashionStyle: "סגנון אופנה",
+      trendyOutfit: "תלבושת טרנדית",
+      fashionBenefits: "יתרונות אופנה",
+      fashionGadget: "פריט אופנה",
+      styleBoost: "חיזוק סגנון",
+      fashionSteps: "שלבי אופנה"
+    },
+    
+    // Step label
+    step: "שלב",
+    
+    // Perfect Product text
+    findPerfectProduct: "מצא את המוצר המושלם שלך בקלות",
+    
+    // Start Journey button
+    startYourJourney: "התחל את המסע שלך",
+    
+    // Recommendations section
+    ourRecommendations: "!!! ההמלצות שלנו",
+    discoverTrending: "גלה גאדג'טים טרנדיים שנבחרו במיוחד עבורך.",
+    shopBestDeals: "קנה את המבצעים הטובים ביותר והצעות בלעדיות עכשיו!"
+  }
+};
 import dietHeroVideo from '../../assets/fashion.mp4';
 import dietBenefitsBg from '../../assets/f.jpg';
 import dietSteps from '../../assets/f2.jpg';
@@ -18,10 +394,54 @@ import shirt from '../../assets/shirts.jpg';
 
 const DietNutrition = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [currentLanguage, setCurrentLanguage] = useState('en');
+
+  // Translation function
+  const t = (key) => {
+    const keys = key.split('.');
+    let value = translations[currentLanguage];
+    for (let k of keys) {
+      value = value?.[k];
+    }
+    return value || translations.en[key] || key;
+  };
+
+  // RTL detection
+  const isRTL = currentLanguage === 'ar' || currentLanguage === 'he';
 
   useEffect(() => {
     const savedDarkMode = localStorage.getItem('darkMode') === 'true';
     setIsDarkMode(savedDarkMode);
+  }, []);
+
+  // Language management
+  useEffect(() => {
+    const savedLanguage = localStorage.getItem('selectedLanguage') || 'en';
+    setCurrentLanguage(savedLanguage);
+  }, []);
+
+  useEffect(() => {
+    const handleLanguageChange = (event) => {
+      const newLanguage = event.detail;
+      setCurrentLanguage(newLanguage);
+      localStorage.setItem('selectedLanguage', newLanguage);
+    };
+
+    window.addEventListener('languageChanged', handleLanguageChange);
+    return () => {
+      window.removeEventListener('languageChanged', handleLanguageChange);
+    };
+  }, []);
+
+  // Inject custom RTL styles
+  useEffect(() => {
+    const styleElement = document.createElement('style');
+    styleElement.textContent = customStyles;
+    document.head.appendChild(styleElement);
+
+    return () => {
+      document.head.removeChild(styleElement);
+    };
   }, []);
 
   const scrollToBenefits = () => {
@@ -58,49 +478,11 @@ const DietNutrition = () => {
     });
   }, []);
 
-  const benefits = [
-    "Improves energy levels and vitality",
-    "Helps maintain healthy weight",
-    "Enhances mental clarity and focus",
-    "Promotes better digestion",
-    "Supports immune system function",
-    "Boosts metabolism and performance"
-  ];
+  const benefits = translations[currentLanguage]?.benefits || translations.en.benefits;
 
-  const programs = [
-    {
-      title: "Trendy Apparel Selection",
-      description: "All products come with a 1-year warranty for manufacturing defects. Shop the latest styles with confidence."
-    },
-    {
-      title: "Premium Fabric Guarantee",
-      description: "Enjoy a 6-month color and fabric warranty on all fashion items. Quality you can trust."
-    },
-    {
-      title: "Size & Fit Assurance",
-      description: "Free exchanges within 30 days and warranty on stitching for 1 year. Perfect fit, guaranteed."
-    },
-    {
-      title: "Designer Collections",
-      description: "Exclusive pieces with a 1-year warranty on zippers, buttons, and embellishments. Shop worry-free."
-    },
-    {
-      title: "Sustainable Fashion",
-      description: "Eco-friendly materials with a 1-year durability warranty. Style that lasts and cares for the planet."
-    },
-    {
-      title: "Accessories & More",
-      description: "Bags, belts, and more—all with a 6-month warranty. Complete your look with peace of mind."
-    }
-  ];
+  const programs = translations[currentLanguage]?.programs || translations.en.programs;
 
-  const howItWorks = [
-    "Browse our wide range of electronic gadgets",
-    "Add your favorite products to the cart",
-    "Securely checkout with multiple payment options",
-    "Get fast and reliable delivery to your doorstep",
-    "Enjoy after-sales support and warranty services"
-  ];
+  const howItWorks = translations[currentLanguage]?.howItWorks || translations.en.howItWorks;
 
 
 
@@ -124,17 +506,17 @@ const DietNutrition = () => {
         {/* Overlay for better text readability */}
         <div className="absolute inset-0 bg-black bg-opacity-50"></div>
 
-        <div className="relative z-1 text-center max-w-4xl px-4 w-full pt-20 sm:pt-24 md:pt-28">
+        <div className={`relative z-1 text-center max-w-4xl px-4 w-full pt-20 sm:pt-24 md:pt-28 ${isRTL ? 'rtl' : 'ltr'}`}>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 sm:mb-8 leading-tight text-center" data-aos="fade-up">
-            Shop the Latest Fashion
+            {t('heroTitle')} <span className="text-[#E57373]">{t('heroTitleAccent')}</span>
           </h1>
           <p className="text-xl sm:text-2xl md:text-3xl text-white mb-8 sm:mb-10 max-w-3xl mx-auto leading-relaxed" data-aos="fade-up" data-aos-delay="200">
-            Discover trending styles and premium quality apparel. Refresh your wardrobe with our exclusive collections for every occasion.
+            {t('heroSubtitle')}
           </p>
           <button
             onClick={scrollToBenefits}
             className="bg-white text-[#E57373] font-semibold px-6 sm:px-8 md:px-10 py-3 sm:py-4 rounded-full shadow-lg hover:bg-gray-100 transition text-base sm:text-lg md:text-xl transform hover:scale-105" data-aos="fade-up" data-aos-delay="400">
-            Shop Now
+            {t('shopNow')}
           </button>
         </div>
       </section>
@@ -142,12 +524,12 @@ const DietNutrition = () => {
       {/* Products Section (from YogaMeditation.jsx) */}
       <section className={`w-full text-justify py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-white'}`} data-aos="fade-up" data-aos-duration="1000" data-aos-once="false">
         <div className="max-w-7xl mx-auto w-full overflow-hidden">
-          <div className="text-center mb-16" data-aos="fade-up" data-aos-delay="200" data-aos-once="false">
+          <div className={`text-center mb-16 ${isRTL ? 'rtl' : 'ltr'}`} data-aos="fade-up" data-aos-delay="200" data-aos-once="false">
             <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold mb-4 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-              Explore <span style={{ color: '#F06292', fontWeight: 700 }}>Our Fashion Products</span>
+              {t('benefitsTitle')} <span style={{ color: '#F06292', fontWeight: 700 }}>{t('benefitsTitleAccent')}</span>
             </h2>
             <p className={`text-base sm:text-lg max-w-2xl mx-auto ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-              Discover the latest trends, premium fabrics, and exclusive collections. Shop our curated selection of fashion and apparel products for every occasion and elevate your style with confidence.
+              {t('benefitsSubtitle')}
             </p>
           </div>
 
@@ -204,11 +586,11 @@ const DietNutrition = () => {
                   $49
                 </div>
               </div>
-              <h3 className={`text-2xl sm:text-3xl font-bold mb-4 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                Elevate Your Style
+              <h3 className={`text-2xl sm:text-3xl font-bold mb-4 ${isDarkMode ? 'text-white' : 'text-gray-800'} ${isRTL ? 'text-right' : 'text-center'}`}>
+                {t('heroTitle')}
               </h3>
-              <p className={`text-lg max-w-md ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                Explore our exclusive fashion collection featuring the latest trends, premium fabrics, and unique designs. Refresh your wardrobe and express your individuality with confidence.
+              <p className={`text-lg max-w-md ${isDarkMode ? 'text-gray-300' : 'text-gray-600'} ${isRTL ? 'text-right' : 'text-center'}`}>
+                {t('heroSubtitle')}
               </p>
             </div>
 
@@ -267,10 +649,13 @@ const DietNutrition = () => {
         </div>
 
         <div className="max-w-7xl mx-auto relative z-1 w-full overflow-hidden">
-          <div className="mb-12" data-aos="fade-up">
+          <div className={`mb-12 ${isRTL ? 'text-right rtl' : 'text-left'}`} data-aos="fade-up">
             <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold text-white`}>
-              Warranty and  <span className="text-white">Guarantee </span>
+              {t('programsTitle')}
             </h2>
+            <p className="text-lg text-white mt-4">
+              {t('programsSubtitle')}
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12">
@@ -304,10 +689,10 @@ const DietNutrition = () => {
         <div className="max-w-7xl mx-auto w-full overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
             {/* Left Side - Content */}
-            <div className="flex flex-col space-y-8" data-aos="fade-right" data-aos-once="false">
+            <div className={`flex flex-col space-y-8 ${isRTL ? 'rtl' : 'ltr'}`} data-aos="fade-right" data-aos-once="false">
               <div>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8" style={{ color: '#E57373' }}>
-                  Find Your Perfect Product, Effortlessly
+                <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold mb-8 ${isRTL ? 'text-right' : 'text-left'}`} style={{ color: '#E57373' }}>
+                  {t('findPerfectProduct')}
                 </h2>
               </div>
 
@@ -316,7 +701,7 @@ const DietNutrition = () => {
                 {howItWorks.map((step, index) => (
                   <div
                     key={index}
-                    className="flex items-start space-x-4"
+                    className={`flex items-start ${isRTL ? 'space-x-reverse flex-row-reverse' : 'space-x-4'}`}
                     data-aos="fade-right"
                     data-aos-delay={index * 100}
                     data-aos-once="false"
@@ -324,11 +709,11 @@ const DietNutrition = () => {
                     <div className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg" style={{ backgroundColor: '#E57373' }}>
                       {index + 1}
                     </div>
-                    <div className="flex-1">
-                      <h3 className={`text-lg font-bold mb-2 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                        Step {index + 1}
+                    <div className={`flex-1 ${isRTL ? 'mr-4' : 'ml-0'}`}>
+                      <h3 className={`text-lg font-bold mb-2 ${isDarkMode ? 'text-white' : 'text-gray-800'} ${isRTL ? 'text-right' : 'text-left'}`}>
+                        {t('step')} {index + 1}
                       </h3>
-                      <p className={`text-base ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
+                      <p className={`text-base ${isDarkMode ? 'text-gray-300' : 'text-gray-600'} ${isRTL ? 'text-right' : 'text-left'}`}>
                         {step}
                       </p>
                     </div>
@@ -341,7 +726,7 @@ const DietNutrition = () => {
                 <button
                   onClick={scrollToPricing}
                   className="bg-[#E57373] text-white font-semibold py-3 px-8 rounded-lg hover:bg-[#ef9a9a] transition-colors duration-300 transform hover:scale-105">
-                  Start Your Journey
+                  {t('startYourJourney')}
                 </button>
               </div>
             </div>
@@ -373,47 +758,47 @@ const DietNutrition = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
             {/* Left Side - Content */}
             <div className="flex flex-col space-y-8" data-aos="fade-right" data-aos-once="false">
-              <div>
+              <div className={isRTL ? 'text-right' : 'text-left'}>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 text-white">
-                  <span className='text-black'>Our recommendations !!!</span>
+                  <span className='text-black'>{t('ourRecommendations')}</span>
                 </h2>
                 <p className="text-lg sm:text-xl mb-2 text-white">
-                  Discover trending gadgets handpicked for you.
+                  {t('discoverTrending')}
                 </p>
                 <p className="text-lg sm:text-xl mb-8 text-white">
-                  Shop the best deals and exclusive offers now!
+                  {t('shopBestDeals')}
                 </p>
               </div>
 
               <div className="space-y-6">
                 {/* Horizontal Scrollable Recommendations */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6" data-aos="fade-left" data-aos-once="false">
+                <div className={`grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 ${isRTL ? 'rtl' : 'ltr'}`} data-aos="fade-left" data-aos-once="false">
                   {/* Feature cards with product images */}
                   {/* Feature cards as product cards with name, price, and deal */}
                   {[
                     {
-                      name: 'Blush Pink Suit',
+                      name: t('products.blushPinkSuit'),
                       price: '$39.99',
                       image: fashion1,
-                      reviews: '4.8 (2.5k Reviews)'
+                      reviews: `4.8 (2.5k ${t('products.reviews')})`
                     },
                     {
-                      name: 'Classic White Shirt',
+                      name: t('products.classicWhiteShirt'),
                       price: '$79.99',
                       image: fashion2,
-                      reviews: '4.7 (1.8k Reviews)'
+                      reviews: `4.7 (1.8k ${t('products.reviews')})`
                     },
                     {
-                      name: 'Grey Slim Fit Suit',
+                      name: t('products.greySlimFitSuit'),
                       price: '$59.99',
                       image: fashion3,
-                      reviews: '4.6 (1.2k Reviews)'
+                      reviews: `4.6 (1.2k ${t('products.reviews')})`
                     },
                     {
-                      name: 'Plaid Casual Shirt',
+                      name: t('products.plaidCasualShirt'),
                       price: '$99.99',
                       image: fashion4,
-                      reviews: '4.9 (3.1k Reviews)'
+                      reviews: `4.9 (3.1k ${t('products.reviews')})`
                     }
                   ].map((product, index) => (
                     <div
@@ -428,14 +813,14 @@ const DietNutrition = () => {
                         <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
                       </div>
                       {/* Lower half: content */}
-                      <div className="flex-1 flex flex-col justify-center p-4">
+                      <div className={`flex-1 flex flex-col justify-center p-4 ${isRTL ? 'text-right' : 'text-left'}`}>
                         <div className="font-semibold text-gray-800 mb-1 text-lg">{product.name}</div>
                         <div className="text-xs text-gray-500 mb-2">{product.reviews}</div>
-                        <div className="flex items-center justify-between w-full mb-2">
+                        <div className={`flex items-center w-full mb-2 ${isRTL ? 'flex-row-reverse justify-between' : 'justify-between'}`}>
                           <span className="font-bold text-lg">{product.price}</span>
-                          <span className="bg-[#E57373] text-white text-xs px-2 py-1 rounded-full">Deal</span>
+                          <span className="bg-[#E57373] text-white text-xs px-2 py-1 rounded-full">{t('products.deal')}</span>
                         </div>
-                        <button className="bg-black text-white rounded-full px-4 py-2 text-sm font-semibold w-full mt-2">Buy now</button>
+                        <button className="bg-black text-white rounded-full px-4 py-2 text-sm font-semibold w-full mt-2">{t('products.buyNow')}</button>
                       </div>
                     </div>
                   ))}
@@ -451,28 +836,28 @@ const DietNutrition = () => {
               {/* Feature cards as product cards with name, price, and deal */}
               {[
                 {
-                  name: 'Denim jacket',
+                  name: t('products.jacket'),
                   price: '$39.99',
                   image: jacket,
-                  reviews: '4.8 (2.5k Reviews)'
+                  reviews: `4.8 (2.5k ${t('products.reviews')})`
                 },
                 {
-                  name: 'Churidar',
+                  name: t('products.churidar'),
                   price: '$79.99',
                   image: churidar,
-                  reviews: '4.7 (1.8k Reviews)'
+                  reviews: `4.7 (1.8k ${t('products.reviews')})`
                 },
                 {
-                  name: 'Blue Jeans',
+                  name: t('products.jeans'),
                   price: '$59.99',
                   image: jeans,
-                  reviews: '4.6 (1.2k Reviews)'
+                  reviews: `4.6 (1.2k ${t('products.reviews')})`
                 },
                 {
-                  name: 'Shirt',
+                  name: t('products.shirt'),
                   price: '$99.99',
                   image: shirt,
-                  reviews: '4.9 (3.1k Reviews)'
+                  reviews: `4.9 (3.1k ${t('products.reviews')})`
                 }
               ].map((product, index) => (
                 <div
@@ -487,14 +872,14 @@ const DietNutrition = () => {
                     <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
                   </div>
                   {/* Lower half: content */}
-                  <div className="flex-1 flex flex-col justify-center p-4">
+                  <div className={`flex-1 flex flex-col justify-center p-4 ${isRTL ? 'text-right' : 'text-left'}`}>
                     <div className="font-semibold text-gray-800 mb-1 text-lg">{product.name}</div>
                     <div className="text-xs text-gray-500 mb-2">{product.reviews}</div>
-                    <div className="flex items-center justify-between w-full mb-2">
+                    <div className={`flex items-center w-full mb-2 ${isRTL ? 'flex-row-reverse justify-between' : 'justify-between'}`}>
                       <span className="font-bold text-lg">{product.price}</span>
-                      <span className="bg-[#E57373] text-white text-xs px-2 py-1 rounded-full">Deal</span>
+                      <span className="bg-[#E57373] text-white text-xs px-2 py-1 rounded-full">{t('products.deal')}</span>
                     </div>
-                    <button className="bg-black text-white rounded-full px-4 py-2 text-sm font-semibold w-full mt-2">Buy now</button>
+                    <button className="bg-black text-white rounded-full px-4 py-2 text-sm font-semibold w-full mt-2">{t('products.buyNow')}</button>
                   </div>
                 </div>
               ))}
@@ -504,7 +889,7 @@ const DietNutrition = () => {
       </section>
 
       {/* Fashion CTA Section */}
-      <section className={`w-full py-12 sm:py-16 px-4 sm:px-6 lg:px-8 transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
+      <section className={`w-full py-12 sm:py-16 px-4 sm:px-6 lg:px-8 transition-colors duration-300 ${isDarkMode ? 'bg-black' : 'bg-white'} ${isRTL ? 'rtl' : 'ltr'}`}>
         <div className="max-w-6xl mx-auto text-center w-full overflow-hidden">
           <div className={`rounded-3xl p-8 sm:p-12 ${isDarkMode ? 'bg-black' : 'bg-white'}`} data-aos="fade-up">
             <h2
@@ -513,7 +898,7 @@ const DietNutrition = () => {
               data-aos-delay="50"
               data-aos-once="false"
             >
-              Ready to Refresh Your Wardrobe?
+              {t('ctaTitle')}
             </h2>
             <p
               className={`text-lg sm:text-xl mb-12 max-w-2xl mx-auto ${isDarkMode ? 'text-white' : 'text-black'}`}
@@ -521,12 +906,12 @@ const DietNutrition = () => {
               data-aos-delay="100"
               data-aos-once="false"
             >
-              Discover the best deals on the latest fashion trends, premium fabrics, and exclusive collections. Shop now and enjoy exclusive offers, fast shipping, and top-notch customer support!
+              {t('ctaSubtitle')}
             </p>
 
             <div className="flex justify-center">
               <a href="#" className="bg-[#E57373] hover:bg-[#E57373] text-white font-bold py-4 px-10 rounded-full text-xl shadow-lg transition-all duration-300 transform hover:scale-105" data-aos="zoom-in" data-aos-delay="200" data-aos-once="false">
-                Shop Fashion Now
+                {t('ctaButton')}
               </a>
             </div>
           </div>

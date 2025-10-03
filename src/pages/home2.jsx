@@ -43,81 +43,7 @@ const Home2 = () => {
   const [currentLangCode, setCurrentLangCode] = useState('en');
   const [isRTL, setIsRTL] = useState(false);
 
-  // Sample products for each brand
-  const getBrandProducts = () => ({
-    Nike: [
-      { img: nike1Img, title: t('nikeAirMaxTitle'), desc: t('nikeAirMaxDesc'), price: 129.99, originalPrice: 159.99 },
-      { img: nike2Img, title: t('nikeDriFitTitle'), desc: t('nikeDriFitDesc'), price: 34.99, originalPrice: 44.99 }
-    ],
-    Adidas: [
-      { img: adidas1Img, title: t('adidasUltraboostTitle'), desc: t('adidasUltraboostDesc'), price: 179.99, originalPrice: 199.99 },
-      { img: adidas2Img, title: t('adidasEssentialsTitle'), desc: t('adidasEssentialsDesc'), price: 24.99, originalPrice: 29.99 }
-    ],
-    Puma: [
-      { img: puma1Img, title: t('pumaHoodieTitle'), desc: t('pumaHoodieDesc'), price: 54.99, originalPrice: 69.99 },
-      { img: puma2Img, title: t('pumaCapTitle'), desc: t('pumaCapDesc'), price: 19.99, originalPrice: 24.99 }
-    ],
-    Apple: [
-      { img: apple1Img, title: 'iPhone 15 Pro', desc: 'Latest Apple smartphone with titanium design.', price: 999.99, originalPrice: 1099.99 },
-      { img: apple2Img, title: 'MacBook Pro M3', desc: 'Powerful laptop for creators and professionals.', price: 1599.99, originalPrice: 1799.99 }
-    ],
-    Samsung: [
-      { img: samsung1Img, title: 'Galaxy S24 Ultra', desc: 'Flagship Android phone with S Pen and AI features.', price: 1199.99, originalPrice: 1299.99 },
-      { img: samsung2Img, title: 'Galaxy Buds Pro 2', desc: 'Premium wireless earbuds with ANC.', price: 199.99, originalPrice: 229.99 }
-    ],
-    Sony: [
-      { img: sony1Img, title: 'Sony WH-1000XM5', desc: 'Industry-leading noise cancelling headphones.', price: 349.99, originalPrice: 399.99 },
-      { img: sony2Img, title: 'Sony Bravia X90L', desc: '65" 4K Ultra HD Smart TV with Google TV.', price: 1399.99, originalPrice: 1599.99 }
-    ],
-    Dell: [
-      { img: dell1Img, title: 'Dell XPS 13 Plus', desc: 'Ultra-compact laptop with InfinityEdge display.', price: 1099.99, originalPrice: 1299.99 },
-      { img: dell2Img, title: 'Dell UltraSharp U2723QE', desc: '27-inch 4K USB-C hub monitor for professionals.', price: 549.99, originalPrice: 649.99 }
-    ],
-    "Levi's": [
-      { img: levis1Img, title: "Levi's 501 Original Jeans", desc: 'Iconic straight fit jeans with authentic details.', price: 79.99, originalPrice: 99.99 },
-      { img: levis2Img, title: "Levi's Trucker Jacket", desc: 'Classic denim jacket with timeless style.', price: 89.99, originalPrice: 109.99 }
-    ]
-  });
 
-  // Combo deals data
-  const getCombos = () => [
-    {
-      id: 'tech-essentials',
-      title: t('techEssentialsTitle'),
-      desc: t('techEssentialsDesc'),
-      price: 899.99,
-      originalPrice: 1199.99,
-      savings: 300,
-      img: apple1Img
-    },
-    {
-      id: 'fashion-starter',
-      title: t('fashionStarterTitle'),
-      desc: t('fashionStarterDesc'),
-      price: 149.99,
-      originalPrice: 214.99,
-      savings: 65,
-      img: levis1Img
-    },
-    {
-      id: 'home-kitchen-bundle',
-      title: t('homeComfortTitle'),
-      desc: t('homeComfortDesc'),
-      price: 199.99,
-      originalPrice: 307.99,
-      savings: 108,
-      img: chair
-    },
-    {
-      id: 'beauty-care-essentials',
-      title: 'Beauty Care Essentials',
-      desc: 'Skincare Set + Makeup Kit + Beauty Tools',
-      price: 89.99,
-      originalPrice: 149.99,
-      savings: 60,
-      img: beauty
-    }
-  ];
 
   const [selectedBrand, setSelectedBrand] = useState('Nike');
   const [initials, setInitials] = useState("");
@@ -240,8 +166,18 @@ const Home2 = () => {
       specialOffersSubtitle: "Grab these exclusive deals before they're gone! Enjoy special discounts on our top products for a limited time only. Shop now and save big on your favorites.",
       
       // Brands section
-      brandsTitle: "Featured Brands",
-      brandsSubtitle: "Shop from the world's most trusted brands",
+      brandsTitle: "Shop by Brand",
+      brandsSubtitle: "Find your favorite brands in one place",
+      
+      // Brand names
+      nike: "Nike",
+      adidas: "Adidas", 
+      puma: "Puma",
+      apple: "Apple",
+      samsung: "Samsung",
+      sony: "Sony",
+      dell: "Dell",
+      levis: "Levi's",
       
       // CTA section
       ctaTitle: "Ready to Start Your Shopping Journey?",
@@ -251,11 +187,19 @@ const Home2 = () => {
       originalPrice: "Original Price",
       save: "Save",
       addToCart: "Add to Cart",
+      addComboToCart: "Add Combo to Cart",
       
       // Cart popup
       addedToCart: "Added to Cart!",
       continueShopping: "Continue Shopping",
       viewCart: "View Cart",
+      
+      // Deal timer
+      dealClosesIn: "Deal closes in",
+      hours: "h",
+      
+      // Discount badges
+      percentOff: "% OFF",
       
       // CTA Features
       freeShipping: "Free Shipping",
@@ -263,18 +207,64 @@ const Home2 = () => {
       premiumBrands: "Premium Brands",
       
       // Combo section
+      comboDealsTitle: "Combo Deals",
+      comboDealsSubtitle: "Get more for less with our specially curated combo deals! Perfect pairings at unbeatable prices.",
+      comboDeal: "Combo Deal",
       techEssentialsTitle: "Tech Essentials Combo",
       techEssentialsDesc: "Smartphone + Wireless Earbuds + Phone Case",
       fashionStarterTitle: "Fashion Starter Combo",
-      fashionStarterDesc: "Jeans + T-shirt + Accessories",
+      fashionStarterDesc: "Jeans + T-shirt + Accessories", 
       homeComfortTitle: "Home Comfort Combo",
       homeComfortDesc: "Chair + Desk Lamp + Storage",
+      beautyCareTitle: "Beauty Care Essentials",
+      beautyCareDesc: "Skincare Set + Makeup Kit + Beauty Tools",
+      
+      // AutoScrollCarousel products
+      modernSofaChair: "Modern Sofa Chair",
+      comfyLoungeChair: "Comfy Lounge Chair",
+      woodenNightstand: "Wooden Nightstand",
+      classicArmchair: "Classic Armchair",
+      minimalistTable: "Minimalist Table",
+      elegantBookshelf: "Elegant Bookshelf",
+      premiumDesk: "Premium Desk",
+      luxuryRecliner: "Luxury Recliner",
+      new: "New",
       
       // Product titles - Nike
       nikeAirMaxTitle: "Nike Air Max 270",
       nikeAirMaxDesc: "Comfortable running shoes with Max Air cushioning.",
       nikeDriFitTitle: "Nike Dri-FIT Shorts", 
       nikeDriFitDesc: "Breathable sports shorts with moisture-wicking technology.",
+      
+      // Product titles - Sony
+      sonyHeadphonesTitle: "Sony WH-1000XM5",
+      sonyHeadphonesDesc: "Industry-leading noise cancelling headphones.",
+      sonyTvTitle: "Sony Bravia X90L",
+      sonyTvDesc: "65\" 4K Ultra HD Smart TV with Google TV.",
+      
+      // Product titles - Dell
+      dellLaptopTitle: "Dell XPS 13 Plus", 
+      dellLaptopDesc: "Ultra-compact laptop with InfinityEdge display.",
+      dellMonitorTitle: "Dell UltraSharp U2723QE",
+      dellMonitorDesc: "27-inch 4K USB-C hub monitor for professionals.",
+      
+      // Product titles - Apple
+      iphoneTitle: "iPhone 15 Pro",
+      iphoneDesc: "Latest Apple smartphone with titanium design.",
+      macbookTitle: "MacBook Pro M3",
+      macbookDesc: "Powerful laptop for creators and professionals.",
+      
+      // Product titles - Samsung
+      galaxyPhoneTitle: "Galaxy S24 Ultra",
+      galaxyPhoneDesc: "Flagship Android phone with S Pen and AI features.",
+      galaxyBudsTitle: "Galaxy Buds Pro 2",
+      galaxyBudsDesc: "Premium wireless earbuds with ANC.",
+      
+      // Product titles - Levi's
+      levisJeansTitle: "Levi's 501 Original Jeans",
+      levisJeansDesc: "Iconic straight fit jeans with authentic details.",
+      levisJacketTitle: "Levi's Trucker Jacket",
+      levisJacketDesc: "Classic denim jacket with timeless style.",
       
       // Product titles - Adidas
       adidasUltraboostTitle: "Adidas Ultraboost 22",
@@ -307,8 +297,18 @@ const Home2 = () => {
       specialOffersSubtitle: "احصل على هذه العروض الحصرية قبل انتهائها! استمتع بخصومات خاصة على أفضل منتجاتنا لفترة محدودة فقط. تسوق الآن ووفر كبير على المفضلات لديك.",
       
       // Brands section
-      brandsTitle: "العلامات التجارية المميزة",
-      brandsSubtitle: "تسوق من العلامات التجارية الأكثر ثقة في العالم",
+      brandsTitle: "تسوق حسب العلامة التجارية",
+      brandsSubtitle: "اعثر على علاماتك التجارية المفضلة في مكان واحد",
+      
+      // Brand names
+      nike: "نايك",
+      adidas: "أديداس", 
+      puma: "بوما",
+      apple: "آبل",
+      samsung: "سامسونغ",
+      sony: "سوني",
+      dell: "ديل",
+      levis: "ليفايز",
       
       // CTA section
       ctaTitle: "مستعد لبدء رحلة التسوق؟",
@@ -318,30 +318,82 @@ const Home2 = () => {
       originalPrice: "السعر الأصلي",
       save: "وفر",
       addToCart: "أضف إلى السلة",
+      addComboToCart: "أضف الباقة إلى السلة",
       
       // Cart popup
       addedToCart: "تم الإضافة إلى السلة!",
       continueShopping: "متابعة التسوق",
       viewCart: "عرض السلة",
       
+      // Deal timer
+      dealClosesIn: "ينتهي العرض خلال",
+      hours: "ساعة",
+      
+      // Discount badges
+      percentOff: "% خصم",
+      
       // CTA Features
       freeShipping: "شحن مجاني",
-      bestPrices: "أفضل الأسعار",
-      premiumBrands: "علامات تجارية مميزة",
-      
-      // Combo section
+      bestPrices: "أفضل الأسعار", 
+      premiumBrands: "علامات تجارية مميزة",      // Combo section
+      comboDealsTitle: "عروض الباقات",
+      comboDealsSubtitle: "احصل على المزيد مقابل أقل مع عروض الباقات المختارة خصيصاً! تنسيقات مثالية بأسعار لا تُقاوم.",
+      comboDeal: "عرض باقة",
       techEssentialsTitle: "مجموعة التقنية الأساسية",
       techEssentialsDesc: "هاتف ذكي + سماعات لاسلكية + حافظة هاتف",
       fashionStarterTitle: "مجموعة الأزياء للمبتدئين", 
       fashionStarterDesc: "جينز + تيشيرت + إكسسوارات",
       homeComfortTitle: "مجموعة راحة المنزل",
       homeComfortDesc: "كرسي + مصباح مكتب + تخزين",
+      beautyCareTitle: "أساسيات العناية بالجمال",
+      beautyCareDesc: "مجموعة العناية بالبشرة + مجموعة المكياج + أدوات الجمال",
+      
+      // AutoScrollCarousel products
+      modernSofaChair: "كرسي صوفا عصري",
+      comfyLoungeChair: "كرسي استرخاء مريح",
+      woodenNightstand: "منضدة جانبية خشبية",
+      classicArmchair: "كرسي بذراعين كلاسيكي",
+      minimalistTable: "طاولة بسيطة",
+      elegantBookshelf: "رف كتب أنيق",
+      premiumDesk: "مكتب فاخر",
+      luxuryRecliner: "كرسي استرخاء فاخر",
+      new: "جديد",
       
       // Product titles - Nike
       nikeAirMaxTitle: "نايك إير ماكس 270",
       nikeAirMaxDesc: "حذاء جري مريح بتقنية الوسادة الهوائية القصوى.",
       nikeDriFitTitle: "شورت نايك دراي فيت",
       nikeDriFitDesc: "شورت رياضي قابل للتنفس بتقنية امتصاص الرطوبة.",
+      
+      // Product titles - Sony
+      sonyHeadphonesTitle: "سوني WH-1000XM5",
+      sonyHeadphonesDesc: "سماعات إلغاء الضوضاء الرائدة في الصناعة.",
+      sonyTvTitle: "سوني برافيا X90L",
+      sonyTvDesc: "تلفزيون ذكي 65\" 4K فائق الوضوح مع جوجل تي في.",
+      
+      // Product titles - Dell
+      dellLaptopTitle: "ديل XPS 13 بلس", 
+      dellLaptopDesc: "لابتوب فائق الصغر بشاشة إنفينيتي إيدج.",
+      dellMonitorTitle: "ديل ألترا شارب U2723QE",
+      dellMonitorDesc: "شاشة 27 بوصة 4K USB-C للمحترفين.",
+      
+      // Product titles - Apple
+      iphoneTitle: "آيفون 15 برو",
+      iphoneDesc: "أحدث هواتف آبل الذكية بتصميم التيتانيوم.",
+      macbookTitle: "ماك بوك برو M3",
+      macbookDesc: "لابتوب قوي للمبدعين والمحترفين.",
+      
+      // Product titles - Samsung
+      galaxyPhoneTitle: "جالاكسي S24 ألترا",
+      galaxyPhoneDesc: "هاتف أندرويد رائد بقلم S Pen وميزات الذكاء الاصطناعي.",
+      galaxyBudsTitle: "جالاكسي بادز برو 2",
+      galaxyBudsDesc: "سماعات لاسلكية مميزة بتقنية إلغاء الضوضاء.",
+      
+      // Product titles - Levi's
+      levisJeansTitle: "ليفايز 501 جينز أصلي",
+      levisJeansDesc: "جينز مستقيم أيقوني بتفاصيل أصيلة.",
+      levisJacketTitle: "سترة ليفايز تراكر",
+      levisJacketDesc: "سترة دنيم كلاسيكية بأسلوب خالد.",
       
       // Product titles - Adidas
       adidasUltraboostTitle: "أديداس ألترابوست 22",
@@ -374,8 +426,18 @@ const Home2 = () => {
       specialOffersSubtitle: "תפסו את המבצעים הבלעדיים האלה לפני שהם נגמרים! תהנו מהנחות מיוחדות על המוצרים המובילים שלנו לזמן محدود בלבד. קנו עכשיו וחסכו הרבה על המועדפים עליכם.",
       
       // Brands section
-      brandsTitle: "מותגים מובילים",
-      brandsSubtitle: "קנו מהמותגים הכי מהימנים בעולם",
+      brandsTitle: "קנייה לפי מותג",
+      brandsSubtitle: "מצאו את המותגים המועדפים עליכם במקום אחד",
+      
+      // Brand names
+      nike: "נייקי",
+      adidas: "אדידס", 
+      puma: "פומה",
+      apple: "אפל",
+      samsung: "סמסונג",
+      sony: "סוני",
+      dell: "דל",
+      levis: "ליוויס",
       
       // CTA section
       ctaTitle: "מוכנים להתחיל את מסע הקנייה?",
@@ -385,11 +447,19 @@ const Home2 = () => {
       originalPrice: "מחיר מקורי",
       save: "חסכו",
       addToCart: "הוסף לעגלה",
+      addComboToCart: "הוסף חבילה לעגלה",
       
       // Cart popup
       addedToCart: "נוסף לעגלה!",
       continueShopping: "המשך קנייה", 
       viewCart: "צפה בעגלה",
+      
+      // Deal timer
+      dealClosesIn: "המבצע נסגר תוך",
+      hours: "שעות",
+      
+      // Discount badges  
+      percentOff: "% הנחה",
       
       // CTA Features
       freeShipping: "משלוח חינם",
@@ -397,18 +467,64 @@ const Home2 = () => {
       premiumBrands: "מותגים מובילים",
       
       // Combo section
+      comboDealsTitle: "חבילות מיוחדות",
+      comboDealsSubtitle: "קבל יותר במחיר נמוך יותר עם חבילות מיוחדות! שילובים מושלמים במחירים בלתי ניתנים לביטול.",
+      comboDeal: "חבילה מיוחדת",
       techEssentialsTitle: "חבילת טכנולוגיה בסיסית",
       techEssentialsDesc: "סמארטפון + אוזניות אלחוטיות + כיסוי טלפון",
       fashionStarterTitle: "חבילת אופנה למתחילים",
       fashionStarterDesc: "ג'ינס + חולצה + אביזרים",
       homeComfortTitle: "חבילת נוחות הבית",
       homeComfortDesc: "כיסא + מנורת שולחן + אחסון",
+      beautyCareTitle: "יסודות טיפוח יופי",
+      beautyCareDesc: "סט טיפוח עור + ערכת איפור + כלי יופי",
+      
+      // AutoScrollCarousel products
+      modernSofaChair: "כיסא ספה מודרני",
+      comfyLoungeChair: "כיסא טרקלין נוח",
+      woodenNightstand: "שידת לילה מעץ",
+      classicArmchair: "כורסה קלאסית",
+      minimalistTable: "שולחן מינימליסטי",
+      elegantBookshelf: "כוננית ספרים אלגנטית",
+      premiumDesk: "שולחן עבודה פרימיום",
+      luxuryRecliner: "כורסת נוח יוקרתית",
+      new: "חדש",
       
       // Product titles - Nike
       nikeAirMaxTitle: "נייקי אייר מקס 270",
       nikeAirMaxDesc: "נעלי ריצה נוחות עם ריפוד אוויר מקסימלי.",
       nikeDriFitTitle: "מכנסיים קצרים נייקי דריי פיט",
       nikeDriFitDesc: "מכנסיים קצרים נושמים עם טכנולוגיית סילוק לחות.",
+      
+      // Product titles - Sony
+      sonyHeadphonesTitle: "סוני WH-1000XM5",
+      sonyHeadphonesDesc: "אוזניות מובילות בביטול רעש.",
+      sonyTvTitle: "סוני ברביה X90L",
+      sonyTvDesc: "טלוויזיה חכמה 65\" 4K עם גוגל TV.",
+      
+      // Product titles - Dell
+      dellLaptopTitle: "דל XPS 13 פלוס", 
+      dellLaptopDesc: "מחשב נייד קומפקטי עם מסך אינפיניטי אדג'.",
+      dellMonitorTitle: "דל אולטרה שארפ U2723QE",
+      dellMonitorDesc: "צג 27 אינץ' 4K USB-C למקצוענים.",
+      
+      // Product titles - Apple
+      iphoneTitle: "אייפון 15 פרו",
+      iphoneDesc: "הסמארטפון החדש של אפל בעיצוב טיטניום.",
+      macbookTitle: "מקבוק פרו M3",
+      macbookDesc: "מחשב נייד עוצמתי ליוצרים ואנשי מקצוע.",
+      
+      // Product titles - Samsung
+      galaxyPhoneTitle: "גלקסי S24 אולטרה",
+      galaxyPhoneDesc: "טלפון אנדרואיד מוביל עם עט S Pen ובינה מלאכותית.",
+      galaxyBudsTitle: "גלקסי באדס פרו 2",
+      galaxyBudsDesc: "אוזניות אלחוטיות מובילות עם ביטול רעש.",
+      
+      // Product titles - Levi's
+      levisJeansTitle: "ליוויס 501 ג'ינס מקורי",
+      levisJeansDesc: "ג'ינס ישר איקוני עם פרטים אותנטיים.",
+      levisJacketTitle: "מעיל ליוויס טראקר",
+      levisJacketDesc: "מעיל ג'ינס קלאסי בסגנון נצחי.",
       
       // Product titles - Adidas
       adidasUltraboostTitle: "אדידס אולטרהבוסט 22", 
@@ -426,7 +542,9 @@ const Home2 = () => {
 
   // Translation function with dot notation support
   const t = (key) => {
-    if (!translations || !currentLangCode) return key;
+    if (!translations || !currentLangCode) {
+      return key;
+    }
     
     // Handle nested object keys like 'testimonial1.name'
     const keys = key.split('.');
@@ -449,6 +567,88 @@ const Home2 = () => {
     return value || key;
   };
 
+  // Helper function to get translated brand name
+  const getBrandName = (brand) => {
+    const brandKey = brand.toLowerCase().replace("'s", "").replace(" ", "");
+    return t(brandKey) || brand;
+  };
+
+  // Sample products for each brand
+  const getBrandProducts = () => ({
+    Nike: [
+      { img: nike1Img, title: t('nikeAirMaxTitle'), desc: t('nikeAirMaxDesc'), price: 129.99, originalPrice: 159.99 },
+      { img: nike2Img, title: t('nikeDriFitTitle'), desc: t('nikeDriFitDesc'), price: 34.99, originalPrice: 44.99 }
+    ],
+    Adidas: [
+      { img: adidas1Img, title: t('adidasUltraboostTitle'), desc: t('adidasUltraboostDesc'), price: 179.99, originalPrice: 199.99 },
+      { img: adidas2Img, title: t('adidasEssentialsTitle'), desc: t('adidasEssentialsDesc'), price: 24.99, originalPrice: 29.99 }
+    ],
+    Puma: [
+      { img: puma1Img, title: t('pumaHoodieTitle'), desc: t('pumaHoodieDesc'), price: 54.99, originalPrice: 69.99 },
+      { img: puma2Img, title: t('pumaCapTitle'), desc: t('pumaCapDesc'), price: 19.99, originalPrice: 24.99 }
+    ],
+    Apple: [
+      { img: apple1Img, title: t('iphoneTitle'), desc: t('iphoneDesc'), price: 999.99, originalPrice: 1099.99 },
+      { img: apple2Img, title: t('macbookTitle'), desc: t('macbookDesc'), price: 1599.99, originalPrice: 1799.99 }
+    ],
+    Samsung: [
+      { img: samsung1Img, title: t('galaxyPhoneTitle'), desc: t('galaxyPhoneDesc'), price: 1199.99, originalPrice: 1299.99 },
+      { img: samsung2Img, title: t('galaxyBudsTitle'), desc: t('galaxyBudsDesc'), price: 199.99, originalPrice: 229.99 }
+    ],
+    Sony: [
+      { img: sony1Img, title: t('sonyHeadphonesTitle'), desc: t('sonyHeadphonesDesc'), price: 349.99, originalPrice: 399.99 },
+      { img: sony2Img, title: t('sonyTvTitle'), desc: t('sonyTvDesc'), price: 1399.99, originalPrice: 1599.99 }
+    ],
+    Dell: [
+      { img: dell1Img, title: t('dellLaptopTitle'), desc: t('dellLaptopDesc'), price: 1099.99, originalPrice: 1299.99 },
+      { img: dell2Img, title: t('dellMonitorTitle'), desc: t('dellMonitorDesc'), price: 549.99, originalPrice: 649.99 }
+    ],
+    "Levi's": [
+      { img: levis1Img, title: t('levisJeansTitle'), desc: t('levisJeansDesc'), price: 79.99, originalPrice: 99.99 },
+      { img: levis2Img, title: t('levisJacketTitle'), desc: t('levisJacketDesc'), price: 89.99, originalPrice: 109.99 }
+    ]
+  });
+
+  // Combo deals data
+  const getCombos = () => [
+    {
+      id: 'tech-essentials',
+      title: t('techEssentialsTitle'),
+      desc: t('techEssentialsDesc'),
+      price: 899.99,
+      originalPrice: 1199.99,
+      savings: 300,
+      img: apple1Img
+    },
+    {
+      id: 'fashion-starter',
+      title: t('fashionStarterTitle'),
+      desc: t('fashionStarterDesc'),
+      price: 149.99,
+      originalPrice: 214.99,
+      savings: 65,
+      img: levis1Img
+    },
+    {
+      id: 'home-kitchen-bundle',
+      title: t('homeComfortTitle'),
+      desc: t('homeComfortDesc'),
+      price: 199.99,
+      originalPrice: 307.99,
+      savings: 108,
+      img: chair
+    },
+    {
+      id: 'beauty-care-essentials',
+      title: t('beautyCareTitle'),
+      desc: t('beautyCareDesc'),
+      price: 89.99,
+      originalPrice: 149.99,
+      savings: 60,
+      img: beauty
+    }
+  ];
+
   // Language functionality
   useEffect(() => {
     // Load saved language preference
@@ -460,7 +660,7 @@ const Home2 = () => {
   useEffect(() => {
     // Listen for language change events from Header
     const handleLanguageChange = (event) => {
-      const newLangCode = event.detail.langCode;
+      const newLangCode = event.detail.code; // Fixed: was event.detail.langCode
       setCurrentLangCode(newLangCode);
       setIsRTL(newLangCode === 'ar' || newLangCode === 'he');
       localStorage.setItem('selectedLanguage', newLangCode);
@@ -471,7 +671,7 @@ const Home2 = () => {
   }, []);
 
   return (
-    <div className={`min-h-screen w-full overflow-x-hidden transition-colors duration-300 ${isDarkMode ? 'bg-gray-900' : 'bg-white'} ${isRTL ? 'rtl' : 'ltr'}`} dir={isRTL ? 'rtl' : 'ltr'}>
+    <div className={`min-h-screen w-full overflow-x-hidden transition-colors duration-300 ${isDarkMode ? 'bg-gray-900' : 'bg-white'} ${isRTL ? 'rtl text-right' : 'ltr text-left'}`} dir={isRTL ? 'rtl' : 'ltr'}>
       <Header />
 
       {/* Hero Section */}
@@ -516,15 +716,15 @@ const Home2 = () => {
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#B16B6B] mb-4">{t('productCollectionsTitle')}</h2>
           <p className="text-lg text-gray-700 mb-12">{t('productCollectionsSubtitle')}</p>
-          <AutoScrollCarousel />
+          <AutoScrollCarousel t={t} />
         </div>
       </section>
 
       {/* Shop by Brand Section */}
       <section className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-6xl mx-auto text-center overflow-x-hidden">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#B16B6B] mb-2">Shop by Brand</h2>
-          <p className="text-lg text-gray-700 mb-8">Find your favorite brands in one place</p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#B16B6B] mb-2">{t('brandsTitle')}</h2>
+          <p className="text-lg text-gray-700 mb-8">{t('brandsSubtitle')}</p>
           
           {/* Brand Filter Buttons */}
           <div className="flex flex-wrap justify-center gap-3 mb-8">
@@ -538,7 +738,7 @@ const Home2 = () => {
                     : 'bg-[#f6eaea] text-[#B16B6B] hover:bg-[#ecd6d6]'
                 }`}
               >
-                {brand}
+                {getBrandName(brand)}
               </button>
             ))}
           </div>
@@ -622,7 +822,7 @@ const Home2 = () => {
                         onClick={() => addToCart(product, selectedBrand)}
                         className="w-full bg-[#B16B6B] hover:bg-[#914848] text-white px-4 py-2.5 rounded-lg font-semibold shadow-sm hover:shadow-md transition-all duration-200 text-sm"
                       >
-                        Add to Cart
+                        {t('addToCart')}
                       </button>
                     </div>
                   </div>
@@ -645,19 +845,19 @@ const Home2 = () => {
           {/* Right: 2x2 Image Grid */}
           <div className="flex-[2] grid grid-cols-1 sm:grid-cols-2 gap-8">
             <div className="rounded-2xl overflow-hidden shadow-lg relative">
-              <span className="absolute top-4 right-4 bg-[#B16B6B] text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow">Deal closes in 12h</span>
+              <span className="absolute top-4 right-4 bg-[#B16B6B] text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow">{t('dealClosesIn')} 12{t('hours')}</span>
               <img src={dis1Img} alt="Limited Offer 1" className="w-full h-64 object-cover" />
             </div>
             <div className="rounded-2xl overflow-hidden shadow-lg relative">
-              <span className="absolute top-4 right-4 bg-[#B16B6B] text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow">Deal closes in 8h</span>
+              <span className="absolute top-4 right-4 bg-[#B16B6B] text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow">{t('dealClosesIn')} 8{t('hours')}</span>
               <img src={dis2Img} alt="Limited Offer 2" className="w-full h-64 object-cover" />
             </div>
             <div className="rounded-2xl overflow-hidden shadow-lg relative">
-              <span className="absolute top-4 right-4 bg-[#B16B6B] text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow">Deal closes in 5h</span>
+              <span className="absolute top-4 right-4 bg-[#B16B6B] text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow">{t('dealClosesIn')} 5{t('hours')}</span>
               <img src={dis3Img} alt="Limited Offer 3" className="w-full h-64 object-cover" />
             </div>
             <div className="rounded-2xl overflow-hidden shadow-lg relative">
-              <span className="absolute top-4 right-4 bg-[#B16B6B] text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow">Deal closes in 2h</span>
+              <span className="absolute top-4 right-4 bg-[#B16B6B] text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow">{t('dealClosesIn')} 2{t('hours')}</span>
               <img src={dis4Img} alt="Limited Offer 4" className="w-full h-64 object-cover" />
             </div>
           </div>
@@ -668,8 +868,8 @@ const Home2 = () => {
       <section className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#B16B6B] mb-4">Combo Deals</h2>
-            <p className="text-lg text-gray-700 max-w-2xl mx-auto">Get more for less with our specially curated combo deals! Perfect pairings at unbeatable prices.</p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#B16B6B] mb-4">{t('comboDealsTitle')}</h2>
+            <p className="text-lg text-gray-700 max-w-2xl mx-auto">{t('comboDealsSubtitle')}</p>
           </div>
           
           {/* Combo Deal Cards Grid */}
@@ -679,27 +879,27 @@ const Home2 = () => {
               <div className="relative">
                 <img src={apple1Img} alt="Tech Essentials Combo" className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
                 <div className="absolute top-3 left-3">
-                  <span className="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">25% OFF</span>
+                  <span className="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">25{t('percentOff')}</span>
                 </div>
                 <div className="absolute top-3 right-3">
-                  <span className="bg-[#B16B6B] text-white text-xs font-bold px-2 py-1 rounded-full">Combo Deal</span>
+                  <span className="bg-[#B16B6B] text-white text-xs font-bold px-2 py-1 rounded-full">{t('comboDeal')}</span>
                 </div>
               </div>
               <div className="p-4">
-                <h3 className="font-bold text-gray-800 text-lg mb-2">Tech Essentials Combo</h3>
-                <p className="text-sm text-gray-600 mb-3">Smartphone + Earbuds + Phone Case</p>
+                <h3 className="font-bold text-gray-800 text-lg mb-2">{t('techEssentialsTitle')}</h3>
+                <p className="text-sm text-gray-600 mb-3">{t('techEssentialsDesc')}</p>
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <span className="text-[#B16B6B] font-bold text-xl">$899.99</span>
                     <span className="text-gray-400 line-through text-sm ml-2">$1,199.99</span>
                   </div>
-                  <span className="text-green-600 text-sm font-semibold">Save $300</span>
+                  <span className="text-green-600 text-sm font-semibold">{t('save')} $300</span>
                 </div>
                 <button 
                   onClick={() => addComboToCart(getCombos()[0])}
                   className="w-full bg-[#B16B6B] hover:bg-[#914848] text-white py-2.5 rounded-lg font-semibold transition-colors"
                 >
-                  Add Combo to Cart
+                  {t('addComboToCart')}
                 </button>
               </div>
             </div>
@@ -709,27 +909,27 @@ const Home2 = () => {
               <div className="relative">
                 <img src={levis1Img} alt="Fashion Starter Combo" className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
                 <div className="absolute top-3 left-3">
-                  <span className="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">30% OFF</span>
+                  <span className="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">30{t('percentOff')}</span>
                 </div>
                 <div className="absolute top-3 right-3">
-                  <span className="bg-[#B16B6B] text-white text-xs font-bold px-2 py-1 rounded-full">Combo Deal</span>
+                  <span className="bg-[#B16B6B] text-white text-xs font-bold px-2 py-1 rounded-full">{t('comboDeal')}</span>
                 </div>
               </div>
               <div className="p-4">
-                <h3 className="font-bold text-gray-800 text-lg mb-2">Fashion Starter Combo</h3>
-                <p className="text-sm text-gray-600 mb-3">Jeans + T-Shirt + Sneakers + Belt</p>
+                <h3 className="font-bold text-gray-800 text-lg mb-2">{t('fashionStarterTitle')}</h3>
+                <p className="text-sm text-gray-600 mb-3">{t('fashionStarterDesc')}</p>
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <span className="text-[#B16B6B] font-bold text-xl">$149.99</span>
                     <span className="text-gray-400 line-through text-sm ml-2">$214.99</span>
                   </div>
-                  <span className="text-green-600 text-sm font-semibold">Save $65</span>
+                  <span className="text-green-600 text-sm font-semibold">{t('save')} $65</span>
                 </div>
                 <button 
                   onClick={() => addComboToCart(getCombos()[1])}
                   className="w-full bg-[#B16B6B] hover:bg-[#914848] text-white py-2.5 rounded-lg font-semibold transition-colors"
                 >
-                  Add Combo to Cart
+                  {t('addComboToCart')}
                 </button>
               </div>
             </div>
@@ -739,27 +939,27 @@ const Home2 = () => {
               <div className="relative">
                 <img src={chair} alt="Home & Kitchen Bundle" className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
                 <div className="absolute top-3 left-3">
-                  <span className="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">35% OFF</span>
+                  <span className="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">35{t('percentOff')}</span>
                 </div>
                 <div className="absolute top-3 right-3">
-                  <span className="bg-[#B16B6B] text-white text-xs font-bold px-2 py-1 rounded-full">Combo Deal</span>
+                  <span className="bg-[#B16B6B] text-white text-xs font-bold px-2 py-1 rounded-full">{t('comboDeal')}</span>
                 </div>
               </div>
               <div className="p-4">
-                <h3 className="font-bold text-gray-800 text-lg mb-2">Home & Kitchen Bundle</h3>
-                <p className="text-sm text-gray-600 mb-3">Blender + Coffee Maker + Cookware Set</p>
+                <h3 className="font-bold text-gray-800 text-lg mb-2">{t('homeComfortTitle')}</h3>
+                <p className="text-sm text-gray-600 mb-3">{t('homeComfortDesc')}</p>
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <span className="text-[#B16B6B] font-bold text-xl">$199.99</span>
                     <span className="text-gray-400 line-through text-sm ml-2">$307.99</span>
                   </div>
-                  <span className="text-green-600 text-sm font-semibold">Save $108</span>
+                  <span className="text-green-600 text-sm font-semibold">{t('save')} $108</span>
                 </div>
                 <button 
                   onClick={() => addComboToCart(getCombos()[2])}
                   className="w-full bg-[#B16B6B] hover:bg-[#914848] text-white py-2.5 rounded-lg font-semibold transition-colors"
                 >
-                  Add Combo to Cart
+                  {t('addComboToCart')}
                 </button>
               </div>
             </div>
@@ -769,27 +969,27 @@ const Home2 = () => {
               <div className="relative">
                 <img src={beauty} alt="Beauty Care Essentials" className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
                 <div className="absolute top-3 left-3">
-                  <span className="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">40% OFF</span>
+                  <span className="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">40{t('percentOff')}</span>
                 </div>
                 <div className="absolute top-3 right-3">
-                  <span className="bg-[#B16B6B] text-white text-xs font-bold px-2 py-1 rounded-full">Combo Deal</span>
+                  <span className="bg-[#B16B6B] text-white text-xs font-bold px-2 py-1 rounded-full">{t('comboDeal')}</span>
                 </div>
               </div>
               <div className="p-4">
-                <h3 className="font-bold text-gray-800 text-lg mb-2">Beauty Care Essentials</h3>
-                <p className="text-sm text-gray-600 mb-3">Skincare Set + Makeup Kit + Beauty Tools</p>
+                <h3 className="font-bold text-gray-800 text-lg mb-2">{t('beautyCareTitle')}</h3>
+                <p className="text-sm text-gray-600 mb-3">{t('beautyCareDesc')}</p>
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <span className="text-[#B16B6B] font-bold text-xl">$89.99</span>
                     <span className="text-gray-400 line-through text-sm ml-2">$149.99</span>
                   </div>
-                  <span className="text-green-600 text-sm font-semibold">Save $60</span>
+                  <span className="text-green-600 text-sm font-semibold">{t('save')} $60</span>
                 </div>
                 <button 
                   onClick={() => addComboToCart(getCombos()[3])}
                   className="w-full bg-[#B16B6B] hover:bg-[#914848] text-white py-2.5 rounded-lg font-semibold transition-colors"
                 >
-                  Add Combo to Cart
+                  {t('addComboToCart')}
                 </button>
               </div>
             </div>

@@ -10,59 +10,59 @@ import trainer3 from '../assets/bookshelf.jpg';
 import trainer4 from '../assets/desk.jpg';
 import coachImg from '../assets/recliner.jpg';
 
-const products = [
+const getProducts = (t) => [
   {
     img: service1Img,
-    title: "Modern Sofa Chair",
+    title: t('modernSofaChair'),
     price: "₹3,499",
     oldPrice: "₹4,399",
     discount: "20% OFF",
   },
   {
     img: service2Img,
-    title: "Comfy Lounge Chair",
+    title: t('comfyLoungeChair'),
     price: "₹2,199",
     oldPrice: "₹2,599",
     discount: "15% OFF",
   },
   {
     img: service3Img,
-    title: "Wooden Nightstand",
+    title: t('woodenNightstand'),
     price: "₹1,499",
     oldPrice: "₹1,699",
     discount: "10% OFF",
   },
   {
     img: trainer1,
-    title: "Classic Armchair",
+    title: t('classicArmchair'),
     price: "₹2,999",
     oldPrice: "₹3,999",
     discount: "25% OFF",
   },
   {
     img: trainer2,
-    title: "Minimalist Table",
+    title: t('minimalistTable'),
     price: "₹1,899",
     oldPrice: "₹2,299",
     discount: "18% OFF",
   },
   {
     img: trainer3,
-    title: "Elegant Bookshelf",
+    title: t('elegantBookshelf'),
     price: "₹2,499",
     oldPrice: "₹2,849",
     discount: "12% OFF",
   },
   {
     img: trainer4,
-    title: "Premium Desk",
+    title: t('premiumDesk'),
     price: "₹3,799",
     oldPrice: "₹4,899",
     discount: "22% OFF",
   },
   {
     img: coachImg,
-    title: "Luxury Recliner",
+    title: t('luxuryRecliner'),
     price: "₹5,499",
     oldPrice: "₹7,899",
     discount: "30% OFF",
@@ -73,8 +73,9 @@ const CARD_WIDTH = 288; // px (w-72)
 const CARD_GAP = 32; // px (gap-8)
 const TOTAL_CARD_WIDTH = CARD_WIDTH + CARD_GAP;
 
-export default function AutoScrollCarousel() {
+export default function AutoScrollCarousel({ t }) {
   const [isHovered, setIsHovered] = useState(false);
+  const products = getProducts(t);
   const [offset, setOffset] = useState(-products.length * TOTAL_CARD_WIDTH);
   const animationRef = useRef();
 
@@ -131,7 +132,7 @@ export default function AutoScrollCarousel() {
             </div>
             <div className="p-4 flex flex-col w-full">
               <div className="flex items-center gap-2 mb-2">
-                <span className="bg-[#B16B6B] text-white text-xs font-bold px-2 py-1 rounded">New</span>
+                <span className="bg-[#B16B6B] text-white text-xs font-bold px-2 py-1 rounded">{t('new')}</span>
                 <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-1 rounded">{product.discount}</span>
               </div>
               <h3 className="font-semibold text-lg text-center mb-1">{product.title}</h3>
@@ -139,7 +140,7 @@ export default function AutoScrollCarousel() {
                 <span className="text-[#B16B6B] font-bold text-lg">{product.price}</span>
                 <span className="text-gray-400 line-through text-base">{product.oldPrice}</span>
               </div>
-              <button className="mt-auto bg-[#B16B6B] text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-[#a05555] transition w-full">Add to Cart</button>
+              <button className="mt-auto bg-[#B16B6B] text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-[#a05555] transition w-full">{t('addToCart')}</button>
             </div>
           </div>
         ))}
