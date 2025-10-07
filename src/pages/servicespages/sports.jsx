@@ -618,6 +618,41 @@ const SleepTherapy = () => {
     });
   }, []);
 
+  // Scroll to top on component mount (when page loads)
+  useEffect(() => {
+    // Use a small timeout to ensure the page is fully rendered
+    const timer = setTimeout(() => {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'instant'
+      });
+    }, 100);
+    
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Also scroll to top whenever the component remounts or location changes
+  useEffect(() => {
+    const handleRouteChange = () => {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'instant'
+      });
+    };
+    
+    // Immediate scroll on mount
+    handleRouteChange();
+    
+    // Listen for route changes (optional, but can help)
+    window.addEventListener('popstate', handleRouteChange);
+    
+    return () => {
+      window.removeEventListener('popstate', handleRouteChange);
+    };
+  }, []);
+
   const benefits = translations[currentLanguage]?.benefits || translations.en.benefits;
 
   const programs = translations[currentLanguage]?.programs || translations.en.programs;

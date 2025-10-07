@@ -7,11 +7,292 @@ import formSection from "../assets/formSection.jpg";
 import getInTouchVideo from "../assets/getInTouch.mp4";
 import globe from "../assets/globe.jpeg";
 
+// Translation objects
+const translations = {
+  en: {
+    // Hero section
+    heroTitle: "Contact Customer Support",
+    heroSubtitle: "Need help with your order, have a question about our products, or want to get in touch with our e-commerce team? We're here to help you 7 days a week.",
+    
+    // Contact cards
+    customerSupport: "Customer Support",
+    customerSupportDesc: "Call us for help with orders, returns, shipping, or product questions. Our support team is available 7 days a week, 8 AM to 10 PM EST.",
+    emailUs: "Email Us",
+    emailUsDesc: "Email us for order support, business inquiries, or partnership opportunities. We respond within 24 hours.",
+    headOffice: "Head Office",
+    headOfficeDesc: "Visit our headquarters for business meetings or to learn more about our company. Please schedule an appointment in advance.",
+    headOfficeLocation: "EcomShop HQ, New York",
+    
+    // Get in touch form
+    getInTouch: "Get In Touch",
+    name: "Name",
+    orderNumber: "Order Number (optional)",
+    email: "Email",
+    phone: "Phone (optional)",
+    message: "Message",
+    enterYourName: "Enter your name",
+    ifContactingAboutOrder: "If contacting about an order",
+    enterYourEmail: "Enter your email address",
+    enterYourPhone: "Enter your phone number",
+    howCanWeHelp: "How can we help you? (e.g. order issue, return, product question, business inquiry)",
+    sendMessage: "Send Message",
+    messageSentSuccess: "Message sent successfully! We'll get back to you soon.",
+    
+    // Find us section
+    findUs: "Find Us",
+    businessHours: "Business Hours",
+    mondayFriday: "Monday - Friday",
+    saturday: "Saturday",
+    sunday: "Sunday",
+    closed: "Closed",
+    gettingHere: "Getting Here",
+    subwayTrains: "Subway: 4, 5, 6 trains",
+    busRoutes: "Bus: M1, M2, M3",
+    parkingAvailable: "Parking available",
+    contactInfo: "Contact Info",
+    wellnessCenterNYC: "Wellness Center NYC",
+    
+    // FAQ section
+    faqTitle: "Frequently Asked Questions",
+    faq1Question: "How can I check my order status?",
+    faq1Answer: "You can track your order status by logging into your account and visiting the \"My Orders\" section. You'll also receive email updates as your order is processed and shipped.",
+    faq2Question: "What are your shipping options and delivery times?",
+    faq2Answer: "{t('faq2Answer')}",
+    faq3Question: "How do I return an item or get a refund?",
+    faq3Answer: "You can start a return or request a refund within 30 days of delivery. Visit our Returns Center or contact support for step-by-step instructions. Refunds are processed within 3-5 business days after we receive your return.",
+    faq4Question: "What payment methods do you accept? Is my information secure?",
+    faq4Answer: "We accept all major credit/debit cards, PayPal, and other secure payment options. Your information is encrypted and protected by industry-standard security protocols.",
+    faq5Question: "How do I create an account or subscribe to your newsletter?",
+    faq5Answer: "You can create an account during checkout or by clicking \"Sign Up\" at the top of our site. To get exclusive deals and updates, subscribe to our newsletter at the bottom of any page.",
+    
+    // Newsletter section
+    stayConnectedTitle: "Stay Connected & Save",
+    stayConnectedDesc: "Join our e-commerce community for exclusive discounts, product launches, and shopping tips delivered straight to your inbox. Sign up and get 10% off your first order!",
+    fullName: "Full Name",
+    emailAddress: "Email Address",
+    agreeToReceive: "I agree to receive wellness updates and special offers",
+    subscribeToNewsletter: "Subscribe to Newsletter",
+    messageSent: "Message sent!",
+    
+    // Contact details
+    phoneNumber: "(+1) 800-555-ECOM",
+    emailSupport: "support@ecomshop.com",
+    phoneContact: "(+1) 555-123-4567",
+    emailContact: "hello@wellness.com",
+    
+    // Business hours
+    mondayFridayHours: "9:00 AM - 6:00 PM",
+    saturdayHours: "10:00 AM - 4:00 PM",
+    
+    // Accessibility
+    altContactForm: "Contact Form Section",
+    altWellnessGlobe: "Wellness Globe",
+    altMapLocation: "Wellness Center NYC Location"
+  },
+  
+  ar: {
+    // Hero section
+    heroTitle: "اتصل بخدمة العملاء",
+    heroSubtitle: "هل تحتاج مساعدة في طلبك، أو لديك سؤال حول منتجاتنا، أو تريد التواصل مع فريق التجارة الإلكترونية لدينا؟ نحن هنا لمساعدتك 7 أيام في الأسبوع.",
+    
+    // Contact cards
+    customerSupport: "خدمة العملاء",
+    customerSupportDesc: "اتصل بنا للحصول على المساعدة في الطلبات والمرتجعات والشحن أو أسئلة المنتجات. فريق الدعم متاح 7 أيام في الأسبوع، من 8 صباحاً إلى 10 مساءً بالتوقيت الشرقي.",
+    emailUs: "راسلنا بالبريد الإلكتروني",
+    emailUsDesc: "راسلنا بالبريد الإلكتروني للحصول على دعم الطلبات أو استفسارات العمل أو فرص الشراكة. نحن نرد خلال 24 ساعة.",
+    headOffice: "المكتب الرئيسي",
+    headOfficeDesc: "قم بزيارة مقرنا الرئيسي للاجتماعات التجارية أو لمعرفة المزيد عن شركتنا. يرجى تحديد موعد مسبقاً.",
+    headOfficeLocation: "مقر متجر إي كوم، نيويورك",
+    
+    // Get in touch form
+    getInTouch: "تواصل معنا",
+    name: "الاسم",
+    orderNumber: "رقم الطلب (اختياري)",
+    email: "البريد الإلكتروني",
+    phone: "الهاتف (اختياري)",
+    message: "الرسالة",
+    enterYourName: "أدخل اسمك",
+    ifContactingAboutOrder: "إذا كنت تتواصل بخصوص طلب",
+    enterYourEmail: "أدخل عنوان بريدك الإلكتروني",
+    enterYourPhone: "أدخل رقم هاتفك",
+    howCanWeHelp: "كيف يمكننا مساعدتك؟ (مثال: مشكلة في الطلب، إرجاع، سؤال عن منتج، استفسار تجاري)",
+    sendMessage: "إرسال الرسالة",
+    messageSentSuccess: "تم إرسال الرسالة بنجاح! سنتواصل معك قريباً.",
+    
+    // Find us section
+    findUs: "اعثر علينا",
+    businessHours: "ساعات العمل",
+    mondayFriday: "الإثنين - الجمعة",
+    saturday: "السبت",
+    sunday: "الأحد",
+    closed: "مغلق",
+    gettingHere: "الوصول إلينا",
+    subwayTrains: "المترو: خطوط 4، 5، 6",
+    busRoutes: "الحافلة: M1، M2، M3",
+    parkingAvailable: "موقف سيارات متاح",
+    contactInfo: "معلومات الاتصال",
+    wellnessCenterNYC: "مركز العافية نيويورك",
+    
+    // FAQ section
+    faqTitle: "الأسئلة الشائعة",
+    faq1Question: "كيف يمكنني التحقق من حالة طلبي؟",
+    faq1Answer: "يمكنك تتبع حالة طلبك عن طريق تسجيل الدخول إلى حسابك وزيارة قسم \"طلباتي\". ستتلقى أيضاً تحديثات بالبريد الإلكتروني أثناء معالجة وشحن طلبك.",
+    faq2Question: "ما هي خيارات الشحن وأوقات التسليم؟",
+    faq2Answer: "نقدم الشحن العادي والسريع والسريع جداً. تختلف أوقات التسليم حسب الموقع وطريقة الشحن، لكن معظم الطلبات تصل خلال 2-7 أيام عمل. ستشاهد جميع الخيارات عند الدفع.",
+    faq3Question: "كيف يمكنني إرجاع عنصر أو الحصول على استرداد؟",
+    faq3Answer: "يمكنك بدء عملية إرجاع أو طلب استرداد خلال 30 يوماً من التسليم. قم بزيارة مركز الإرجاع أو اتصل بالدعم للحصول على تعليمات خطوة بخطوة. يتم معالجة الاسترداد خلال 3-5 أيام عمل بعد استلام إرجاعك.",
+    faq4Question: "ما طرق الدفع التي تقبلونها؟ هل معلوماتي آمنة؟",
+    faq4Answer: "نقبل جميع بطاقات الائتمان/الخصم الرئيسية وPayPal وخيارات الدفع الآمنة الأخرى. معلوماتك مشفرة ومحمية ببروتوكولات الأمان المعيارية في الصناعة.",
+    faq5Question: "كيف يمكنني إنشاء حساب أو الاشتراك في النشرة الإخبارية؟",
+    faq5Answer: "يمكنك إنشاء حساب أثناء الدفع أو بالنقر على \"تسجيل\" في أعلى موقعنا. للحصول على صفقات وتحديثات حصرية، اشترك في نشرتنا الإخبارية في أسفل أي صفحة.",
+    
+    // Newsletter section
+    stayConnectedTitle: "ابق متصلاً ووفر",
+    stayConnectedDesc: "انضم إلى مجتمع التجارة الإلكترونية للحصول على خصومات حصرية وإطلاق المنتجات ونصائح التسوق التي تُسلم مباشرة إلى صندوق بريدك. سجل واحصل على خصم 10% على طلبك الأول!",
+    fullName: "الاسم الكامل",
+    emailAddress: "عنوان البريد الإلكتروني",
+    agreeToReceive: "أوافق على تلقي تحديثات العافية والعروض الخاصة",
+    subscribeToNewsletter: "اشترك في النشرة الإخبارية",
+    messageSent: "تم إرسال الرسالة!",
+    
+    // Contact details
+    phoneNumber: "(+1) 800-555-ECOM",
+    emailSupport: "support@ecomshop.com",
+    phoneContact: "(+1) 555-123-4567",
+    emailContact: "hello@wellness.com",
+    
+    // Business hours
+    mondayFridayHours: "9:00 ص - 6:00 م",
+    saturdayHours: "10:00 ص - 4:00 م",
+    
+    // Accessibility
+    altContactForm: "قسم نموذج الاتصال",
+    altWellnessGlobe: "كرة العافية الأرضية",
+    altMapLocation: "موقع مركز العافية نيويورك"
+  },
+  
+  he: {
+    // Hero section
+    heroTitle: "צור קשר עם שירות הלקוחות",
+    heroSubtitle: "זקוק לעזרה עם ההזמנה, יש לך שאלה על המוצרים שלנו, או רוצה ליצור קשר עם צוות המסחר האלקטרוני שלנו? אנחנו כאן לעזור לך 7 ימים בשבוע.",
+    
+    // Contact cards
+    customerSupport: "שירות לקוחות",
+    customerSupportDesc: "התקשר אלינו לעזרה עם הזמנות, החזרות, משלוח או שאלות על מוצרים. צוות התמיכה שלנו זמין 7 ימים בשבוע, 8 בבוקר עד 10 בערב EST.",
+    emailUs: "שלח לנו אימייל",
+    emailUsDesc: "שלח לנו אימייל לתמיכה בהזמנות, פניות עסקיות או הזדמנויות שותפות. אנו מגיבים תוך 24 שעות.",
+    headOffice: "המשרד הראשי",
+    headOfficeDesc: "בקר במטה שלנו לפגישות עסקיות או כדי ללמוד עוד על החברה שלנו. אנא קבע פגישה מראש.",
+    headOfficeLocation: "מטה אי-קום שופ, ניו יורק",
+    
+    // Get in touch form
+    getInTouch: "צור קשר",
+    name: "שם",
+    orderNumber: "מספר הזמנה (אופציונלי)",
+    email: "אימייל",
+    phone: "טלפון (אופציונלי)",
+    message: "הודעה",
+    enterYourName: "הזן את שמך",
+    ifContactingAboutOrder: "אם פונה בקשר להזמנה",
+    enterYourEmail: "הזן את כתובת האימייל שלך",
+    enterYourPhone: "הזן את מספר הטלפון שלך",
+    howCanWeHelp: "איך נוכל לעזור לך? (לדוגמה: בעיה בהזמנה, החזרה, שאלה על מוצר, פנייה עסקית)",
+    sendMessage: "שלח הודעה",
+    messageSentSuccess: "ההודעה נשלחה בהצלחה! ניצור איתך קשר בקרוב.",
+    
+    // Find us section
+    findUs: "מצא אותנו",
+    businessHours: "שעות פעילות",
+    mondayFriday: "יום ב' - יום ו'",
+    saturday: "יום שבת",
+    sunday: "יום ראשון",
+    closed: "סגור",
+    gettingHere: "הגעה אלינו",
+    subwayTrains: "רכבת תחתית: קווים 4, 5, 6",
+    busRoutes: "אוטובוס: M1, M2, M3",
+    parkingAvailable: "חניה זמינה",
+    contactInfo: "פרטי התקשרות",
+    wellnessCenterNYC: "מרכז בריאות ניו יורק",
+    
+    // FAQ section
+    faqTitle: "שאלות נפוצות",
+    faq1Question: "איך אני יכול לבדוק את סטטוס ההזמנה שלי?",
+    faq1Answer: "תוכל לעקוב אחר סטטוס ההזמנה על ידי התחברות לחשבון שלך וביקור בקטע \"ההזמנות שלי\". תקבל גם עדכונים באימייל כשההזמנה שלך מעובדת ונשלחת.",
+    faq2Question: "מה האפשרויות למשלוח וזמני המסירה?",
+    faq2Answer: "אנו מציעים משלוח רגיל, מהיר ומהיר במיוחד. זמני המסירה משתנים לפי מיקום ושיטת משלוח, אך רוב ההזמנות מגיעות תוך 2-7 ימי עסקים. תראה את כל האפשרויות בתשלום.",
+    faq3Question: "איך אני יכול להחזיר פריט או לקבל החזר?",
+    faq3Answer: "תוכל להתחיל החזרה או לבקש החזר תוך 30 יום מהמסירה. בקר במרכז ההחזרות שלנו או צור קשר עם התמיכה להוראות צעד אחר צעד. החזרים מעובדים תוך 3-5 ימי עסקים אחרי שאנו מקבלים את ההחזרה שלך.",
+    faq4Question: "אילו אמצעי תשלום אתם מקבלים? האם המידע שלי מאובטח?",
+    faq4Answer: "אנו מקבלים את כל כרטיסי האשראי/החיוב הגדולים, PayPal ואפשרויות תשלום מאובטחות אחרות. המידע שלך מוצפן ומוגן על ידי פרוטוקולי אבטחה סטנדרטיים בתעשייה.",
+    faq5Question: "איך אני יכול ליצור חשבון או להירשם לניוזלטר?",
+    faq5Answer: "תוכל ליצור חשבון במהלך התשלום או על ידי לחיצה על \"הרשמה\" בראש האתר שלנו. כדי לקבל מבצעים ועדכונים בלעדיים, הירשם לניוזלטר שלנו בתחתית כל עמוד.",
+    
+    // Newsletter section
+    stayConnectedTitle: "הישאר מחובר וחסוך",
+    stayConnectedDesc: "הצטרף לקהילת המסחר האלקטרוני שלנו להנחות בלעדיות, השקות מוצרים וטיפים לקניות שמגיעים ישירות לתיבת הדואר שלך. הירשם וקבל 10% הנחה על ההזמנה הראשונה שלך!",
+    fullName: "שם מלא",
+    emailAddress: "כתובת אימייל",
+    agreeToReceive: "אני מסכים לקבל עדכוני בריאות והצעות מיוחדות",
+    subscribeToNewsletter: "הירשם לניוזלטר",
+    messageSent: "ההודעה נשלחה!",
+    
+    // Contact details
+    phoneNumber: "(+1) 800-555-ECOM",
+    emailSupport: "support@ecomshop.com",
+    phoneContact: "(+1) 555-123-4567",
+    emailContact: "hello@wellness.com",
+    
+    // Business hours
+    mondayFridayHours: "9:00 בבוקר - 6:00 בערב",
+    saturdayHours: "10:00 בבוקר - 4:00 בערב",
+    
+    // Accessibility
+    altContactForm: "קטע טופס יצירת קשר",
+    altWellnessGlobe: "כדור הארץ לבריאות",
+    altMapLocation: "מיקום מרכז בריאות ניו יורק"
+  }
+};
+
 function ContactUs() {
   const [messageSent, setMessageSent] = useState(false);
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const [openFAQ, setOpenFAQ] = useState(0);
   const [isDarkMode, setIsDarkMode] = useState(false);
+  
+  // Language states
+  const [currentLangCode, setCurrentLangCode] = useState('en');
+  
+  // Helper functions
+  const t = (key) => {
+    try {
+      // Check if translations exist
+      if (!translations || typeof translations !== 'object') {
+        console.warn('Translations object not found, using key as fallback');
+        return key;
+      }
+      
+      // Check if current language exists
+      if (!translations[currentLangCode]) {
+        console.warn(`Language '${currentLangCode}' not found, falling back to English`);
+        return translations.en?.[key] || key;
+      }
+      
+      // Get translation for current language or fall back to English or key
+      const translation = translations[currentLangCode][key] || translations.en?.[key] || key;
+      
+      // Log missing translations in development
+      if (translation === key && process.env.NODE_ENV === 'development') {
+        console.warn(`Missing translation for key '${key}' in language '${currentLangCode}'`);
+      }
+      
+      return translation;
+    } catch (error) {
+      console.error('Translation error:', error);
+      return key;
+    }
+  };
+  
+  const isRTL = currentLangCode === 'ar' || currentLangCode === 'he';
 
   // Scroll to top when component mounts
   useScrollToTop();
@@ -29,6 +310,33 @@ function ContactUs() {
 
     window.addEventListener('darkModeChanged', handleDarkModeChange);
     return () => window.removeEventListener('darkModeChanged', handleDarkModeChange);
+  }, []);
+
+  // Language change handling
+  useEffect(() => {
+    const handleLanguageChange = (event) => {
+      if (event.detail && event.detail.code) {
+        setCurrentLangCode(event.detail.code);
+        // Update document language attribute
+        document.documentElement.lang = event.detail.code;
+        // Save preference
+        localStorage.setItem('selectedLanguage', event.detail.code);
+      }
+    };
+
+    window.addEventListener('languageChanged', handleLanguageChange);
+    
+    // Load saved language preference with validation
+    const savedLangCode = localStorage.getItem('selectedLanguage');
+    const validLanguages = ['en', 'ar', 'he'];
+    const defaultLang = validLanguages.includes(savedLangCode) ? savedLangCode : 'en';
+    
+    setCurrentLangCode(defaultLang);
+    document.documentElement.lang = defaultLang;
+
+    return () => {
+      window.removeEventListener('languageChanged', handleLanguageChange);
+    };
   }, []);
 
   const handleSubmit = (e) => {
@@ -54,7 +362,11 @@ function ContactUs() {
   };
 
   return (
-    <div className={`min-h-screen ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
+    <div 
+      className={`min-h-screen ${isDarkMode ? 'bg-black' : 'bg-white'} ${isRTL ? 'rtl' : 'ltr'}`}
+      style={{ direction: isRTL ? 'rtl' : 'ltr' }}
+      lang={currentLangCode}
+    >
       <Header />
       {/* Section 1 */}
       <section className="w-full h-screen flex flex-col items-center justify-center relative overflow-hidden">
@@ -79,10 +391,10 @@ function ContactUs() {
             className="text-4xl md:text-5xl font-bold mb-4 transition-all duration-1000 ease-out animate-fade-in-up"
             style={{ color: "#E57373" }}
           >
-            Contact Customer Support
+            {t('heroTitle')}
           </h1>
           <p className="text-lg md:text-xl max-w-2xl text-white/90 transition-all duration-1000 ease-out delay-300 animate-fade-in-up-delay-1">
-            Need help with your order, have a question about our products, or want to get in touch with our e-commerce team? We're here to help you 7 days a week.
+            {t('heroSubtitle')}
           </p>
         </div>
       </section>
@@ -92,50 +404,59 @@ function ContactUs() {
         <div className="text-center max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Phone Card */}
-            <div className="bg-[#E57373] rounded-xl p-8 text-white shadow-lg hover:shadow-xl transition-all duration-500 hover:scale-105 animate-fade-in-up" style={{ animationDelay: '0s', animationDuration: '1s' }}>
-              <div className="flex items-start mb-4">
-                <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4">
+            <div 
+              className="bg-[#E57373] rounded-xl p-8 text-white shadow-lg hover:shadow-xl transition-all duration-500 hover:scale-105 animate-fade-in-up" 
+              style={{ animationDelay: '0s', animationDuration: '1s', direction: isRTL ? 'rtl' : 'ltr' }}
+            >
+              <div className={`flex items-start mb-4 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                <div className={`w-12 h-12 bg-white/20 rounded-full flex items-center justify-center ${isRTL ? 'ml-4' : 'mr-4'}`}>
                   <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" /></svg>
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold mb-2">Customer Support</h3>
-                  <p className="text-lg font-semibold">(+1) 800-555-ECOM</p>
+                <div className={isRTL ? 'text-right' : 'text-left'}>
+                  <h3 className="text-xl font-bold mb-2">{t('customerSupport')}</h3>
+                  <p className="text-lg font-semibold">{t('phoneNumber')}</p>
                 </div>
               </div>
-              <p className="text-white/80 text-sm">
-                Call us for help with orders, returns, shipping, or product questions. Our support team is available 7 days a week, 8 AM to 10 PM EST.
+              <p className={`text-white/80 text-sm ${isRTL ? 'text-right' : 'text-left'}`}>
+                {t('customerSupportDesc')}
               </p>
             </div>
 
             {/* Email Card */}
-            <div className="bg-[#E57373] rounded-xl p-8 text-white shadow-lg hover:shadow-xl transition-all duration-500 hover:scale-105 animate-fade-in-up" style={{ animationDelay: '0.3s', animationDuration: '1s' }}>
-              <div className="flex items-start mb-4">
-                <div className="w-12 h-12 bg-[#E57373]/20 rounded-full flex items-center justify-center mr-4">
+            <div 
+              className="bg-[#E57373] rounded-xl p-8 text-white shadow-lg hover:shadow-xl transition-all duration-500 hover:scale-105 animate-fade-in-up" 
+              style={{ animationDelay: '0.3s', animationDuration: '1s', direction: isRTL ? 'rtl' : 'ltr' }}
+            >
+              <div className={`flex items-start mb-4 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                <div className={`w-12 h-12 bg-[#E57373]/20 rounded-full flex items-center justify-center ${isRTL ? 'ml-4' : 'mr-4'}`}>
                   <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" /></svg>
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold mb-2">Email Us</h3>
-                  <p className="text-lg font-semibold">support@ecomshop.com</p>
+                <div className={isRTL ? 'text-right' : 'text-left'}>
+                  <h3 className="text-xl font-bold mb-2">{t('emailUs')}</h3>
+                  <p className="text-lg font-semibold">{t('emailSupport')}</p>
                 </div>
               </div>
-              <p className="text-white text-sm">
-                Email us for order support, business inquiries, or partnership opportunities. We respond within 24 hours.
+              <p className={`text-white text-sm ${isRTL ? 'text-right' : 'text-left'}`}>
+                {t('emailUsDesc')}
               </p>
             </div>
 
             {/* Location Card */}
-            <div className="bg-[#E57373] rounded-xl p-8 text-white shadow-lg hover:shadow-xl transition-all duration-500 hover:scale-105 animate-fade-in-up" style={{ animationDelay: '0.6s', animationDuration: '1s' }}>
-              <div className="flex items-start mb-4">
-                <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4">
+            <div 
+              className="bg-[#E57373] rounded-xl p-8 text-white shadow-lg hover:shadow-xl transition-all duration-500 hover:scale-105 animate-fade-in-up" 
+              style={{ animationDelay: '0.6s', animationDuration: '1s', direction: isRTL ? 'rtl' : 'ltr' }}
+            >
+              <div className={`flex items-start mb-4 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                <div className={`w-12 h-12 bg-white/20 rounded-full flex items-center justify-center ${isRTL ? 'ml-4' : 'mr-4'}`}>
                   <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" /></svg>
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold mb-2">Head Office</h3>
-                  <p className="text-lg font-semibold">EcomShop HQ, New York</p>
+                <div className={isRTL ? 'text-right' : 'text-left'}>
+                  <h3 className="text-xl font-bold mb-2">{t('headOffice')}</h3>
+                  <p className="text-lg font-semibold">{t('headOfficeLocation')}</p>
                 </div>
               </div>
-              <p className="text-white/80 text-sm">
-                Visit our headquarters for business meetings or to learn more about our company. Please schedule an appointment in advance.
+              <p className={`text-white/80 text-sm ${isRTL ? 'text-right' : 'text-left'}`}>
+                {t('headOfficeDesc')}
               </p>
             </div>
           </div>
@@ -147,7 +468,7 @@ function ContactUs() {
         <div className="max-w-7xl mx-auto">
             {/* Main Title */}
             <h2 className="text-4xl md:text-5xl font-bold text-center text-white leading-tight mb-8">
-                Get In Touch
+                {t('getInTouch')}
               </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 h-[600px]">
             {/* Left Column - Image */}
@@ -156,71 +477,79 @@ function ContactUs() {
               <div className="flex-1 rounded-xl overflow-hidden">
                 <img
                   src={formSection}
-                  alt="Contact Form Section"
+                  alt={t('altContactForm')}
                   className="w-full h-full object-cover"
                 />
               </div>
             </div>
 
                                                    {/* Right Column - Contact Form */}
-              <div className={`${isDarkMode ? 'bg-black' : 'bg-[#E57373]/10'} rounded-xl p-8 shadow-lg`}>
+              <div 
+                className={`${isDarkMode ? 'bg-black' : 'bg-[#E57373]/10'} rounded-xl p-8 shadow-lg`}
+                style={{ direction: isRTL ? 'rtl' : 'ltr' }}
+              >
                <form className="space-y-6" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-[#E57373] mb-2">
-                      Name
+                    <label className={`block text-sm font-medium text-[#E57373] mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>
+                      {t('name')}
                     </label>
                     <input
                       required
                       type="text"
-                      className={`w-full px-4 py-3 border border-[#E57373]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E57373] focus:border-transparent ${isDarkMode ? 'text-black placeholder-black' : ''}`}
-                      placeholder="Enter your name"
+                      className={`w-full px-4 py-3 border border-[#E57373]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E57373] focus:border-transparent ${isDarkMode ? 'text-black placeholder-black' : ''} ${isRTL ? 'text-right' : 'text-left'}`}
+                      placeholder={t('enterYourName')}
+                      dir={isRTL ? 'rtl' : 'ltr'}
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-[#E57373] mb-2">
-                      Order Number (optional)
+                    <label className={`block text-sm font-medium text-[#E57373] mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>
+                      {t('orderNumber')}
                     </label>
                     <input
                       type="text"
-                      className={`w-full px-4 py-3 border border-[#E57373]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E57373] focus:border-transparent ${isDarkMode ? 'text-black placeholder-black' : ''}`}
-                      placeholder="If contacting about an order"
+                      className={`w-full px-4 py-3 border border-[#E57373]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E57373] focus:border-transparent ${isDarkMode ? 'text-black placeholder-black' : ''} ${isRTL ? 'text-right' : 'text-left'}`}
+                      placeholder={t('ifContactingAboutOrder')}
+                      dir={isRTL ? 'rtl' : 'ltr'}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-[#E57373] mb-2">
-                    Email
+                  <label className={`block text-sm font-medium text-[#E57373] mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>
+                    {t('email')}
                   </label>
                   <input
                     required
                     type="email"
-                    className={`w-full px-4 py-3 border border-[#E57373]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E57373] focus:border-transparent ${isDarkMode ? 'text-black placeholder-black' : ''}`}
-                    placeholder="Enter your email address"
+                    className={`w-full px-4 py-3 border border-[#E57373]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E57373] focus:border-transparent ${isDarkMode ? 'text-black placeholder-black' : ''} ${isRTL ? 'text-right' : 'text-left'}`}
+                    placeholder={t('enterYourEmail')}
+                    dir={isRTL ? 'rtl' : 'ltr'}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-[#E57373] mb-2">
-                    Phone (optional)
+                  <label className={`block text-sm font-medium text-[#E57373] mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>
+                    {t('phone')}
                   </label>
                   <input
                     type="tel"
-                    className={`w-full px-4 py-3 border border-[#E57373]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E57373] focus:border-transparent ${isDarkMode ? 'text-black placeholder-black' : ''}`}
-                    placeholder="Enter your phone number"
+                    className={`w-full px-4 py-3 border border-[#E57373]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E57373] focus:border-transparent ${isDarkMode ? 'text-black placeholder-black' : ''} ${isRTL ? 'text-right' : 'text-left'}`}
+                    placeholder={t('enterYourPhone')}
+                    dir={isRTL ? 'rtl' : 'ltr'}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-[#E57373] mb-2">
-                    Message
+                  <label className={`block text-sm font-medium text-[#E57373] mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>
+                    {t('message')}
                   </label>
                   <textarea
                     required
                     rows="4"
-                    className={`w-full px-4 py-3 border border-[#E57373]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E57373] focus:border-transparent ${isDarkMode ? 'text-black placeholder-black' : ''}`}
-                    placeholder="How can we help you? (e.g. order issue, return, product question, business inquiry)"
+                    className={`w-full px-4 py-3 border border-[#E57373]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#E57373] focus:border-transparent ${isDarkMode ? 'text-black placeholder-black' : ''} ${isRTL ? 'text-right' : 'text-left'}`}
+                    placeholder={t('howCanWeHelp')}
+                    dir={isRTL ? 'rtl' : 'ltr'}
                   ></textarea>
                 </div>
 
@@ -228,7 +557,7 @@ function ContactUs() {
                   type="submit"
                   className="w-full bg-[#E57373] text-white py-3 px-6 rounded-lg font-semibold hover:bg-[#E57373]/90 transition-colors"
                 >
-                  Send Message
+                  {t('sendMessage')}
                 </button>
                 {/* Success Notification */}
                 {messageSent && (
@@ -236,7 +565,7 @@ function ContactUs() {
                     <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
-                    <span className="font-medium">Message sent successfully! We'll get back to you soon.</span>
+                    <span className="font-medium">{t('messageSentSuccess')}</span>
                   </div>
                 )}
               </form>
@@ -249,7 +578,7 @@ function ContactUs() {
        <section className={`w-full py-16 px-4 ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-[#E57373] mb-4">Find Us</h2>
+            <h2 className="text-3xl font-bold text-[#E57373] mb-4">{t('findUs')}</h2>
           </div>
 
           {/* Three Cards on Top */}
@@ -257,7 +586,7 @@ function ContactUs() {
             {/* Business Hours Card */}
             <div className="bg-[#E57373]/10 border-2 border-[#E57373] rounded-xl p-6 shadow-lg">
               <div className="flex items-center mb-4">
-                <div className="w-10 h-10 bg-[#E57373] rounded-full flex items-center justify-center mr-3">
+                <div className={`w-10 h-10 bg-[#E57373] rounded-full flex items-center justify-center ${isRTL ? 'ml-3' : 'mr-3'}`}>
                   <svg
                     className="w-5 h-5 text-white"
                     fill="currentColor"
@@ -267,21 +596,21 @@ function ContactUs() {
                   </svg>
                 </div>
                 <h4 className="text-lg font-bold text-[#E57373]">
-                  Business Hours
+                  {t('businessHours')}
                 </h4>
               </div>
               <div className="space-y-2 text-[#E57373]/80">
                 <div className="flex justify-between">
-                  <span>Monday - Friday</span>
-                  <span>9:00 AM - 6:00 PM</span>
+                  <span>{t('mondayFriday')}</span>
+                  <span>{t('mondayFridayHours')}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Saturday</span>
-                  <span>10:00 AM - 4:00 PM</span>
+                  <span>{t('saturday')}</span>
+                  <span>{t('saturdayHours')}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Sunday</span>
-                  <span>Closed</span>
+                  <span>{t('sunday')}</span>
+                  <span>{t('closed')}</span>
                 </div>
               </div>
             </div>
@@ -289,7 +618,7 @@ function ContactUs() {
             {/* Getting Here Card */}
             <div className="bg-[#E57373]/10 border-2 border-[#E57373] rounded-xl p-6 shadow-lg">
               <div className="flex items-center mb-4">
-                <div className="w-10 h-10 bg-[#E57373] rounded-full flex items-center justify-center mr-3">
+                <div className={`w-10 h-10 bg-[#E57373] rounded-full flex items-center justify-center ${isRTL ? 'ml-3' : 'mr-3'}`}>
                   <svg
                     className="w-5 h-5 text-white"
                     fill="currentColor"
@@ -299,39 +628,39 @@ function ContactUs() {
                   </svg>
                 </div>
                 <h4 className="text-lg font-bold text-[#E57373]">
-                  Getting Here
+                  {t('gettingHere')}
                 </h4>
               </div>
               <div className="space-y-3 text-[#E57373]/80">
                 <div className="flex items-center">
                   <svg
-                    className="w-4 h-4 mr-2"
+                    className={`w-4 h-4 ${isRTL ? 'ml-2' : 'mr-2'}`}
                     fill="currentColor"
                     viewBox="0 0 24 24"
                   >
                     <path d="M12 2c-4.42 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20v1h2.23l2-2H14l2 2h2v-1l-1.5-1c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-3.58-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm5.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-7h-5V6h5v4z" />
                   </svg>
-                  <span>Subway: 4, 5, 6 trains</span>
+                  <span>{t('subwayTrains')}</span>
                 </div>
                 <div className="flex items-center">
                   <svg
-                    className="w-4 h-4 mr-2"
+                    className={`w-4 h-4 ${isRTL ? 'ml-2' : 'mr-2'}`}
                     fill="currentColor"
                     viewBox="0 0 24 24"
                   >
                     <path d="M12 2c-4.42 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20v1h2.23l2-2H14l2 2h2v-1l-1.5-1c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-3.58-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm5.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-7h-5V6h5v4z" />
                   </svg>
-                  <span>Bus: M1, M2, M3</span>
+                  <span>{t('busRoutes')}</span>
                 </div>
                 <div className="flex items-center">
                   <svg
-                    className="w-4 h-4 mr-2"
+                    className={`w-4 h-4 ${isRTL ? 'ml-2' : 'mr-2'}`}
                     fill="currentColor"
                     viewBox="0 0 24 24"
                   >
                     <path d="M12 2c-4.42 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20v1h2.23l2-2H14l2 2h2v-1l-1.5-1c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-3.58-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm5.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-7h-5V6h5v4z" />
                   </svg>
-                  <span>Parking available</span>
+                  <span>{t('parkingAvailable')}</span>
                 </div>
               </div>
             </div>
@@ -339,7 +668,7 @@ function ContactUs() {
             {/* Contact Info Card */}
             <div className="bg-[#E57373]/10 border-2 border-[#E57373] rounded-xl p-6 shadow-lg">
               <div className="flex items-center mb-4">
-                <div className="w-10 h-10 bg-[#E57373] rounded-full flex items-center justify-center mr-3">
+                <div className={`w-10 h-10 bg-[#E57373] rounded-full flex items-center justify-center ${isRTL ? 'ml-3' : 'mr-3'}`}>
                   <svg
                     className="w-5 h-5 text-white"
                     fill="currentColor"
@@ -349,39 +678,39 @@ function ContactUs() {
                   </svg>
                 </div>
                 <h4 className="text-lg font-bold text-[#E57373]">
-                  Contact Info
+                  {t('contactInfo')}
                 </h4>
               </div>
               <div className="space-y-3 text-[#E57373]/80">
                 <div className="flex items-center">
                   <svg
-                    className="w-4 h-4 mr-2"
+                    className={`w-4 h-4 ${isRTL ? 'ml-2' : 'mr-2'}`}
                     fill="currentColor"
                     viewBox="0 0 24 24"
                   >
                     <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
                   </svg>
-                  <span>(+1) 555-123-4567</span>
+                  <span>{t('phoneContact')}</span>
                 </div>
                 <div className="flex items-center">
                   <svg
-                    className="w-4 h-4 mr-2"
+                    className={`w-4 h-4 ${isRTL ? 'ml-2' : 'mr-2'}`}
                     fill="currentColor"
                     viewBox="0 0 24 24"
                   >
                     <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
                   </svg>
-                  <span>hello@wellness.com</span>
+                  <span>{t('emailContact')}</span>
                 </div>
                 <div className="flex items-center">
                   <svg
-                    className="w-4 h-4 mr-2"
+                    className={`w-4 h-4 ${isRTL ? 'ml-2' : 'mr-2'}`}
                     fill="currentColor"
                     viewBox="0 0 24 24"
                   >
                     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
                   </svg>
-                  <span>Wellness Center NYC</span>
+                  <span>{t('wellnessCenterNYC')}</span>
                 </div>
               </div>
             </div>
@@ -397,7 +726,7 @@ function ContactUs() {
               allowFullScreen=""
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Wellness Center NYC Location"
+              title={t('altMapLocation')}
             ></iframe>
           </div>
         </div>
@@ -407,7 +736,7 @@ function ContactUs() {
       <section className="w-full py-16 px-4 bg-[#E57373]">
         <div className="max-w-7xl mx-auto">
             <h1 className="text-3xl font-bold text-center text-white mb-12">
-              Frequently Asked Questions
+              {t('faqTitle')}
             </h1>
                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
  
@@ -416,7 +745,7 @@ function ContactUs() {
                <div className="relative w-full h-full">
                  <img
                    src={globe}
-                   alt="Wellness Globe"
+                   alt={t('altWellnessGlobe')}
                    className="w-full h-full object-cover rounded-xl shadow-2xl"
                  />
                  <div className="absolute inset-0 bg-[#E57373]/10 rounded-xl"></div>
@@ -432,14 +761,14 @@ function ContactUs() {
                                  className={`w-full px-6 py-4 text-left flex items-center justify-between transition-colors ${isDarkMode ? 'hover:bg-gray-800' : 'hover:bg-[#E57373]/10'}`}
                                >
                                  <h3 className="text-lg font-bold text-[#E57373]">
-                                   How can I check my order status?
+                                   {t('faq1Question')}
                                  </h3>
                                  <svg className={`w-5 h-5 text-[#E57373] transition-transform duration-300 ${openFAQ === 0 ? 'rotate-180' : ''}`} fill="currentColor" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z" /></svg>
                                </button>
                                <div className={`overflow-hidden transition-all duration-500 ease-in-out ${openFAQ === 0 ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'}`}>
                                  <div className="px-6 pb-4">
                                    <p className={`text-sm leading-relaxed ${isDarkMode ? 'text-white' : 'text-gray-700'}`}>
-                                     You can track your order status by logging into your account and visiting the "My Orders" section. You’ll also receive email updates as your order is processed and shipped.
+                                     {t('faq1Answer')}
                                    </p>
                                  </div>
                                </div>
@@ -452,14 +781,14 @@ function ContactUs() {
                                  className={`w-full px-6 py-4 text-left flex items-center justify-between transition-colors ${isDarkMode ? 'hover:bg-gray-800' : 'hover:bg-[#E57373]/10'}`}
                                >
                                  <h3 className="text-lg font-bold text-[#E57373]">
-                                   What are your shipping options and delivery times?
+                                   {t('faq2Question')}
                                  </h3>
                                  <svg className={`w-5 h-5 text-[#E57373] transition-transform duration-300 ${openFAQ === 1 ? 'rotate-180' : ''}`} fill="currentColor" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z" /></svg>
                                </button>
                                <div className={`overflow-hidden transition-all duration-500 ease-in-out ${openFAQ === 1 ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'}`}>
                                  <div className="px-6 pb-4">
                                    <p className={`text-sm leading-relaxed ${isDarkMode ? 'text-white' : 'text-gray-700'}`}>
-                                     We offer standard, expedited, and express shipping. Delivery times vary by location and shipping method, but most orders arrive within 2-7 business days. You’ll see all options at checkout.
+                                     {t('faq2Answer')}
                                    </p>
                                  </div>
                                </div>
@@ -472,14 +801,14 @@ function ContactUs() {
                                  className={`w-full px-6 py-4 text-left flex items-center justify-between transition-colors ${isDarkMode ? 'hover:bg-gray-800' : 'hover:bg-[#E57373]/10'}`}
                                >
                                  <h3 className="text-lg font-bold text-[#E57373]">
-                                   How do I return an item or get a refund?
+                                   {t('faq3Question')}
                                  </h3>
                                  <svg className={`w-5 h-5 text-[#E57373] transition-transform duration-300 ${openFAQ === 2 ? 'rotate-180' : ''}`} fill="currentColor" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z" /></svg>
                                </button>
                                <div className={`overflow-hidden transition-all duration-500 ease-in-out ${openFAQ === 2 ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'}`}>
                                  <div className="px-6 pb-4">
                                    <p className={`text-sm leading-relaxed ${isDarkMode ? 'text-white' : 'text-gray-700'}`}>
-                                     You can start a return or request a refund within 30 days of delivery. Visit our Returns Center or contact support for step-by-step instructions. Refunds are processed within 3-5 business days after we receive your return.
+                                     {t('faq3Answer')}
                                    </p>
                                  </div>
                                </div>
@@ -492,14 +821,14 @@ function ContactUs() {
                                  className={`w-full px-6 py-4 text-left flex items-center justify-between transition-colors ${isDarkMode ? 'hover:bg-gray-800' : 'hover:bg-[#E57373]/10'}`}
                                >
                                  <h3 className="text-lg font-bold text-[#E57373]">
-                                   What payment methods do you accept? Is my information secure?
+                                   {t('faq4Question')}
                                  </h3>
                                  <svg className={`w-5 h-5 text-[#E57373] transition-transform duration-300 ${openFAQ === 3 ? 'rotate-180' : ''}`} fill="currentColor" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z" /></svg>
                                </button>
                                <div className={`overflow-hidden transition-all duration-500 ease-in-out ${openFAQ === 3 ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'}`}>
                                  <div className="px-6 pb-4">
                                    <p className={`text-sm leading-relaxed ${isDarkMode ? 'text-white' : 'text-gray-700'}`}>
-                                     We accept all major credit/debit cards, PayPal, and other secure payment options. Your information is encrypted and protected by industry-standard security protocols.
+                                     {t('faq4Answer')}
                                    </p>
                                  </div>
                                </div>
@@ -512,14 +841,14 @@ function ContactUs() {
                                  className={`w-full px-6 py-4 text-left flex items-center justify-between transition-colors ${isDarkMode ? 'hover:bg-gray-800' : 'hover:bg-[#E57373]/10'}`}
                                >
                                  <h3 className="text-lg font-bold text-[#E57373]">
-                                   How do I create an account or subscribe to your newsletter?
+                                   {t('faq5Question')}
                                  </h3>
                                  <svg className={`w-5 h-5 text-[#E57373] transition-transform duration-300 ${openFAQ === 4 ? 'rotate-180' : ''}`} fill="currentColor" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z" /></svg>
                                </button>
                                <div className={`overflow-hidden transition-all duration-500 ease-in-out ${openFAQ === 4 ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'}`}>
                                  <div className="px-6 pb-4">
                                    <p className={`text-sm leading-relaxed ${isDarkMode ? 'text-white' : 'text-gray-700'}`}>
-                                     You can create an account during checkout or by clicking "Sign Up" at the top of our site. To get exclusive deals and updates, subscribe to our newsletter at the bottom of any page.
+                                     {t('faq5Answer')}
                                    </p>
                                  </div>
                                </div>
@@ -535,10 +864,10 @@ function ContactUs() {
         <div className="max-w-7xl mx-auto text-center">
           <div className="mb-8">
             <h2 className="text-3xl md:text-4xl font-bold text-[#E57373] mb-4">
-              Stay Connected & Save
+              {t('stayConnectedTitle')}
             </h2>
             <p className={`text-lg max-w-2xl mx-auto ${isDarkMode ? 'text-white' : 'text-black'}`}>
-              Join our e-commerce community for exclusive discounts, product launches, and shopping tips delivered straight to your inbox. Sign up and get 10% off your first order!
+              {t('stayConnectedDesc')}
             </p>
           </div>
 
@@ -548,7 +877,7 @@ function ContactUs() {
                 <input
                 required
                   type="text"
-                  placeholder="Full Name"
+                  placeholder={t('fullName')}
                   className="w-full px-6 py-4 border-2 border-black rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent text-black placeholder-black"
                 />
               </div>
@@ -556,21 +885,21 @@ function ContactUs() {
                 <input
                 required
                   type="email"
-                  placeholder="Email Address"
+                  placeholder={t('emailAddress')}
                   className="w-full px-6 py-4 border-2 border-black rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent text-black placeholder-black"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-center space-x-4">
-              <label className="flex items-center space-x-3 cursor-pointer">
+            <div className={`flex items-center justify-center ${isRTL ? 'space-x-reverse' : ''} space-x-4`}>
+              <label className={`flex items-center cursor-pointer ${isRTL ? 'space-x-reverse space-x-3' : 'space-x-3'}`}>
                 <input
                 required
                   type="checkbox"
                   className="w-5 h-5 text-[#E57373] border-2 border-[#E57373]/30 rounded focus:ring-[#E57373]"
                 />
                                  <span className={`text-sm ${isDarkMode ? 'text-white' : 'text-black'}`}>
-                   I agree to receive wellness updates and special offers
+                   {t('agreeToReceive')}
                  </span>
               </label>
             </div>
@@ -579,16 +908,16 @@ function ContactUs() {
               type="submit"
               className="w-full md:w-auto bg-[#E57373] text-white py-4 px-8 rounded-xl font-semibold text-lg hover:bg-[#E57373]/90 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
             >
-              Subscribe to Newsletter
+              {t('subscribeToNewsletter')}
             </button>
             
             {/* Newsletter Subscription Notification */}
             {newsletterSubscribed && (
               <div className="mt-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg flex items-center justify-center">
-                <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <svg className={`w-5 h-5 ${isRTL ? 'ml-2' : 'mr-2'}`} fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span className="font-medium">Message sent!</span>
+                <span className="font-medium">{t('messageSent')}</span>
               </div>
             )}
           </form>

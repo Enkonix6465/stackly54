@@ -439,6 +439,14 @@ const ElectronicGadgets = () => {
     setIsDarkMode(savedDarkMode);
   }, []);
 
+  // Scroll to top function
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
+
   // Translation function with dot notation support
   const t = (key) => {
     if (!translations || !currentLangCode) {
@@ -520,6 +528,41 @@ const ElectronicGadgets = () => {
       duration: 1000,
       once: true,
     });
+  }, []);
+
+  // Scroll to top on component mount (when page loads)
+  useEffect(() => {
+    // Use a small timeout to ensure the page is fully rendered
+    const timer = setTimeout(() => {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'instant'
+      });
+    }, 100);
+    
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Also scroll to top whenever the component remounts or location changes
+  useEffect(() => {
+    const handleRouteChange = () => {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'instant'
+      });
+    };
+    
+    // Immediate scroll on mount
+    handleRouteChange();
+    
+    // Listen for route changes (optional, but can help)
+    window.addEventListener('popstate', handleRouteChange);
+    
+    return () => {
+      window.removeEventListener('popstate', handleRouteChange);
+    };
   }, []);
 
   const benefits = t('benefits');
@@ -957,6 +1000,34 @@ const ElectronicGadgets = () => {
         </div>
       </section>
       <Footer />
+
+      {/* Scroll to Top Button - Always Visible */}
+      <button
+        onClick={scrollToTop}
+        className={`fixed top-4 ${isRTL ? 'left-4' : 'right-4'} z-50 w-12 h-12 rounded-full shadow-lg transition-all duration-300 transform hover:scale-110 flex items-center justify-center ${
+          isDarkMode 
+            ? 'bg-[#E57373] hover:bg-[#D32F2F] text-white' 
+            : 'bg-[#E57373] hover:bg-[#D32F2F] text-white'
+        }`}
+        aria-label="Scroll to top"
+        data-aos="fade-in"
+        data-aos-duration="500"
+      >
+        <svg 
+          className="w-6 h-6" 
+          fill="none" 
+          stroke="currentColor" 
+          viewBox="0 0 24 24" 
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path 
+            strokeLinecap="round" 
+            strokeLinejoin="round" 
+            strokeWidth="2" 
+            d="M5 10l7-7m0 0l7 7m-7-7v18"
+          />
+        </svg>
+      </button>
     </div>
   );
 };

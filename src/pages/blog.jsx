@@ -21,6 +21,10 @@ function Blog() {
   const [selectedCategory, setSelectedCategory] = useState('newArrivals');
   const [currentSentenceIndex, setCurrentSentenceIndex] = useState(0);
 
+  // Language states
+  const [currentLangCode, setCurrentLangCode] = useState('en');
+  const [isRTL, setIsRTL] = useState(false);
+
   // Scroll to top when component mounts
   useScrollToTop();
 
@@ -35,9 +39,294 @@ function Blog() {
       setIsDarkMode(event.detail);
     };
 
+    const handleLanguageChange = (event) => {
+      setCurrentLangCode(event.detail.code);
+      setIsRTL(event.detail.isRTL);
+      
+      // Reset quiz when language changes
+      setCurrentQuestion(0);
+      setSelectedAnswers({});
+      setShowResults(false);
+    };
+
     window.addEventListener('darkModeChanged', handleDarkModeChange);
-    return () => window.removeEventListener('darkModeChanged', handleDarkModeChange);
+    window.addEventListener('languageChanged', handleLanguageChange);
+    
+    // Load saved language preference
+    const savedLangCode = localStorage.getItem('selectedLanguage') || 'en';
+    setCurrentLangCode(savedLangCode);
+    setIsRTL(savedLangCode === 'ar' || savedLangCode === 'he');
+    
+    return () => {
+      window.removeEventListener('darkModeChanged', handleDarkModeChange);
+      window.removeEventListener('languageChanged', handleLanguageChange);
+    };
   }, []);
+
+  // Comprehensive translations for all blog content
+  const translations = {
+    en: {
+      // Hero Section
+      heroTitle: "E-Commerce Blog",
+      heroDescription: "Explore shopping tips, product reviews, deals, and the latest trends to make your online shopping experience smarter and more enjoyable.",
+      
+      // Featured Articles
+      featuredArticles: "Featured Articles",
+      newArrivalsTitle: "5 Must-Have Products from Our Latest Arrivals",
+      newArrivalsDescription: "Discover the hottest new products in our store and why customers are loving them!",
+      shoppingGuideTitle: "The Ultimate Guide to Smart Online Shopping",
+      shoppingGuideDescription: "Tips and tricks to help you save money, find the best deals, and shop with confidence.",
+      bestSellersTitle: "Top 10 Best Sellers: What Everyone is Buying Right Now",
+      bestSellersDescription: "See which products are trending and why they're customer favorites this month.",
+      
+      // Common UI Elements
+      readMore: "Read More →",
+      ecomTeam: "Ecom Team",
+      alexSmith: "Alex Smith", 
+      customerCare: "Customer Care",
+      minRead: "min read",
+      daysAgo: {
+        "2": "2d ago",
+        "1": "1d ago", 
+        "3": "3d ago"
+      },
+      
+      // Product Comparison
+      compareProducts: "Compare Popular Products",
+      compareDescription: "See how our best-selling products stack up to help you choose the right one for your needs.",
+      product: "Product",
+      price: "Price",
+      features: "Features",
+      rating: "Rating",
+      
+      // Products in comparison table
+      wirelessEarbuds: "Wireless Earbuds",
+      earbudsFeatures: "Noise cancellation, 24h battery, water resistant",
+      smartWatch: "Smart Watch", 
+      watchFeatures: "Heart rate, GPS, notifications, swimproof",
+      blenderPro: "Blender Pro 900",
+      blenderFeatures: "900W power, 3 speeds, easy clean",
+      
+      // Shopping Tips Section
+      smartShoppingTips: "Smart Shopping Tips",
+      shoppingTipsDescription: "Master the art of smart shopping with budget-friendly strategies and expert tips",
+      budgetTips: "Budget Tips",
+      budgetDescription: "Essential money-saving strategies that help you get the most value from every purchase while staying within your budget.",
+      smartTips: "Smart Tips",
+      smartDescription: "Expert advice for making informed purchasing decisions that ensure quality, value, and satisfaction with your shopping choices.",
+      
+      // Quiz Section
+      smartShopperQuiz: "Smart Shopper Quiz",
+      question: "Question",
+      of: "of",
+      seeResults: "See Results",
+      next: "Next →",
+      previous: "← Previous",
+      quizResults: "Quiz Results",
+      takeQuizAgain: "Take Quiz Again",
+      
+      // Quiz Performance Messages
+      quizExcellent: "Excellent! You are a smart shopping expert!",
+      quizGood: "Good job! You know how to shop wisely!",
+      quizNotBad: "Not bad! Keep learning smart shopping tips!",
+      quizKeepExploring: "Keep exploring! Smart shopping saves money and time!",
+      
+      // CTA Section
+      ctaTitle: "Don't Miss Out on Exclusive Offers!",
+      ctaDescription: "Subscribe to our newsletter for the latest deals, shopping tips, and product updates delivered straight to your inbox.",
+      enterEmail: "Enter your email",
+      subscribeNow: "Subscribe Now",
+      
+      // Latest Deals Section
+      latestDeals: "Latest Deals & Offers",
+      flashSale: "Flash Sale: Up to 50% Off",
+      flashSaleDescription: "Hurry! Limited-time discounts on electronics, fashion, and more. Shop your favorites before they're gone.",
+      endsIn: "Ends in 12h",
+      shopNow: "Shop Now →",
+      bundleSave: "Bundle & Save", 
+      bundleDescription: "Buy 2 or more select products and get an extra 20% off. Perfect for gifting or stocking up!",
+      onlineExclusive: "Online Exclusive",
+      viewBundles: "View Bundles →",
+      freeShipping: "Free Shipping Weekend",
+      freeShippingDescription: "Enjoy free shipping on all orders this weekend only. No minimum purchase required!",
+      thisWeekend: "This Weekend",
+      learnMore: "Learn More →"
+    },
+    ar: {
+      // Hero Section
+      heroTitle: "مدونة التجارة الإلكترونية",
+      heroDescription: "استكشف نصائح التسوق ومراجعات المنتجات والعروض وأحدث الاتجاهات لجعل تجربة التسوق عبر الإنترنت أكثر ذكاءً ومتعة.",
+      
+      // Featured Articles
+      featuredArticles: "المقالات المميزة",
+      newArrivalsTitle: "5 منتجات لا غنى عنها من وصولاتنا الجديدة",
+      newArrivalsDescription: "اكتشف أحدث المنتجات في متجرنا ولماذا يحبها العملاء!",
+      shoppingGuideTitle: "الدليل الشامل للتسوق الذكي عبر الإنترنت",
+      shoppingGuideDescription: "نصائح وحيل لمساعدتك في توفير المال والعثور على أفضل العروض والتسوق بثقة.",
+      bestSellersTitle: "أفضل 10 منتجات مبيعاً: ما يشتريه الجميع الآن",
+      bestSellersDescription: "شاهد المنتجات الرائجة ولماذا هي المفضلة لدى العملاء هذا الشهر.",
+      
+      // Common UI Elements
+      readMore: "اقرأ المزيد ←",
+      ecomTeam: "فريق التجارة الإلكترونية",
+      alexSmith: "أليكس سميث",
+      customerCare: "خدمة العملاء",
+      minRead: "دقيقة قراءة",
+      daysAgo: {
+        "2": "منذ يومين",
+        "1": "منذ يوم واحد",
+        "3": "منذ 3 أيام"
+      },
+      
+      // Product Comparison
+      compareProducts: "مقارنة المنتجات الشائعة",
+      compareDescription: "شاهد كيف تتنافس منتجاتنا الأكثر مبيعاً لمساعدتك في اختيار المناسب لاحتياجاتك.",
+      product: "المنتج",
+      price: "السعر",
+      features: "المميزات",
+      rating: "التقييم",
+      
+      // Products in comparison table
+      wirelessEarbuds: "سماعات لاسلكية",
+      earbudsFeatures: "إلغاء الضوضاء، بطارية 24 ساعة، مقاوم للماء",
+      smartWatch: "ساعة ذكية",
+      watchFeatures: "معدل ضربات القلب، GPS، إشعارات، مقاوم للسباحة",
+      blenderPro: "خلاط برو 900",
+      blenderFeatures: "قوة 900 واط، 3 سرعات، سهل التنظيف",
+      
+      // Shopping Tips Section
+      smartShoppingTips: "نصائح التسوق الذكي",
+      shoppingTipsDescription: "أتقن فن التسوق الذكي باستراتيجيات موفرة للميزانية ونصائح الخبراء",
+      budgetTips: "نصائح الميزانية",
+      budgetDescription: "استراتيجيات توفير المال الأساسية التي تساعدك في الحصول على أقصى قيمة من كل عملية شراء مع البقاء ضمن ميزانيتك.",
+      smartTips: "النصائح الذكية",
+      smartDescription: "نصائح الخبراء لاتخاذ قرارات شراء مدروسة تضمن الجودة والقيمة والرضا عن خياراتك في التسوق.",
+      
+      // Quiz Section
+      smartShopperQuiz: "اختبار المتسوق الذكي",
+      question: "السؤال",
+      of: "من",
+      seeResults: "انظر النتائج",
+      next: "التالي ←",
+      previous: "→ السابق",
+      quizResults: "نتائج الاختبار",
+      takeQuizAgain: "أعد الاختبار",
+      
+      // Quiz Performance Messages
+      quizExcellent: "ممتاز! أنت خبير تسوق ذكي!",
+      quizGood: "أحسنت! تعرف كيف تتسوق بحكمة!",
+      quizNotBad: "ليس سيئاً! استمر في تعلم نصائح التسوق الذكي!",
+      quizKeepExploring: "استمر في الاستكشاف! التسوق الذكي يوفر المال والوقت!",
+      
+      // CTA Section
+      ctaTitle: "لا تفوت العروض الحصرية!",
+      ctaDescription: "اشترك في نشرتنا الإخبارية لأحدث العروض ونصائح التسوق وتحديثات المنتجات التي تصل مباشرة إلى صندوق الوارد.",
+      enterEmail: "أدخل بريدك الإلكتروني",
+      subscribeNow: "اشترك الآن",
+      
+      // Latest Deals Section
+      latestDeals: "أحدث العروض والصفقات",
+      flashSale: "تخفيضات سريعة: حتى 50% خصم",
+      flashSaleDescription: "أسرع! خصومات محدودة الوقت على الإلكترونيات والموضة والمزيد. تسوق مفضلاتك قبل نفادها.",
+      endsIn: "ينتهي خلال 12 ساعة",
+      shopNow: "← تسوق الآن",
+      bundleSave: "اشتري واحفظ",
+      bundleDescription: "اشتري منتجين أو أكثر من المنتجات المختارة واحصل على خصم إضافي 20%! مثالي للهدايا أو التخزين!",
+      onlineExclusive: "حصري عبر الإنترنت",
+      viewBundles: "← عرض الحزم",
+      freeShipping: "عطلة نهاية أسبوع الشحن المجاني",
+      freeShippingDescription: "استمتع بالشحن المجاني لجميع الطلبات في عطلة نهاية الأسبوع فقط. لا يوجد حد أدنى للشراء مطلوب!",
+      thisWeekend: "هذه العطلة",
+      learnMore: "← تعلم المزيد"
+    },
+    he: {
+      // Hero Section
+      heroTitle: "בלוג מסחר אלקטרוני",
+      heroDescription: "חקור טיפים לקנייה, ביקורות מוצרים, מבצעים והטרנדים העדכניים ביותר כדי להפוך את חוויית הקנייה המקוונת שלך לחכמה ומהנה יותר.",
+      
+      // Featured Articles
+      featuredArticles: "מאמרים מומלצים",
+      newArrivalsTitle: "5 מוצרים חובה מההגעות החדשות שלנו",
+      newArrivalsDescription: "גלה את המוצרים החמים החדשים בחנות שלנו ולמה הלקוחות אוהבים אותם!",
+      shoppingGuideTitle: "המדריך המושלם לקנייה חכמה באינטרנט",
+      shoppingGuideDescription: "טיפים וטריקים שיעזרו לך לחסוך כסף, למצוא את המבצעים הטובים ביותר ולקנות בביטחון.",
+      bestSellersTitle: "טופ 10 רבי המכר: מה כולם קונים עכשיו",
+      bestSellersDescription: "ראה אילו מוצרים טרנדיים ולמה הם המועדפים על הלקוחות החודש.",
+      
+      // Common UI Elements
+      readMore: "קרא עוד ←",
+      ecomTeam: "צוות המסחר האלקטרוני",
+      alexSmith: "אלכס סמית'",
+      customerCare: "שירות לקוחות",
+      minRead: "דקות קריאה",
+      daysAgo: {
+        "2": "לפני יומיים",
+        "1": "לפני יום",
+        "3": "לפני 3 ימים"
+      },
+      
+      // Product Comparison
+      compareProducts: "השווה מוצרים פופולריים",
+      compareDescription: "ראה איך המוצרים הנמכרים ביותר שלנו מתערבבים כדי לעזור לך לבחור את הנכון לצרכים שלך.",
+      product: "מוצר",
+      price: "מחיר",
+      features: "תכונות",
+      rating: "דירוג",
+      
+      // Products in comparison table
+      wirelessEarbuds: "אוזניות אלחוטיות",
+      earbudsFeatures: "ביטול רעש, סוללה של 24 שעות, עמיד במים",
+      smartWatch: "שעון חכם",
+      watchFeatures: "קצב לב, GPS, התראות, עמיד בשחייה",
+      blenderPro: "בלנדר פרו 900",
+      blenderFeatures: "כוח 900W, 3 מהירויות, קל לניקוי",
+      
+      // Shopping Tips Section
+      smartShoppingTips: "טיפי קנייה חכמה",
+      shoppingTipsDescription: "השלט באומנות הקנייה החכמה עם אסטרטגיות ידידותיות לתקציב וטיפים מומחים",
+      budgetTips: "טיפי תקציב",
+      budgetDescription: "אסטרטגיות חיוניות לחיסכון בכסף שעוזרות לך לקבל את הערך המרבי מכל רכישה תוך שמירה על התקציב שלך.",
+      smartTips: "טיפים חכמים",
+      smartDescription: "עצות מומחים לקבלת החלטות רכישה מושכלות שמבטיחות איכות, ערך ושביעות רצון מבחירות הקנייה שלך.",
+      
+      // Quiz Section
+      smartShopperQuiz: "חידון הקונה החכם",
+      question: "שאלה",
+      of: "מתוך",
+      seeResults: "ראה תוצאות",
+      next: "הבא ←",
+      previous: "→ הקודם",
+      quizResults: "תוצאות החידון",
+      takeQuizAgain: "בצע חידון שוב",
+      
+      // Quiz Performance Messages
+      quizExcellent: "מעולה! אתה מומחה קנייה חכמה!",
+      quizGood: "עבודה טובה! אתה יודע איך לקנות בחכמה!",
+      quizNotBad: "לא רע! המשך ללמוד טיפי קנייה חכמה!",
+      quizKeepExploring: "המשך לחקור! קנייה חכמה חוסכת כסף וזמן!",
+      
+      // CTA Section
+      ctaTitle: "אל תפספס הצעות בלעדיות!",
+      ctaDescription: "הירשם לניוזלטר שלנו כדי לקבל את המבצעים העדכניים, טיפי קנייה ועדכוני מוצרים ישירות לתיבת הדואר שלך.",
+      enterEmail: "הזן את המייל שלך",
+      subscribeNow: "הירשם עכשיו",
+      
+      // Latest Deals Section
+      latestDeals: "המבצעים וההצעות האחרונות",
+      flashSale: "מבצק בזק: עד 50% הנחה",
+      flashSaleDescription: "מהר! הנחות מוגבלות בזמן על אלקטרוניקה, אופנה ועוד. קנה את המועדפים עליך לפני שהם נגמרים.",
+      endsIn: "מסתיים בעוד 12 שעות",
+      shopNow: "← קנה עכשיו",
+      bundleSave: "קנה וחסוך",
+      bundleDescription: "קנה 2 או יותר מוצרים נבחרים וקבל הנחה נוספת של 20%! מושלם למתנות או למלאי!",
+      onlineExclusive: "בלעדי באינטרנט",
+      viewBundles: "← צפה בחבילות",
+      freeShipping: "סוף שבוע משלוח חינם",
+      freeShippingDescription: "תהנה ממשלוח חינם על כל ההזמנות בסוף השבוע בלבד. אין מינימום רכישה נדרש!",
+      thisWeekend: "סוף השבוע הזה",
+      learnMore: "← למד עוד"
+    }
+  };
 
   // E-commerce Blog Category Content
   const categoryContent = {
@@ -163,58 +452,169 @@ function Blog() {
     }
   };
 
-  const quizQuestions = [
-    {
-      question: "What's the most important factor when choosing health products online?",
-      options: ["Lowest price", "Customer reviews and ratings", "Brand popularity", "Colorful packaging"],
-      correct: 1
-    },
-    {
-      question: "Which category offers the best value for fitness beginners on our website?",
-      options: ["Premium gym equipment", "Basic fitness accessories", "Professional supplements", "Luxury wellness products"],
-      correct: 1
-    },
-    {
-      question: "What should you check before buying electronics online?",
-      options: ["Only the price", "Warranty and return policy", "Brand name only", "Product color"],
-      correct: 1
-    },
-    {
-      question: "How often should you replace your fitness accessories?",
-      options: ["Every month", "When they show wear or damage", "Every year regardless", "Never"],
-      correct: 1
-    },
-    {
-      question: "What's the best way to find deals on our website?",
-      options: ["Check daily", "Sign up for newsletters", "Only shop during holidays", "Buy the most expensive items"],
-      correct: 1
-    },
-    {
-      question: "Which product category typically has the longest lifespan?",
-      options: ["Beauty products", "Electronics", "Fashion items", "Consumables"],
-      correct: 1
-    },
-    {
-      question: "What's the smartest approach to online shopping?",
-      options: ["Buy everything at once", "Compare similar products", "Choose the first option", "Only buy branded items"],
-      correct: 1
-    },
-    {
-      question: "When is the best time to shop for seasonal items?",
-      options: ["During peak season", "Off-season for better prices", "Only during sales", "Anytime"],
-      correct: 1
-    },
-    {
-      question: "What should you prioritize when building a home fitness setup?",
-      options: ["Most expensive equipment", "Essential basics first", "Latest trends", "Brand matching"],
-      correct: 1
-    },
-    {
-      question: "How can you make the most of your shopping budget?",
-      options: ["Buy luxury items only", "Use price comparison and reviews", "Shop impulsively", "Choose based on ads"],
-      correct: 1
-    }
-  ];
+  const getQuizQuestions = (langCode) => {
+    const quizTranslations = {
+      en: [
+        {
+          question: "What's the most important factor when choosing health products online?",
+          options: ["Lowest price", "Customer reviews and ratings", "Brand popularity", "Colorful packaging"],
+          correct: 1
+        },
+        {
+          question: "Which category offers the best value for fitness beginners on our website?",
+          options: ["Premium gym equipment", "Basic fitness accessories", "Professional supplements", "Luxury wellness products"],
+          correct: 1
+        },
+        {
+          question: "What should you check before buying electronics online?",
+          options: ["Only the price", "Warranty and return policy", "Brand name only", "Product color"],
+          correct: 1
+        },
+        {
+          question: "How often should you replace your fitness accessories?",
+          options: ["Every month", "When they show wear or damage", "Every year regardless", "Never"],
+          correct: 1
+        },
+        {
+          question: "What's the best way to find deals on our website?",
+          options: ["Check daily", "Sign up for newsletters", "Only shop during holidays", "Buy the most expensive items"],
+          correct: 1
+        },
+        {
+          question: "Which product category typically has the longest lifespan?",
+          options: ["Beauty products", "Electronics", "Fashion items", "Consumables"],
+          correct: 1
+        },
+        {
+          question: "What's the smartest approach to online shopping?",
+          options: ["Buy everything at once", "Compare similar products", "Choose the first option", "Only buy branded items"],
+          correct: 1
+        },
+        {
+          question: "When is the best time to shop for seasonal items?",
+          options: ["During peak season", "Off-season for better prices", "Only during sales", "Anytime"],
+          correct: 1
+        },
+        {
+          question: "What should you prioritize when building a home fitness setup?",
+          options: ["Most expensive equipment", "Essential basics first", "Latest trends", "Brand matching"],
+          correct: 1
+        },
+        {
+          question: "How can you make the most of your shopping budget?",
+          options: ["Buy luxury items only", "Use price comparison and reviews", "Shop impulsively", "Choose based on ads"],
+          correct: 1
+        }
+      ],
+      ar: [
+        {
+          question: "ما هو أهم عامل عند اختيار المنتجات الصحية عبر الإنترنت؟",
+          options: ["أقل سعر", "مراجعات وتقييمات العملاء", "شعبية العلامة التجارية", "التغليف الملون"],
+          correct: 1
+        },
+        {
+          question: "أي فئة تقدم أفضل قيمة للمبتدئين في اللياقة البدنية على موقعنا؟",
+          options: ["معدات الصالة الرياضية المتميزة", "إكسسوارات اللياقة الأساسية", "المكملات المهنية", "منتجات العافية الفاخرة"],
+          correct: 1
+        },
+        {
+          question: "ما الذي يجب عليك فحصه قبل شراء الإلكترونيات عبر الإنترنت؟",
+          options: ["السعر فقط", "الضمان وسياسة الإرجاع", "اسم العلامة التجارية فقط", "لون المنتج"],
+          correct: 1
+        },
+        {
+          question: "كم مرة يجب استبدال إكسسوارات اللياقة البدنية؟",
+          options: ["كل شهر", "عندما تظهر عليها علامات التآكل أو التلف", "كل عام بغض النظر", "أبداً"],
+          correct: 1
+        },
+        {
+          question: "ما أفضل طريقة للعثور على صفقات في موقعنا؟",
+          options: ["تحقق يومياً", "اشترك في النشرات الإخبارية", "تسوق فقط خلال العطل", "اشتري أغلى العناصر"],
+          correct: 1
+        },
+        {
+          question: "أي فئة منتجات لها عادة أطول عمر؟",
+          options: ["منتجات التجميل", "الإلكترونيات", "أغراض الموضة", "المواد الاستهلاكية"],
+          correct: 1
+        },
+        {
+          question: "ما هو النهج الأذكى للتسوق عبر الإنترنت؟",
+          options: ["اشتري كل شيء مرة واحدة", "قارن المنتجات المشابهة", "اختر الخيار الأول", "اشتري العلامات التجارية فقط"],
+          correct: 1
+        },
+        {
+          question: "متى أفضل وقت للتسوق للعناصر الموسمية؟",
+          options: ["خلال الموسم الذروة", "خارج الموسم للحصول على أسعار أفضل", "فقط خلال التخفيضات", "في أي وقت"],
+          correct: 1
+        },
+        {
+          question: "ما الذي يجب أن تعطيه الأولوية عند بناء إعداد اللياقة المنزلية؟",
+          options: ["أغلى المعدات", "الأساسيات الضرورية أولاً", "أحدث الاتجاهات", "مطابقة العلامة التجارية"],
+          correct: 1
+        },
+        {
+          question: "كيف يمكنك الاستفادة القصوى من ميزانية التسوق الخاصة بك؟",
+          options: ["اشتري العناصر الفاخرة فقط", "استخدم مقارنة الأسعار والمراجعات", "تسوق بشكل اندفاعي", "اختر بناءً على الإعلانات"],
+          correct: 1
+        }
+      ],
+      he: [
+        {
+          question: "מה הגורם החשוב ביותר בבחירת מוצרי בריאות באינטרנט?",
+          options: ["המחיר הנמוך ביותר", "ביקורות ודירוגים של לקוחות", "פופולריות המותג", "אריזה צבעונית"],
+          correct: 1
+        },
+        {
+          question: "איזו קטגוריה מציעה את הערך הטוב ביותר למתחילים בכושר באתר שלנו?",
+          options: ["ציוד כושר פרימיום", "אביזרי כושר בסיסיים", "תוספי מזון מקצועיים", "מוצרי רווחה יוקרתיים"],
+          correct: 1
+        },
+        {
+          question: "מה צריך לבדוק לפני קניית אלקטרוניקה באינטרנט?",
+          options: ["רק את המחיר", "אחריות ומדיניות החזרה", "רק שם המותג", "צבע המוצר"],
+          correct: 1
+        },
+        {
+          question: "באיזו תדירות צריך להחליף אביזרי כושר?",
+          options: ["כל חודש", "כשהם מראים בלאי או נזק", "כל שנה ללא קשר", "אף פעם"],
+          correct: 1
+        },
+        {
+          question: "מה הדרך הטובה ביותר למצוא מבצעים באתר שלנו?",
+          options: ["בדוק יומי", "הירשם לניוזלטרים", "קנה רק בחגים", "קנה את הפריטים היקרים ביותר"],
+          correct: 1
+        },
+        {
+          question: "איזו קטגוריית מוצר יש לה בדרך כלל את חיי המדף הארוכים ביותר?",
+          options: ["מוצרי יופי", "אלקטרוניקה", "פריטי אופנה", "מוצרים מתכלים"],
+          correct: 1
+        },
+        {
+          question: "מה הגישה החכמה ביותר לקנייה באינטרנט?",
+          options: ["קנה הכל בבת אחת", "השווה מוצרים דומים", "בחר את האופציה הראשונה", "קנה רק מותגים"],
+          correct: 1
+        },
+        {
+          question: "מתי הזמן הטוב ביותר לקנות פריטים עונתיים?",
+          options: ["בעונת השיא", "מחוץ לעונה למחירים טובים יותר", "רק במבצעים", "בכל זמן"],
+          correct: 1
+        },
+        {
+          question: "מה צריך לתעדף בבניית הקמת כושר בית?",
+          options: ["הציוד היקר ביותר", "היסודות החיוניים קודם", "הטרנדים האחרונים", "התאמת מותג"],
+          correct: 1
+        },
+        {
+          question: "איך אפשר להפיק את המרב מתקציב הקנייה שלך?",
+          options: ["קנה רק פריטי יוקרה", "השתמש בהשוואת מחירים וביקורות", "קנה בצורה אימפולסיבית", "בחר על בסיס פרסומות"],
+          correct: 1
+        }
+      ]
+    };
+    return quizTranslations[langCode] || quizTranslations.en;
+  };
+
+  const quizQuestions = React.useMemo(() => getQuizQuestions(currentLangCode), [currentLangCode]);
 
   const handleAnswerSelect = (answerIndex) => {
     setSelectedAnswers({
@@ -258,50 +658,161 @@ function Blog() {
     return correct;
   };
 
-  const shoppingTips = [
-    {
-      budgetTips: [
-        "Set a budget before shopping and stick to it",
-        "Compare prices across different stores and online platforms",
-        "Look for seasonal sales and clearance items",
-        "Use cashback apps and loyalty programs"
+  const getShoppingTips = (langCode) => {
+    const tipsTranslations = {
+      en: [
+        {
+          budgetTips: [
+            "Set a budget before shopping and stick to it",
+            "Compare prices across different stores and online platforms",
+            "Look for seasonal sales and clearance items",
+            "Use cashback apps and loyalty programs"
+          ],
+          smartTips: [
+            "Read product reviews from verified customers before purchasing.",
+            "Check return policies and warranty information.",
+            "Consider the total cost of ownership, not just the initial price.",
+            "Sign up for price alerts on items you want to buy later."
+          ]
+        },
+        {
+          budgetTips: [
+            "Buy generic or store brands for basic items",
+            "Shop during off-peak hours for better deals",
+            "Use coupons and discount codes strategically",
+            "Consider buying in bulk for frequently used items"
+          ],
+          smartTips: [
+            "Check product dimensions and specifications carefully.",
+            "Look for energy-efficient models to save on long-term costs.",
+            "Research the brand's customer service reputation.",
+            "Consider buying refurbished or open-box items for electronics."
+          ]
+        },
+        {
+          budgetTips: [
+            "Track your spending to identify unnecessary purchases",
+            "Wait 24-48 hours before making large purchases",
+            "Subscribe to newsletters for exclusive deals and early access",
+            "Use price comparison websites and browser extensions"
+          ],
+          smartTips: [
+            "Read the fine print on promotions and sales.",
+            "Check if the seller is authorized and legitimate.",
+            "Look for free shipping options or minimum order thresholds.",
+            "Consider the environmental impact and sustainability of your purchases."
+          ]
+        }
       ],
-      smartTips: [
-        "Read product reviews from verified customers before purchasing.",
-        "Check return policies and warranty information.",
-        "Consider the total cost of ownership, not just the initial price.",
-        "Sign up for price alerts on items you want to buy later."
-      ]
-    },
-    {
-      budgetTips: [
-        "Buy generic or store brands for basic items",
-        "Shop during off-peak hours for better deals",
-        "Use coupons and discount codes strategically",
-        "Consider buying in bulk for frequently used items"
+      ar: [
+        {
+          budgetTips: [
+            "حدد ميزانية قبل التسوق والتزم بها",
+            "قارن الأسعار عبر متاجر ومنصات مختلفة عبر الإنترنت",
+            "ابحث عن مبيعات موسمية وعناصر التخليص",
+            "استخدم تطبيقات استرداد النقود وبرامج الولاء"
+          ],
+          smartTips: [
+            "اقرأ مراجعات المنتج من العملاء المتحققين قبل الشراء.",
+            "تحقق من سياسات الإرجاع ومعلومات الضمان.",
+            "اعتبر التكلفة الإجمالية للملكية، وليس فقط السعر الأولي.",
+            "اشترك في تنبيهات الأسعار للعناصر التي تريد شراءها لاحقاً."
+          ]
+        },
+        {
+          budgetTips: [
+            "اشتري العلامات التجارية العامة أو المتجر للعناصر الأساسية",
+            "تسوق خلال الساعات خارج الذروة للحصول على صفقات أفضل",
+            "استخدم القسائم ورموز الخصم بشكل استراتيجي",
+            "فكر في الشراء بالجملة للعناصر المستخدمة بكثرة"
+          ],
+          smartTips: [
+            "تحقق من أبعاد المنتج والمواصفات بعناية.",
+            "ابحث عن النماذج الموفرة للطاقة لتوفير التكاليف طويلة المدى.",
+            "ابحث عن سمعة خدمة العملاء للعلامة التجارية.",
+            "فكر في شراء عناصر مجددة أو صندوق مفتوح للإلكترونيات."
+          ]
+        },
+        {
+          budgetTips: [
+            "تتبع إنفاقك لتحديد المشتريات غير الضرورية",
+            "انتظر 24-48 ساعة قبل إجراء مشتريات كبيرة",
+            "اشترك في النشرات الإخبارية للصفقات الحصرية والوصول المبكر",
+            "استخدم مواقع مقارنة الأسعار وامتدادات المتصفح"
+          ],
+          smartTips: [
+            "اقرأ التفاصيل الدقيقة في العروض الترويجية والمبيعات.",
+            "تحقق من أن البائع مخول وشرعي.",
+            "ابحث عن خيارات الشحن المجاني أو حدود الطلب الأدنى.",
+            "اعتبر التأثير البيئي واستدامة مشترياتك."
+          ]
+        }
       ],
-      smartTips: [
-        "Check product dimensions and specifications carefully.",
-        "Look for energy-efficient models to save on long-term costs.",
-        "Research the brand's customer service reputation.",
-        "Consider buying refurbished or open-box items for electronics."
+      he: [
+        {
+          budgetTips: [
+            "קבע תקציב לפני הקנייה והחזק בו",
+            "השווה מחירים בחנויות ופלטפורמות מקוונות שונות",
+            "חפש מבצעים עונתיים ופריטי סליקה",
+            "השתמש באפליקציות קאשבק ותוכניות נאמנות"
+          ],
+          smartTips: [
+            "קרא ביקורות מוצרים מלקוחות מאומתים לפני הרכישה.",
+            "בדוק מדיניות החזרה ומידע אחריות.",
+            "שקול את העלות הכוללת של הבעלות, לא רק את המחיר הראשוני.",
+            "הירשם להתראות מחיר על פריטים שאתה רוצה לקנות מאוחר יותר."
+          ]
+        },
+        {
+          budgetTips: [
+            "קנה מותגים גנריים או של חנות לפריטים בסיסיים",
+            "קנה בשעות לא שיא למבצעים טובים יותר",
+            "השתמש בקופונים וקודי הנחה באופן אסטרטגי",
+            "שקול קנייה בכמויות גדולות לפריטים בשימוש תכוף"
+          ],
+          smartTips: [
+            "בדוק ממדי מוצר ומפרטים בזהירות.",
+            "חפש דגמים חסכוניים באנרגיה כדי לחסוך בעלויות לטווח ארוך.",
+            "חקור את המוניטין של שירות הלקוחות של המותג.",
+            "שקול קנייה של פריטים משופצים או קופסה פתוחה לאלקטרוניקה."
+          ]
+        },
+        {
+          budgetTips: [
+            "עקוב אחר ההוצאות שלך כדי לזהות רכישות מיותרות",
+            "המתן 24-48 שעות לפני ביצוע רכישות גדולות",
+            "הירשם לניוזלטרים למבצעים בלעדיים וגישה מוקדמת",
+            "השתמש באתרי השוואת מחירים ותוספי דפדפן"
+          ],
+          smartTips: [
+            "קרא את הדפוס הקטן בקידום מכירות ומבצעים.",
+            "בדוק אם המוכר מורשה ולגיטימי.",
+            "חפש אפשרויות משלוח חינם או סף הזמנה מינימלי.",
+            "שקול את ההשפעה הסביבתית והקיימות של הרכישות שלך."
+          ]
+        }
       ]
-    },
-    {
-      budgetTips: [
-        "Track your spending to identify unnecessary purchases",
-        "Wait 24-48 hours before making large purchases",
-        "Subscribe to newsletters for exclusive deals and early access",
-        "Use price comparison websites and browser extensions"
-      ],
-      smartTips: [
-        "Read the fine print on promotions and sales.",
-        "Check if the seller is authorized and legitimate.",
-        "Look for free shipping options or minimum order thresholds.",
-        "Consider the environmental impact and sustainability of your purchases."
-      ]
+    };
+    return tipsTranslations[langCode] || tipsTranslations.en;
+  };
+
+  const shoppingTips = React.useMemo(() => getShoppingTips(currentLangCode), [currentLangCode]);
+
+  // Translation helper function
+  const t = (key, fallback = '') => {
+    const keys = key.split('.');
+    let value = translations[currentLangCode] || translations.en;
+    
+    for (let i = 0; i < keys.length; i++) {
+      if (value && typeof value === 'object' && keys[i] in value) {
+        value = value[keys[i]];
+      } else {
+        return fallback || key;
+      }
     }
-  ];
+    
+    return value || fallback || key;
+  };
 
   const handleTipNext = () => {
     if (currentMythFact < shoppingTips.length - 1) {
@@ -320,7 +831,10 @@ function Blog() {
   };
 
   return (
-    <div className={`min-h-screen ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
+    <div 
+      className={`min-h-screen ${isDarkMode ? 'bg-black' : 'bg-white'}`}
+      style={{ direction: isRTL ? 'rtl' : 'ltr' }}
+    >
       <Header />
       {/* Section 1 - Hero Section */}
       <section className={`w-full h-screen relative overflow-hidden ${isDarkMode ? 'bg-gray-900' : 'bg-[#E57373]/10'}`}>
@@ -338,39 +852,39 @@ function Blog() {
         {/* Content Overlay */}
         <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
           <h1 className={`text-4xl md:text-6xl font-bold mb-6 transition-all duration-1000 ease-out animate-fade-in-up ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>
-            E-Commerce Blog
+            {t('heroTitle')}
           </h1>
           <p className={`text-xl md:text-2xl max-w-3xl mx-auto transition-all duration-1000 ease-out delay-300 animate-fade-in-up-delay-1 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-            Explore shopping tips, product reviews, deals, and the latest trends to make your online shopping experience smarter and more enjoyable.
+            {t('heroDescription')}
           </p>
         </div>
                  {/* Customer Testimonials Section */}
                  <div className="mt-20">
-                   <h2 className={`text-3xl font-bold text-center mb-12 ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Latest Deals & Offers</h2>
+                   <h2 className={`text-3xl font-bold text-center mb-12 ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>{t('latestDeals')}</h2>
                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
                      {/* Deal 1 */}
                      <div className={`rounded-xl shadow-lg bg-white p-8 flex flex-col items-center ${isDarkMode ? 'bg-gray-800' : 'bg-white'}`}>
                        <img src="https://images.unsplash.com/photo-1512295767273-ac109ac3acfa?auto=format&fit=crop&w=400&q=80" alt="Flash Sale" className="w-full h-32 object-cover rounded-lg mb-4" />
-                       <h3 className="font-semibold text-[#E57373] mb-2">Flash Sale: Up to 50% Off</h3>
-                       <p className="text-gray-600 text-center mb-2">Hurry! Limited-time discounts on electronics, fashion, and more. Shop your favorites before they're gone.</p>
-                       <span className="inline-block bg-[#E57373]/10 text-[#E57373] px-3 py-1 rounded-full text-xs font-medium mb-2">Ends in 12h</span>
-                       <a href="#" className="text-[#E57373] font-medium mt-2">Shop Now &rarr;</a>
+                       <h3 className="font-semibold text-[#E57373] mb-2">{t('flashSale')}</h3>
+                       <p className="text-gray-600 text-center mb-2">{t('flashSaleDescription')}</p>
+                       <span className="inline-block bg-[#E57373]/10 text-[#E57373] px-3 py-1 rounded-full text-xs font-medium mb-2">{t('endsIn')}</span>
+                       <a href="#" className="text-[#E57373] font-medium mt-2">{t('shopNow')}</a>
                      </div>
                      {/* Deal 2 */}
                      <div className={`rounded-xl shadow-lg bg-white p-8 flex flex-col items-center ${isDarkMode ? 'bg-gray-800' : 'bg-white'}`}>
                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Bundle Offer" className="w-full h-32 object-cover rounded-lg mb-4" />
-                       <h3 className="font-semibold text-[#E57373] mb-2">Bundle & Save</h3>
-                       <p className="text-gray-600 text-center mb-2">Buy 2 or more select products and get an extra 20% off. Perfect for gifting or stocking up!</p>
-                       <span className="inline-block bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-medium mb-2">Online Exclusive</span>
-                       <a href="#" className="text-[#E57373] font-medium mt-2">View Bundles &rarr;</a>
+                       <h3 className="font-semibold text-[#E57373] mb-2">{t('bundleSave')}</h3>
+                       <p className="text-gray-600 text-center mb-2">{t('bundleDescription')}</p>
+                       <span className="inline-block bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-medium mb-2">{t('onlineExclusive')}</span>
+                       <a href="#" className="text-[#E57373] font-medium mt-2">{t('viewBundles')}</a>
                      </div>
                      {/* Deal 3 */}
                      <div className={`rounded-xl shadow-lg bg-white p-8 flex flex-col items-center ${isDarkMode ? 'bg-gray-800' : 'bg-white'}`}>
                        <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80" alt="Free Shipping" className="w-full h-32 object-cover rounded-lg mb-4" />
-                       <h3 className="font-semibold text-[#E57373] mb-2">Free Shipping Weekend</h3>
-                       <p className="text-gray-600 text-center mb-2">Enjoy free shipping on all orders this weekend only. No minimum purchase required!</p>
-                       <span className="inline-block bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-medium mb-2">This Weekend</span>
-                       <a href="#" className="text-[#E57373] font-medium mt-2">Learn More &rarr;</a>
+                       <h3 className="font-semibold text-[#E57373] mb-2">{t('freeShipping')}</h3>
+                       <p className="text-gray-600 text-center mb-2">{t('freeShippingDescription')}</p>
+                       <span className="inline-block bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-medium mb-2">{t('thisWeekend')}</span>
+                       <a href="#" className="text-[#E57373] font-medium mt-2">{t('learnMore')}</a>
                      </div>
                    </div>
                  </div>
@@ -381,7 +895,7 @@ function Blog() {
       <section className={`w-full py-16 px-4 ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
         <div className="max-w-7xl mx-auto">
           <h2 className={`text-3xl font-bold text-center mb-12 transition-all duration-1000 ease-out animate-fade-in-up ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>
-            Featured Articles
+            {t('featuredArticles')}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Featured Article Card 1 */}
@@ -395,25 +909,25 @@ function Blog() {
               </div>
               <div className="p-6">
                 <h3 className={`text-xl font-bold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                  5 Must-Have Products from Our Latest Arrivals
+                  {t('newArrivalsTitle')}
                 </h3>
                 <p className={`text-sm mb-4 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                  Discover the hottest new products in our store and why customers are loving them!
+                  {t('newArrivalsDescription')}
                 </p>
                 <div className="flex items-center mb-4">
-                  <div className="w-8 h-8 bg-[#E57373]/10 rounded-full flex items-center justify-center mr-3">
+                  <div className={`w-8 h-8 bg-[#E57373]/10 rounded-full flex items-center justify-center ${isRTL ? 'ml-3' : 'mr-3'}`}>
                     <span className="text-[#E57373] text-sm font-bold">E</span>
                   </div>
                   <div className="flex-1">
-                    <p className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Ecom Team</p>
-                    <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>2d ago • 4 min read</p>
+                    <p className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>{t('ecomTeam')}</p>
+                    <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>{t('daysAgo.2')} • 4 {t('minRead')}</p>
                   </div>
                 </div>
                 <button 
                   onClick={() => navigate('/article/new-arrivals')}
                   className="text-[#E57373] font-semibold hover:text-[#E57373]/80 transition-colors"
                 >
-                  Read More →
+                  {t('readMore')}
                 </button>
               </div>
             </div>
@@ -429,25 +943,25 @@ function Blog() {
               </div>
               <div className="p-6">
                 <h3 className={`text-xl font-bold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                  The Ultimate Guide to Smart Online Shopping
+                  {t('shoppingGuideTitle')}
                 </h3>
                 <p className={`text-sm mb-4 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                  Tips and tricks to help you save money, find the best deals, and shop with confidence.
+                  {t('shoppingGuideDescription')}
                 </p>
                 <div className="flex items-center mb-4">
-                  <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-3">
+                  <div className={`w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center ${isRTL ? 'ml-3' : 'mr-3'}`}>
                     <span className="text-purple-600 text-sm font-bold">A</span>
                   </div>
                   <div className="flex-1">
-                    <p className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Alex Smith</p>
-                    <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>1d ago • 6 min read</p>
+                    <p className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>{t('alexSmith')}</p>
+                    <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>{t('daysAgo.1')} • 6 {t('minRead')}</p>
                   </div>
                 </div>
                 <button 
                   onClick={() => navigate('/article/shopping-guide')}
                   className="text-[#E57373] font-semibold hover:text-[#E57373]/80 transition-colors"
                 >
-                  Read More →
+                  {t('readMore')}
                 </button>
               </div>
             </div>
@@ -463,25 +977,25 @@ function Blog() {
               </div>
               <div className="p-6">
                 <h3 className={`text-xl font-bold mb-3 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                  Top 10 Best Sellers: What Everyone is Buying Right Now
+                  {t('bestSellersTitle')}
                 </h3>
                 <p className={`text-sm mb-4 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                  See which products are trending and why they’re customer favorites this month.
+                  {t('bestSellersDescription')}
                 </p>
                 <div className="flex items-center mb-4">
-                  <div className="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mr-3">
+                  <div className={`w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center ${isRTL ? 'ml-3' : 'mr-3'}`}>
                     <span className="text-orange-600 text-sm font-bold">C</span>
                   </div>
                   <div className="flex-1">
-                    <p className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Customer Care</p>
-                    <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>3d ago • 5 min read</p>
+                    <p className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>{t('customerCare')}</p>
+                    <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>{t('daysAgo.3')} • 5 {t('minRead')}</p>
                   </div>
                 </div>
                 <button 
                   onClick={() => navigate('/article/best-sellers')}
                   className="text-[#E57373] font-semibold hover:text-[#E57373]/80 transition-colors"
                 >
-                  Read More →
+                  {t('readMore')}
                 </button>
               </div>
             </div>
@@ -492,51 +1006,51 @@ function Blog() {
        {/* Section 3 - Workout Comparison */}
       <section className={`w-full py-16 px-4 ${isDarkMode ? 'bg-[#E57373]' : 'bg-[#E57373]/10'}`}>
         <div className="max-w-7xl mx-auto">
-          <h2 className={`text-3xl font-bold text-center mb-12 ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Compare Popular Products</h2>
-          <p className={`text-lg text-center mb-12 max-w-3xl mx-auto ${isDarkMode ? 'text-gray-200' : 'text-[#E57373]/80'}`}>See how our best-selling products stack up to help you choose the right one for your needs.</p>
+          <h2 className={`text-3xl font-bold text-center mb-12 ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>{t('compareProducts')}</h2>
+          <p className={`text-lg text-center mb-12 max-w-3xl mx-auto ${isDarkMode ? 'text-gray-200' : 'text-[#E57373]/80'}`}>{t('compareDescription')}</p>
           <div className="overflow-x-auto">
             <div className={`rounded-xl shadow-lg overflow-hidden ${isDarkMode ? 'bg-black' : 'bg-white'}`}> 
               <div className="min-w-full">
                 {/* Table Header */}
                 <div className={`grid grid-cols-4 gap-4 p-6 border-b-2 ${isDarkMode ? 'bg-gray-700 border-gray-600' : 'bg-[#E57373]/10 border-[#E57373]/20'}`}>
-                  <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Product</div>
-                  <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Price</div>
-                  <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Features</div>
-                  <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Rating</div>
+                  <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>{t('product')}</div>
+                  <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>{t('price')}</div>
+                  <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>{t('features')}</div>
+                  <div className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>{t('rating')}</div>
                 </div>
                 {/* Table Rows */}
                 <div className="divide-y divide-gray-200">
                   {/* Product 1 */}
                   <div className={`grid grid-cols-4 gap-4 p-6 hover:bg-[#E57373]/5 transition-colors ${isDarkMode ? 'hover:bg-gray-700' : ''}`}>
                     <div className="flex items-center">
-                      <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Wireless Earbuds</span>
+                      <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>{t('wirelessEarbuds')}</span>
                     </div>
                     <div className="flex items-center">
                       <span className={`px-3 py-1 rounded-full text-sm font-medium ${isDarkMode ? 'text-white' : 'text-black'}`}>$59</span>
                     </div>
-                    <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>Noise cancellation, 24h battery, water resistant</div>
+                    <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>{t('earbudsFeatures')}</div>
                     <div className={`${isDarkMode ? 'text-yellow-400' : 'text-yellow-600'}`}>★★★★☆</div>
                   </div>
                   {/* Product 2 */}
                   <div className={`grid grid-cols-4 gap-4 p-6 hover:bg-[#E57373]/5 transition-colors ${isDarkMode ? 'hover:bg-gray-700' : ''}`}>
                     <div className="flex items-center">
-                      <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Smart Watch</span>
+                      <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>{t('smartWatch')}</span>
                     </div>
                     <div className="flex items-center">
                       <span className={`px-3 py-1 rounded-full text-sm font-medium ${isDarkMode ? 'text-white' : 'text-black'}`}>$129</span>
                     </div>
-                    <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>Heart rate, GPS, notifications, swimproof</div>
+                    <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>{t('watchFeatures')}</div>
                     <div className={`${isDarkMode ? 'text-yellow-400' : 'text-yellow-600'}`}>★★★★★</div>
                   </div>
                   {/* Product 3 */}
                   <div className={`grid grid-cols-4 gap-4 p-6 hover:bg-[#E57373]/5 transition-colors ${isDarkMode ? 'hover:bg-gray-700' : ''}`}>
                     <div className="flex items-center">
-                      <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Blender Pro 900</span>
+                      <span className={`font-semibold ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>{t('blenderPro')}</span>
                     </div>
                     <div className="flex items-center">
                       <span className={`px-3 py-1 rounded-full text-sm font-medium ${isDarkMode ? 'text-white' : 'text-black'}`}>$89</span>
                     </div>
-                    <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>900W power, 3 speeds, easy clean</div>
+                    <div className={`${isDarkMode ? 'text-white' : 'text-black'}`}>{t('blenderFeatures')}</div>
                     <div className={`${isDarkMode ? 'text-yellow-400' : 'text-yellow-600'}`}>★★★★☆</div>
                   </div>
                 </div>
@@ -555,10 +1069,10 @@ function Blog() {
           {/* Section Header */}
           <div className="text-center mb-16 px-4 max-w-7xl mx-auto">
             <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>
-              Smart Shopping Tips
+              {t('smartShoppingTips')}
             </h2>
             <p className={`text-xl max-w-3xl mx-auto ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-              Master the art of smart shopping with budget-friendly strategies and expert tips
+              {t('shoppingTipsDescription')}
             </p>
           </div>
 
@@ -566,9 +1080,9 @@ function Blog() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 min-h-[600px]">
               {/* Left Column: Budget Tips */}
               <div className="bg-gradient-to-b from-[#E57373] to-[#E57373]/80 p-12 flex flex-col justify-center">
-                <h3 className="text-4xl font-bold text-white mb-6">Budget Tips</h3>
+                <h3 className="text-4xl font-bold text-white mb-6">{t('budgetTips')}</h3>
                 <p className="text-white text-lg mb-8 leading-relaxed">
-                  Essential money-saving strategies that help you get the most value from every purchase while staying within your budget.
+                  {t('budgetDescription')}
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-start">
@@ -592,9 +1106,9 @@ function Blog() {
 
               {/* Right Column: Smart Tips */}
               <div className="bg-white p-12 flex flex-col justify-center">
-                <h3 className="text-4xl font-bold text-[#E57373] mb-6">Smart Tips</h3>
+                <h3 className="text-4xl font-bold text-[#E57373] mb-6">{t('smartTips')}</h3>
                 <p className="text-[#E57373] text-lg mb-8 leading-relaxed">
-                  Expert advice for making informed purchasing decisions that ensure quality, value, and satisfaction with your shopping choices.
+                  {t('smartDescription')}
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-start">
@@ -623,7 +1137,7 @@ function Blog() {
       <section className={`w-full py-16 px-4 ${isDarkMode ? 'bg-black' : 'bg-white'}`}>
         <div className="max-w-6xl mx-auto">
           <h2 className={`text-3xl font-bold text-center mb-12 ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>
-            Smart Shopper Quiz
+            {t('smartShopperQuiz')}
           </h2>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
@@ -646,7 +1160,7 @@ function Blog() {
                   <div className="mb-8">
                     <div className="flex justify-between items-center mb-2">
                       <span className={`text-sm ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                        Question {currentQuestion + 1} of {quizQuestions.length}
+                        {t('question')} {currentQuestion + 1} {t('of')} {quizQuestions.length}
                       </span>
                       <span className={`text-sm ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
                         {Math.round(((currentQuestion + 1) / quizQuestions.length) * 100)}%
@@ -696,13 +1210,13 @@ function Blog() {
                           : 'bg-[#E57373] text-white hover:bg-[#E57373]/90'
                       }`}
                     >
-                      ← Previous
+                      {t('previous')}
                     </button>
                     <button
                       onClick={handleNext}
                       className="px-6 py-3 bg-[#E57373] text-white rounded-lg font-semibold hover:bg-[#E57373]/90 transition-colors"
                     >
-                      {currentQuestion === quizQuestions.length - 1 ? 'See Results' : 'Next →'}
+                      {currentQuestion === quizQuestions.length - 1 ? t('seeResults') : t('next')}
                     </button>
                   </div>
                 </div>
@@ -710,7 +1224,7 @@ function Blog() {
                 /* Results Section */
                 <div className={`rounded-xl shadow-lg p-8 ${isDarkMode ? 'bg-gray-800' : 'bg-white'}`}>
                   <h3 className={`text-2xl font-bold text-center mb-6 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
-                    Quiz Results
+                    {t('quizResults')}
                   </h3>
                   
                   <div className="text-center mb-8">
@@ -718,10 +1232,10 @@ function Blog() {
                       {calculateScore()}/{quizQuestions.length}
                     </div>
                     <p className={`text-lg ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                      {calculateScore() >= 8 ? 'Excellent! You are a smart shopping expert!' :
-                       calculateScore() >= 6 ? 'Good job! You know how to shop wisely!' :
-                       calculateScore() >= 4 ? 'Not bad! Keep learning smart shopping tips!' :
-                       'Keep exploring! Smart shopping saves money and time!'}
+                      {calculateScore() >= 8 ? t('quizExcellent') :
+                       calculateScore() >= 6 ? t('quizGood') :
+                       calculateScore() >= 4 ? t('quizNotBad') :
+                       t('quizKeepExploring')}
                     </p>
                   </div>
 
@@ -734,7 +1248,7 @@ function Blog() {
                       }}
                       className="px-6 py-3 bg-[#E57373] text-white rounded-lg font-semibold hover:bg-[#E57373]/90 transition-colors"
                     >
-                      Take Quiz Again
+                      {t('takeQuizAgain')}
                     </button>
                   </div>
                 </div>
@@ -746,12 +1260,12 @@ function Blog() {
       {/* CTA Section */}
       <section className={`w-full py-16 px-4 ${isDarkMode ? 'bg-[#E57373]' : 'bg-[#E57373]/20'}`}>
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className={`text-3xl font-bold mb-4 ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>Don't Miss Out on Exclusive Offers!</h2>
-          <p className={`text-lg mb-8 ${isDarkMode ? 'text-gray-200' : 'text-[#E57373]'}`}>Subscribe to our newsletter for the latest deals, shopping tips, and product updates delivered straight to your inbox.</p>
+          <h2 className={`text-3xl font-bold mb-4 ${isDarkMode ? 'text-white' : 'text-[#E57373]'}`}>{t('ctaTitle')}</h2>
+          <p className={`text-lg mb-8 ${isDarkMode ? 'text-gray-200' : 'text-[#E57373]'}`}>{t('ctaDescription')}</p>
           <form className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <input
               type="email"
-              placeholder="Enter your email"
+              placeholder={t('enterEmail')}
               className="px-6 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#E57373] w-full sm:w-auto"
               required
             />
@@ -759,7 +1273,7 @@ function Blog() {
               type="submit"
               className={`px-8 py-3 rounded-lg font-semibold transition-colors ${isDarkMode ? 'bg-[#E57373] text-white hover:bg-[#E57373]/90' : 'bg-[#E57373] text-white hover:bg-[#E57373]/80'}`}
             >
-              Subscribe Now
+              {t('subscribeNow')}
             </button>
           </form>
         </div>
@@ -770,3 +1284,6 @@ function Blog() {
 }
 
 export default Blog;
+
+
+
